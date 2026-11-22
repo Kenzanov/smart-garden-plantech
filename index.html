@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head prefix="og: http://ogp.me/ns#">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Garden — IoT Pertanian Presisi & AI Prediktif</title>
+    <meta name="description" content="Platform Smart Garden IoT modular dengan sensor tanah, cuaca, & pertumbuhan tanaman. AI prediktif untuk jadwal siram, pupuk, & panen. Kontrol otomatis offline-first, integrasi WhatsApp, & dashboard real-time.">
+    <link rel="canonical" href="https://smartgarden.example.com/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#1B4D3E">
+    <meta name="author" content="Smart Garden Indonesia">
+    <meta name="keywords" content="Smart Garden, IoT Pertanian, Monitoring Tanaman Otomatis, Sensor Kelembaban Tanah, AI Prediksi Panen, Sistem Irigasi Otomatis, Pertanian Presisi Indonesia">
+
+    <!-- Open Graph / WhatsApp / Facebook / LinkedIn Link Preview -->
+    <meta property="og:title" content="Smart Garden — IoT Pertanian Presisi & AI Prediktif">
+    <meta property="og:description" content="Platform Smart Garden IoT modular dengan sensor tanah, cuaca, & pertumbuhan tanaman. AI prediktif untuk jadwal siram, pupuk, & panen. Kontrol otomatis offline-first, integrasi WhatsApp, & dashboard real-time.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Smart Garden">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:url" content="https://smartgarden.example.com/">
+    <meta property="og:image" content="https://smartgarden.example.com/brand/og-smartgarden.jpg">
+    <meta property="og:image:secure_url" content="https://smartgarden.example.com/brand/og-smartgarden.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Smart Garden — IoT Pertanian Presisi & AI Prediktif">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Smart Garden — IoT Pertanian Presisi & AI Prediktif">
+    <meta name="twitter:description" content="Platform Smart Garden IoT modular dengan sensor tanah, cuaca, & pertumbuhan tanaman. AI prediktif untuk jadwal siram, pupuk, & panen. Kontrol otomatis offline-first, integrasi WhatsApp, & dashboard real-time.">
+    <meta name="twitter:image" content="https://smartgarden.example.com/brand/og-smartgarden.jpg">
+    <meta name="twitter:image:alt" content="Smart Garden — IoT Pertanian Presisi & AI Prediktif">
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon.png">
+
+    <meta name="csrf-token" content="smart-garden-csrf-token">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://smartgarden.example.com/#organization","name":"Smart Garden Indonesia","url":"https://smartgarden.example.com/","logo":{"@type":"ImageObject","url":"https://smartgarden.example.com/brand/og-square.jpg","width":600,"height":600},"contactPoint":{"@type":"ContactPoint","telephone":"+62-812-3456-7890","contactType":"customer service","areaServed":"ID","availableLanguage":["Indonesian","English"]}},{"@type":"WebSite","@id":"https://smartgarden.example.com/#website","url":"https://smartgarden.example.com/","name":"Smart Garden","description":"Platform Smart Garden IoT modular dengan sensor tanah, cuaca, & pertumbuhan tanaman. AI prediktif untuk jadwal siram, pupuk, & panen. Kontrol otomatis offline-first, integrasi WhatsApp, & dashboard real-time.","inLanguage":"id-ID","publisher":{"@id":"https://smartgarden.example.com/#organization"}},{"@type":"WebPage","@id":"https://smartgarden.example.com/#webpage","url":"https://smartgarden.example.com/","name":"Smart Garden — IoT Pertanian Presisi & AI Prediktif","description":"Platform Smart Garden IoT modular dengan sensor tanah, cuaca, & pertumbuhan tanaman. AI prediktif untuk jadwal siram, pupuk, & panen. Kontrol otomatis offline-first, integrasi WhatsApp, & dashboard real-time.","isPartOf":{"@id":"https://smartgarden.example.com/#website"},"inLanguage":"id-ID","primaryImageOfPage":{"@type":"ImageObject","url":"https://smartgarden.example.com/brand/og-smartgarden.jpg","width":1200,"height":630}},{"@type":"SoftwareApplication","name":"Smart Garden IoT & AI Platform","applicationCategory":"BusinessApplication","operatingSystem":"Web, ESP32 FreeRTOS, Mobile","url":"https://smartgarden.example.com/","image":"https://smartgarden.example.com/brand/og-smartgarden.jpg","description":"Platform Smart Garden IoT modular dengan sensor tanah, cuaca, & pertumbuhan tanaman. AI prediktif untuk jadwal siram, pupuk, & panen. Kontrol otomatis offline-first, integrasi WhatsApp, & dashboard real-time.","offers":{"@type":"AggregateOffer","priceCurrency":"IDR","lowPrice":1490000,"highPrice":3490000,"offerCount":3}}]}</script>
+    <script>document.documentElement.classList.add('js')</script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Geist:wght300..800&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Three.js for background visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <!-- Main JS Module -->
+    <script type="module" src="assets/js/app.js"></script>
+</head>
+<body class="font-sans antialiased selection:bg-brand selection:text-brand-ink min-h-screen">
+    <!-- Three.js Garden Visualization -->
+    <canvas id="three-canvas"></canvas>
+
+    <div id="app"></div>
+
+    <!-- Page Data injected for hydration -->
+    <script data-page="app" type="application/json">{
+  "component": "Home",
+  "props": {
+    "errors": {},
+    "auth": {"user": null},
+    "flash": {"success": null, "error": null, "info": null, "issuedDeviceToken": null},
+    "contactEmail": "support@smartgarden.example.com",
+    "landingContent": {
+      "hero_tag": "Sistem Monitoring & Otomasi Tanaman Cerdas",
+      "hero_title": "SMART GARDEN",
+      "hero_subtitle": "Platform IoT pertanian presisi dengan sensor multi-parameter, AI prediktif untuk jadwal siram & pupuk, serta kontrol irigasi otomatis offline-first. Kelola kebun Anda dari genggaman tangan, kapan saja, di mana saja.",
+      "intro_statement_1": "Satu Gateway pintar",
+      "intro_statement_2": "memantau hingga 8 zone tanam,",
+      "intro_statement_3": "saat internet terputus,",
+      "intro_statement_4": "atau saat Anda tidur nyenyak.",
+      "intro_statement_5": "Tanpa mengunci data petani.",
+      "intro_desc": "Arsitektur 1 Gateway untuk 1-8 Zone Sensor dengan Edge AI + Local Storage Store-and-Forward, Plant Health Watchdog, dan GreenBot WhatsApp-First. Mode Offline-Grow Rp0 aktif permanen.",
+      "contact_email": "support@smartgarden.example.com",
+      "contact_phone": "+62 812-3456-7890",
+      "institution_name": "Institut Teknologi Pertanian Indonesia",
+      "institution_url": "https://itpi.ac.id/",
+      "cta_text": "Uji langsung respons Edge AI multi-zone, Plant Health Watchdog, dan simulasi monitoring kelembaban tanah, suhu, pH, & cahaya secara real-time.",
+      "cta_button_text": "Buka Versi Demo",
+      "copyright_text": "© 2026 Smart Garden · Pertanian Cerdas untuk Masa Depan Berkelanjutan.",
+      "capabilities": [
+        {
+          "title": "Arsitektur 1 Gateway : 1-8 Zone",
+          "desc": "Satu Gateway (ESP32-S3, 4x ADC 12-bit, 2x I2C, LoRa/WiFi/Ethernet, Box IP66) memantau hingga 8 zone tanam berdempetan via kabel shielded maksimal 10-15m dan konektor M12 waterproof. Mendeteksi sensor kelembaban tanah (kapasitif), suhu tanah, pH tanah, intensitas cahaya (PAR), EC/nutrisi, serta sensor cuaca terintegrasi (suhu udara, kelembaban udara, curah hujan).",
+          "tag": "Modular Multi-Zone"
+        },
+        {
+          "title": "Edge AI & Offline-Grow Rp0",
+          "desc": "Saat internet terputus, Edge AI (TinyML) di mikrokontroler lokal bersama RTC DS3231 dan penyimpanan Flash 8MB Store-and-Forward tetap menggerakkan solenoid valve irigasi & pompa nutrisi. Mode Offline-Grow aktif permanen Rp0 walau langganan cloud dijeda. Inferensi <50ms untuk keputusan siram/pupuk.",
+          "tag": "Offline-First AI"
+        },
+        {
+          "title": "Plant Health Watchdog & Auto-Recovery",
+          "desc": "Watchdog perangkat keras menjaga siklus pemantauan tetap konsisten, menyimpan log sementara di Flash 72 jam saat koneksi terputus, dan mengirim notifikasi ke WhatsApp ketika daya maupun jaringan kembali pulih. Deteksi anomaly sensor (flatline, drift, outlier) & isolasi otomatis zone bermasalah.",
+          "tag": "Keandalan Tanam"
+        },
+        {
+          "title": "Sensor Suite & Calibration Shield",
+          "desc": "Sensor kelembaban tanah kapasitif anti-korosi, pH gelombang ISFET tahan lama, EC 4-elektroda, PAR quantum sensor. Termasuk Calibration Shield untuk kalibrasi lapangan cepat tanpa PC. Probe sensor terpisah dari elektronik — mudah diganti, garansi DOA 30 hari, umur pakai 12-18 bulan.",
+          "tag": "Akurasi Lab"
+        },
+        {
+          "title": "Cloud AI Prediktif & HITL Safety Gate",
+          "desc": "MQTT TLS, FastAPI Always-On, dan TimescaleDB memprediksi kebutuhan air 6-24 jam ke depan, estimasi panen, & risiko penyakit berbasis cuaca & fenologi. Setiap usulan AI maupun OTA firmware wajib lolos Human-in-the-Loop Agronomist Gate sebelum eksekusi.",
+          "tag": "AI Agronomi"
+        },
+        {
+          "title": "GreenBot WhatsApp-First & Paket Tanam",
+          "desc": "Starter 2-Zone Rp1,99 jt, Professional 4-Zone Rp2,89 jt, Enterprise 8-Zone Rp4,99 jt (DP 40% + Cicilan 6 bln). SaaS GreenGuard Rp99rb/Rp179rb per musim tanam 3-4 bln; >85% bot WA memakai Rule-Based Engine lokal Rp0 LLM. Termasuk akses komunitas petani & kalender tanam adaptif.",
+          "tag": "Ekonomi Petani"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Mengapa tidak menyertakan sensor nitrogen (N), fosfor (P), kalium (K) langsung di paket Starter, serta bagaimana mengukur nutrisi tanaman?",
+          "a": "Sensor NPK ion-selektif/optik industri menambah biaya Rp3-5 juta per zone dan memerlukan kalibrasi laboratorium berkala. Untuk keterjangkauan, kami memakai proxy multivariat: EC (konduktivitas listrik) + pH + suhu + model fenologi tanaman dengan Plant Health Watchdog. Slot ekspansi I2C/M12 tersedia untuk add-on Modul NPK Pro (opsional). Kalibrasi nutrisi lapangan dilakukan dengan Soil Test Kit standar & referensi lab bersama mitra kami."
+        },
+        {
+          "q": "Bagaimana ketahanan sistem jika internet atau listrik padam saat masa panen kritis?",
+          "a": "Gateway menjalankan inferensi Edge AI (TinyML TensorFlow Lite) langsung di ESP32-S3 bersama RTC DS3231 (backup baterai 10 tahun) dan penyimpanan Flash 8MB Store-and-Forward. Saat internet/listrik padam, log pembacaan tetap terekam hingga 72 jam, solenoid valve irigasi tetap dikendalikan secara lokal dengan jadwal adaptif & batas kelembaban minimum tanpa ketergantungan cloud (Mode Offline-Grow Rp0 permanen). Opsi UPS solar 5W tersedia untuk zone remote."
+        },
+        {
+          "q": "Bagaimana pemisahan garansi perangkat keras dan probe sensor di lapangan?",
+          "a": "Kami memisahkan secara tegas antara garansi elektronik Gateway & sensor elektronik selama 18 bulan dengan probe sensor (kelembaban kapasitif, pH ISFET, EC) sebagai komponen habis pakai (consumable). Umur pakai riil probe di media tanam adalah 12-18 bulan dengan garansi DOA 30 hari. Probe pengganti resmi tersedia transparan: Kelembaban Rp85.000, pH Rp125.000, EC Rp165.000, PAR Rp295.000 per probe. Program recycle probe lama berdiskon 20%."
+        },
+        {
+          "q": "Apa jaminan arsitektur agar perangkat petani tidak pernah terkunci (vendor lock-in)?",
+          "a": "Perangkat keras Smart Garden dibeli penuh oleh petani dan berjalan dengan kebijakan Anti-Lock-in: Mode Offline-Grow Rp0 permanen memastikan pembacaan sensor lokal, kontrol solenoid/pompa, & logging data tetap aktif walaupun langganan SaaS GreenGuard dijeda. Data historis ekspor CSV/JSON kapan saja. Firmware open-source core (Apache 2.0) — petani bebas memodifikasi atau memindahkan ke platform lain. Kami tidak memakai protokol proprietary."
+        },
+        {
+          "q": "Bagaimana biaya infrastruktur cloud & GreenBot WhatsApp tetap efisien untuk banyak zone?",
+          "a": "Lebih dari 85% interaksi harian GreenBot WhatsApp memakai Rule-Based Engine lokal di gateway tanpa beban biaya LLM tambahan, dipadukan dengan broker MQTT TLS terpusat dan FastAPI yang hanya mengirim ringkasan telemetri harian & peringatan kritis langsung ke WhatsApp petani. Kompresi data delta-encoding & batching 15 menit mengurangi bandwidth 90%. Biaya cloud per zone <Rp500/bulan."
+        }
+      ],
+      "hero_bg_image": "assets/images/hero-garden.jpg",
+      "video_url": "assets/videos/garden-timelapse.webm",
+      "video_poster": "assets/images/garden-poster.jpg",
+      "step_1_img": "assets/images/soil-sensor.jpg",
+      "step_2_img": "assets/images/gateway.jpg",
+      "step_3_img": "assets/images/tomato-growth.jpg",
+      "step_4_img": "assets/images/irrigation.jpg",
+      "step_5_img": "assets/images/farmer-app.jpg",
+      "showcase_1_img": "assets/images/hydroponic.jpg",
+      "showcase_2_img": "assets/images/gateway.jpg",
+      "showcase_3_img": "assets/images/irrigation.jpg",
+      "showcase_4_img": "assets/images/soil-sensor.jpg",
+      "footer_bg_image": "assets/images/hydroponic.jpg"
+    }
+  },
+  "url": "/",
+  "version": "smart-garden-v1",
+  "sharedProps": ["errors", "auth", "flash", "contactEmail"]
+}</script>
+</body>

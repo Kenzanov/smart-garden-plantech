@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+vendor/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.log
+.cache/
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
