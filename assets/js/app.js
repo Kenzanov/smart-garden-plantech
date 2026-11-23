@@ -12,6 +12,8 @@ let scene = null;
 let camera = null;
 let renderer = null;
 let gardenGroup = null;
+let gatewayGroup = null;
+let soilGroup = null;
 
 // Theme management
 const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
@@ -101,7 +103,7 @@ function createGardenPlots() {
     plotShapeGeo.rotateX(-Math.PI / 2);
 
     const plotMaterial = new THREE.MeshStandardMaterial({
-      color: 0x4A7C6E,
+      color: 0xc3cda7,
       roughness: 0.8,
       metalness: 0.1,
     });
@@ -126,7 +128,7 @@ function createGardenPlots() {
       const leafGeometry = new THREE.ConeGeometry(0.12, 0.35, 8);
       leafGeometry.rotateX(Math.PI / 2);
       const leafMaterial = new THREE.MeshStandardMaterial({
-        color: 0x2E7D32,
+        color: 0xc3cda7,
         roughness: 0.9,
       });
       const leaf = new THREE.Mesh(leafGeometry, leafMaterial);
@@ -143,8 +145,8 @@ function createGardenPlots() {
 
       const sensorGeometry = new THREE.SphereGeometry(0.08, 8, 8);
       const sensorMaterial = new THREE.MeshStandardMaterial({
-        color: 0xF4A261,
-        emissive: 0xF4A261,
+        color: 0xe8fe85,
+        emissive: 0xe8fe85,
         emissiveIntensity: 0.3,
       });
       const sensor = new THREE.Mesh(sensorGeometry, sensorMaterial);
@@ -162,12 +164,12 @@ function createGardenPlots() {
 
 // Create gateway hub
 function createGateway() {
-  const gatewayGroup = new THREE.Group();
+  gatewayGroup = new THREE.Group();
 
   // Gateway main body
   const gatewayGeometry = new THREE.CapsuleGeometry(0.6, 1.8, 8, 16);
   const gatewayMaterial = new THREE.MeshStandardMaterial({
-    color: 0x1B4D3E,
+    color: 0x07503f,
     metalness: 0.3,
     roughness: 0.4,
     flatShading: false,
@@ -179,7 +181,7 @@ function createGateway() {
   // Gateway antenna
   const antennaGeometry = new THREE.CylinderGeometry(0.02, 0.04, 0.8, 8);
   const antennaMaterial = new THREE.MeshStandardMaterial({
-    color: 0xF4A261,
+    color: 0xe8fe85,
     metalness: 0.8,
   });
   const antenna = new THREE.Mesh(antennaGeometry, antennaMaterial);
@@ -188,14 +190,14 @@ function createGateway() {
 
   // Gateway cap
   const capGeometry = new THREE.SphereGeometry(0.25, 16, 16);
-  const cap = new THREE.Mesh(gatewayMaterial, capGeometry);
+  const cap = new THREE.Mesh(capGeometry, gatewayMaterial);
   cap.position.set(0, 1.75, 0);
   gatewayGroup.add(cap);
 
   // Gateway screen/interface
   const screenGeometry = new THREE.PlaneGeometry(0.4, 0.6);
   const screenMaterial = new THREE.MeshStandardMaterial({
-    color: 0x1565C0,
+    color: 0xe6ecd5,
     metalness: 0.1,
     roughness: 0.3,
   });
@@ -211,41 +213,48 @@ function createGateway() {
 // Create sensor nodes around gateway
 function createSensors() {
   // Soil sensor
-  const soilSensorGroup = new THREE.Group();
-  soilSensorGroup.position.set(-2, 0.1, 0);
+  const soilGroup
+ = new THREE.Group();
+  soilGroup
+.position.set(-2, 0.1, 0);
 
   const soilBodyGeometry = new THREE.SphereGeometry(0.15, 12, 12);
   const soilBodyMaterial = new THREE.MeshStandardMaterial({
-    color: 0x4A7C6E,
+    color: 0xc3cda7,
     metalness: 0.1,
   });
   const soilBody = new THREE.Mesh(soilBodyGeometry, soilBodyMaterial);
-  soilSensorGroup.add(soilBody);
+  soilGroup
+.add(soilBody);
 
   // Sensor cap
   const capGeometry = new THREE.SphereGeometry(0.12, 12, 12);
   const capMaterial = new THREE.MeshStandardMaterial({
-    color: 0x1B4D3E,
+    color: 0x07503f,
   });
   const capMesh = new THREE.Mesh(capGeometry, capMaterial);
   capMesh.position.y = 0.18;
-  soilSensorGroup.add(capMesh);
+  soilGroup
+.add(capMesh);
 
   // Sensor tip
   const tipGeometry = new THREE.ConeGeometry(0.08, 0.3, 12);
   tipGeometry.rotateX(Math.PI / 2);
   const tipMaterial = new THREE.MeshStandardMaterial({
-    color: 0x2E7D32,
-    emissive: 0x2E7D32,
+    color: 0xc3cda7,
+    emissive: 0xc3cda7,
     emissiveIntensity: 0.2,
   });
   const tip = new THREE.Mesh(tipGeometry, tipMaterial);
   tip.position.y = -0.25;
-  soilSensorGroup.add(tip);
+  soilGroup
+.add(tip);
 
-  soilSensorGroup.userData = {type: 'soil', value: Math.random() * 100};
+  soilGroup
+.userData = {type: 'soil', value: Math.random() * 100};
 
-  scene.add(soilSensorGroup);
+  scene.add(soilGroup
+);
 }
 
 // Create plant models
@@ -324,12 +333,12 @@ function addLighting() {
   scene.add(dirLight);
 
   // Hemisphere light for ambient occlusion feel
-  const hemiLight = new THREE.HemisphereLight(0x1B4D3E, 0xE8F5ED, 0.4);
+  const hemiLight = new THREE.HemisphereLight(0x07503f, 0xE8F5ED, 0.4);
   scene.add(hemiLight);
 
   // Point lights around garden
   for (let i = 0; i < 3; i++) {
-    const pointLight = new THREE.PointLight(0xF4A261, 0.3, 10);
+    const pointLight = new THREE.PointLight(0xe8fe81, 0.3, 10);
     pointLight.position.set(
       (Math.random() - 0.5) * 8,
       2 + Math.random() * 3,
@@ -342,7 +351,7 @@ function addLighting() {
   const gatewayGlow = new THREE.Mesh(
     new THREE.SphereGeometry(0.3, 16, 16),
     new THREE.MeshBasicMaterial({
-      color: 0x1B4D3E,
+      color: 0x07503f,
       transparent: true,
       opacity: 0.4,
     })
@@ -352,6 +361,11 @@ function addLighting() {
 
 // Orbit controls (desktop only)
 function createControls() {
+  if (typeof THREE.OrbitControls !== 'function') {
+    console.warn('OrbitControls is not available, skipping orbit controls');
+    return null;
+  }
+
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.05;
@@ -437,6 +451,9 @@ function renderApp() {
 
   // Render footer
   renderFooter(appDiv);
+
+  // Render FAQ accordion
+  renderFAQ(appDiv, pageData);
 }
 
 // Header / Navigation
@@ -456,10 +473,11 @@ function renderHeader(container) {
         <a href="#cta" class="nav-link">CTA</a>
       </nav>
       <div class="header-actions">
-        <button class="btn btn-ghost mobile-menu-btn" aria-label="Toggle menu">
-          <svg width="1.25rem" height="1.25rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M3 12l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
-            <circle cx="8" cy="12" r="5" />
+        <button class="btn btn-ghost mobile-menu-btn" aria-label="Toggle menu" aria-controls="nav-desktop" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
         </button>
         <button class="btn btn-ghost btn-ghost theme-toggle" aria-label="Toggle theme" id="theme-toggle">
@@ -474,44 +492,251 @@ function renderHeader(container) {
   container.appendChild(header);
 }
 
+// Mobile menu toggle - event delegation for dynamically rendered elements
+// Listener attached to document, handles .mobile-menu-btn clicks via event.target
+document.addEventListener('click', (e) => {
+  const mobileMenuBtn = e.target.closest('.mobile-menu-btn');
+  if (!mobileMenuBtn) return;
+
+  const navDesktop = document.querySelector('.nav-desktop');
+  if (!navDesktop) return;
+
+  const isOpen = navDesktop.classList.toggle('open');
+  mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+  // Transform icon between hamburger and X when menu opens/closes
+  if (isOpen) {
+    mobileMenuBtn.querySelector('svg').style.transform = 'rotate(180deg)';
+  } else {
+    mobileMenuBtn.querySelector('svg').style.transform = 'rotate(0deg)';
+  }
+});
+
+// Close mobile menu when a nav link is clicked (event delegation)
+document.addEventListener('click', (e) => {
+  const navLink = e.target.closest('.nav-desktop .nav-link');
+  if (navLink) {
+    const navDesktop = document.querySelector('.nav-desktop');
+    if (navDesktop) {
+      navDesktop.classList.remove('open');
+      // Find the toggling button and reset it
+      const btn = document.querySelector('.mobile-menu-btn');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        btn.querySelector('svg').style.transform = 'rotate(0deg)';
+      }
+    }
+  }
+});
+
+// Close menu when clicking outside (event delegation on document)
+document.addEventListener('click', (e) => {
+  const isClickInside = document.querySelector('.mobile-menu-btn')?.contains(e.target) ||
+                       document.querySelector('.nav-desktop')?.contains(e.target);
+  const navDesktop = document.querySelector('.nav-desktop');
+  if (navDesktop && navDesktop.classList.contains('open') && !isClickInside) {
+    navDesktop.classList.remove('open');
+    const btn = document.querySelector('.mobile-menu-btn');
+    if (btn) {
+      btn.setAttribute('aria-expanded', 'false');
+      btn.querySelector('svg').style.transform = 'rotate(0deg)';
+    }
+  }
+});
+
+// FAQ accordion using event delegation
+// We use a single listener on the document for .faq-question clicks
+// This works even if FAQ items are rendered dynamically later
+document.addEventListener('click', (e) => {
+  const faqQuestion = e.target.closest('.faq-question');
+  if (!faqQuestion) return;
+
+  const faqItem = faqQuestion.closest('.faq-item');
+  if (!faqItem) return;
+
+  const isOpen = faqItem.classList.contains('open');
+  const answer = faqItem.querySelector('.faq-answer');
+  const icon = faqQuestion.querySelector('.faq-icon');
+
+  if (prefersReducedMotion) {
+    // Instant toggle with no animation
+    faqItem.classList.toggle('open');
+    faqQuestion.setAttribute('aria-expanded', !isOpen);
+
+    // Close all other open items (single-open behavior)
+    document.querySelectorAll('.faq-item').forEach(otherItem => {
+      if (otherItem !== faqItem && otherItem.classList.contains('open')) {
+        otherItem.classList.remove('open');
+        const otherQuestion = otherItem.querySelector('.faq-question');
+        if (otherQuestion) {
+          otherQuestion.setAttribute('aria-expanded', 'false');
+        }
+        const otherAnswer = otherItem.querySelector('.faq-answer');
+        if (otherAnswer) {
+          otherAnswer.style.maxHeight = '0';
+        }
+        if (otherQuestion?.querySelector('.faq-icon')) {
+          otherQuestion.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+        }
+      }
+    });
+  } else {
+    // Smooth animation toggle
+    if (isOpen) {
+      // Closing this item
+      faqItem.classList.remove('open');
+      faqQuestion.setAttribute('aria-expanded', 'false');
+      if (answer) answer.style.maxHeight = '0';
+      if (icon) icon.style.transform = 'rotate(0deg)';
+    } else {
+      // Opening this item, close all others first (single-open)
+      document.querySelectorAll('.faq-item').forEach(otherItem => {
+        if (otherItem !== faqItem && otherItem.classList.contains('open')) {
+          otherItem.classList.remove('open');
+          const otherQuestion = otherItem.querySelector('.faq-question');
+          if (otherQuestion) {
+            otherQuestion.setAttribute('aria-expanded', 'false');
+          }
+          const otherAnswer = otherItem.querySelector('.faq-answer');
+          if (otherAnswer) {
+            otherAnswer.style.maxHeight = '0';
+          }
+          if (otherQuestion?.querySelector('.faq-icon')) {
+            otherQuestion.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+          }
+        }
+      });
+
+      // Open this item
+      faqItem.classList.add('open');
+      faqQuestion.setAttribute('aria-expanded', 'true');
+      if (answer) {
+        // Trigger reflow for animation
+        void answer.offsetWidth;
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+      if (icon) icon.style.transform = 'rotate(180deg)';
+    }
+  }
+});
+document.addEventListener('DOMContentLoaded', () => {
+  const faqItems = document.querySelectorAll('.faq-item');
+
+  if (faqItems.length > 0) {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+
+      if (question && answer) {
+        question.addEventListener('click', (e) => {
+          // Don't toggle if clicking the icon or interacting with reduced motion in a specific way
+          const isOpen = item.classList.contains('open');
+
+          if (prefersReducedMotion) {
+            // Instant toggle with no animation
+            item.classList.toggle('open');
+            question.setAttribute('aria-expanded', item.classList.contains('open'));
+
+            // Close all other open items (single-open behavior)
+            faqItems.forEach(otherItem => {
+              if (otherItem !== item && otherItem.classList.contains('open')) {
+                otherItem.classList.remove('open');
+                const otherQuestion = otherItem.querySelector('.faq-question');
+                if (otherQuestion) {
+                  otherQuestion.setAttribute('aria-expanded', 'false');
+                }
+                const otherAnswer = otherItem.querySelector('.faq-answer');
+                if (otherAnswer) {
+                  otherAnswer.style.maxHeight = '0';
+                }
+              }
+            });
+          } else {
+            // Smooth animation toggle
+            if (isOpen) {
+              // Closing this item
+              item.classList.remove('open');
+              question.setAttribute('aria-expanded', 'false');
+              answer.style.maxHeight = '0';
+            } else {
+              // Opening this item, close all others first (single-open)
+              faqItems.forEach(otherItem => {
+                if (otherItem !== item && otherItem.classList.contains('open')) {
+                  otherItem.classList.remove('open');
+                  const otherQuestion = otherItem.querySelector('.faq-question');
+                  if (otherQuestion) {
+                    otherQuestion.setAttribute('aria-expanded', 'false');
+                  }
+                  const otherAnswer = otherItem.querySelector('.faq-answer');
+                  if (otherAnswer) {
+                    otherAnswer.style.maxHeight = '0';
+                  }
+                }
+              });
+
+              // Open this item
+              item.classList.add('open');
+              question.setAttribute('aria-expanded', 'true');
+
+              // Trigger reflow for animation
+              void answer.offsetWidth;
+              answer.style.maxHeight = answer.scrollHeight + 'px';
+            }
+          }
+        });
+      }
+    });
+  }
+});
+
 // Hero section
 function renderHero(container, pageData) {
   const data = pageData?.props?.landingContent;
   const hero = document.createElement('section');
   hero.className = 'hero';
-  // Safely render hero background image with fallback
-  const heroBgImage = data && data.hero_bg_image ? data.hero_bg_image : 'assets/images/hero-garden.jpg';
-  hero.innerHTML = `
-    <div class="hero-bg">
-      <img src="${heroBgImage}" alt="Hero background" class="hero-bg-image">
-      <div class="hero-bg-gradient"></div>
-    </div>
-    <div class="hero-threejs"></div>
-    <div class="hero-content">
-      <div class="hero-tag">${data.hero_tag}</div>
-      <h1 class="hero-title"><span class="accent">${data.hero_title}</span></h1>
-      <p class="hero-subtitle">${data.hero_subtitle}</p>
-      <div class="hero-buttons">
-        <button class="btn btn-primary">${data.cta_button_text}</button>
-        <button class="btn btn-outline">${data.cta_text}</button>
-      </div>
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-value">1</div>
-          <div class="stat-label">Gateway</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">8</div>
-          <div class="stat-label">Zone</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-value">Rp0</div>
-          <div class="stat-label">Offline</div>
-        </div>
-      </div>
+
+  // Hero video source - use chapter-1.mp4 as the full-screen background video
+  const heroVideoSource = 'assets/videos/chapter-1.mp4';
+
+  // Hero intro content - editorial layout centered vertically
+  const introHTML = `
+    <div class="hero-eyebrow">SMART AGRICULTURE • IoT TECHNOLOGY</div>
+    <h1 class="hero-headline">"Grow smarter.<br>Live greener."</h1>
+    <p class="hero-supporting">Teknologi cerdas untuk masa depan pertanian.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary hero-cta-primary">Jelajahi Smart Garden</button>
+      <button class="btn btn-secondary hero-cta-secondary">Pelajari Teknologi</button>
     </div>
   `;
+
+  hero.innerHTML = `
+    <!-- Full-screen hero video background -->
+    <div class="hero-video-wrapper">
+      <video playsinline loop muted preload="metadata" autoplay>
+        <source src="${heroVideoSource}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <!-- Hero content overlay - sits on top of video -->
+    <div class="hero-content">
+      ${introHTML}
+    </div>
+
+    <!-- Scroll indicator at bottom center -->
+    <div class="hero-scroll-indicator">
+      <span class="hero-scroll-label">Scroll untuk menjelajahi</span>
+      <svg width="1.5rem" height="1.5rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <polyline points="6 9 12 15 18 9"></polyline>
+      </svg>
+    </div>
+  `;
+
   container.appendChild(hero);
+
+  // Initialize hero video and interactions
+  initHeroVideo();
 }
 
 // Capabilities section
@@ -519,6 +744,7 @@ function renderCapabilities(container, pageData) {
   const capabilities = pageData?.props?.landingContent.capabilities;
   const capSection = document.createElement('section');
   capSection.className = 'capabilities';
+  capSection.id = 'capabilities';
   capSection.innerHTML = `
     <div class="section-header">
       <div class="section-tag">Kapasitas Utama</div>
@@ -544,6 +770,7 @@ function renderSteps(container, pageData) {
   // For now, render a simplified version
   const stepsSection = document.createElement('section');
   stepsSection.className = 'steps';
+  stepsSection.id = 'steps';
   stepsSection.innerHTML = `
     <div class="section-header">
       <div class="section-tag">Cara Kerja</div>
@@ -570,6 +797,7 @@ function renderShowcase(container, pageData) {
   const showcase = pageData?.props?.landingContent;
   const showcaseSection = document.createElement('section');
   showcaseSection.className = 'showcase';
+  showcaseSection.id = 'showcase';
   showcaseSection.innerHTML = `
     <div class="section-header">
       <div class="section-tag">Tampilan Sistem</div>
@@ -597,6 +825,7 @@ function renderCTA(container, pageData) {
   const data = pageData?.props?.landingContent;
   const ctaSection = document.createElement('section');
   ctaSection.className = 'cta';
+  ctaSection.id = 'cta';
   ctaSection.innerHTML = `
     <div class="cta-bg">
       <img src="${data.video_poster}" alt="CTA background" loading="lazy">
@@ -649,11 +878,11 @@ function renderFooter(container) {
           <h4 class="footer-title">Kontak</h4>
           <div class="footer-contact">
             <div class="contact-item">
-              <span class="contact-icon">📧</span>
+              <span class="contact-icon" aria-label="Email">📧</span>
               <support@smartgarden.example.com>
             </div>
             <div class="contact-item">
-              <span class="contact-icon">📞</span>
+              <span class="contact-icon" aria-label="Phone">📞</span>
               <span>+62 812-3456-7890</span>
             </div>
           </div>
@@ -671,6 +900,35 @@ function renderFooter(container) {
   container.appendChild(footer);
 }
 
+// FAQ accordion renderer - renders FAQ items from page JSON data
+function renderFAQ(container, pageData) {
+  const data = pageData?.props?.landingContent;
+  const faqs = data && data.faqs ? data.faqs : [];
+
+  if (faqs.length === 0) return;
+
+  const faqSection = document.createElement('section');
+  faqSection.className = 'faq';
+  faqSection.innerHTML = `
+    <div class="faq-list">
+      ${faqs.map((faq, index) => `
+        <div class="faq-item" id="faq-${index}" role="region" aria-labelledby="faq-question-${index}">
+          <button class="faq-question" aria-expanded="${index === 0 ? 'true' : 'false'}" aria-controls="faq-answer-${index}">
+            <span>${faq.q}</span>
+            <svg class="faq-icon" width="1.5rem" height="1.5rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+          <div class="faq-answer" id="faq-answer-${index}" aria-hidden="true">
+            <div class="faq-answer-inner">${faq.a}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  container.appendChild(faqSection);
+}
 // ==========================================================================
 // Fallback UI - Render basic UI when JSON data is unavailable
 // ==========================================================================
@@ -692,14 +950,15 @@ function renderFallbackUI(container) {
           <a href="#cta" class="nav-link">CTA</a>
         </nav>
         <div class="header-actions">
-          <button class="btn btn-ghost mobile-menu-btn" aria-label="Toggle menu">
-            <svg width="1.25rem" height="1.25rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M3 12l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
-              <circle cx="8" cy="12" r="5" />
+          <button class="btn btn-ghost mobile-menu-btn" aria-label="Toggle menu" aria-controls="nav-desktop" aria-expanded="false">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
           </button>
           <button class="btn btn-ghost btn-ghost theme-toggle" aria-label="Toggle theme" id="theme-toggle">
-            <svg width="1.25rem" height="1.25rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <circle cx="12" cy="12" r="5" />
               <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
             </svg>
@@ -798,11 +1057,11 @@ function renderFallbackUI(container) {
             <h4 class="footer-title" style="font-size: 1rem; color: var(--brand-ink); margin-bottom: 0.5rem;">Kontak</h4>
             <div class="footer-contact" style="font-size: 0.875rem; color: var(--neutral-400); gap: 0.5rem;">
               <div class="contact-item" style="display: flex; align-items: center; gap: 0.5rem;">
-                <span class="contact-icon">📧</span>
+                <span class="contact-icon" aria-label="Email">📧</span>
                 <a href="mailto:support@smartgarden.example.com" style="color: var(--neutral-400);">support@smartgarden.example.com</a>
               </div>
               <div class="contact-item" style="display: flex; align-items: center; gap: 0.5rem;">
-                <span class="contact-icon">📞</span>
+                <span class="contact-icon" aria-label="Phone">📞</span>
                 <span style="color: var(--neutral-400);">+62 812-3456-7890</span>
               </div>
             </div>
@@ -849,6 +1108,43 @@ function toggleTheme() {
       </svg>`;
     }
   }
+}
+
+// ==========================================================================
+// Initialize hero video - full-screen background video with content on top
+// ==========================================================================
+function initHeroVideo() {
+  const videos = document.querySelectorAll('hero video');
+  // Actually the video is inside .hero-video-wrapper, select it properly
+  const heroVideo = document.querySelector('.hero-video-wrapper video');
+  if (!heroVideo) return;
+
+  // Ensure video plays inline and is muted
+  heroVideo.muted = true;
+  heroVideo.playsinline = true;
+  heroVideo.loop = true;
+
+  // Set video to fill the hero wrapper (positioned absolute within relative wrapper)
+  function setVideoSize() {
+    heroVideo.style.width = '100%';
+    heroVideo.style.height = '100%';
+    heroVideo.style.objectFit = 'cover';
+    // Position absolute within relative .hero-video-wrapper
+    heroVideo.style.position = 'absolute';
+    heroVideo.style.top = 0;
+    heroVideo.style.left = 0;
+    heroVideo.style.zIndex = 0;
+  }
+
+  setVideoSize();
+  window.addEventListener('resize', setVideoSize);
+
+  // Hide video controls and prevent default mobile controls
+  heroVideo.setAttribute('controls', 'none');
+  heroVideo.style.opacity = 1;
+
+  // On mobile, we may need to user gesture to start video play
+  // The autoplay + muted should work on most mobile browsers now
 }
 
 // ==========================================================================
@@ -927,7 +1223,11 @@ document.addEventListener('DOMContentLoaded', () => {
       // Continue without Three.js - UI will render normally
       return;
     }
-    initThreeJS();
+    try {
+      initThreeJS();
+    } catch (e) {
+      console.error('Three.js initialization failed, continuing without background visualization', e);
+    }
   }
 
   initThreeJSSafely();
@@ -950,6 +1250,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Rotate sensor values visualization
     if (soilGroup) {
       soilGroup.rotation.y = now * 0.2;
+    }
+
+    if (renderer && scene && camera) {
+      renderer.render(scene, camera);
     }
 
     requestAnimationFrame(animateGarden);
@@ -993,3 +1297,8 @@ setTimeout(() => {
     console.warn('Three.js did not load within timeout period. UI will function without background visualization.');
   }
 }, 5000);
+
+// GSAP ScrollTrigger initialization - NO LONGER NEEDED for video hero
+// The new hero is a full-screen video with content overlaid.
+// ScrollTrigger was only needed for the chapter-based hero structure.
+// The scroll indicator at the bottom simply scrolls the page normally.
