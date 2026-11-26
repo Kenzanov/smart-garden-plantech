@@ -37,8 +37,8 @@ class DatabaseSeeder extends Seeder
         $this->command->info("User 2 created: {$user2->email} / password");
 
         // 3. Two devices (one per user) - generate plain API keys
-        $plainKey1 = 'dev_' . Str::random(16);
-        $plainKey2 = 'dev_' . Str::random(16);
+        $plainKey1 = 'dev_'.Str::random(16);
+        $plainKey2 = 'dev_'.Str::random(16);
 
         $device1 = Device::factory()->withPlainKey($plainKey1)->create(['id_user' => $user1->id_user]);
         $this->command->info("Device 1 created for {$user1->nama}: {$device1->nama_perangkat}");

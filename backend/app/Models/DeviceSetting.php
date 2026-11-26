@@ -14,8 +14,11 @@ class DeviceSetting extends Model
     use HasFactory;
 
     protected $table = 'device_settings';
+
     protected $primaryKey = 'id_setting';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
 
     protected function casts(): array

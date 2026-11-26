@@ -4,27 +4,37 @@
 
 @section('content')
     {{-- Hero Section --}}
-    <section class="relative min-h-[90vh] flex items-center justify-center bg-cover bg-center" style="background-image: url('{{ asset('images/hero-garden.jpg') }}');">
-        {{-- Fallback background for development --}}
-        <div class="absolute inset-0 bg-gradient-to-b from-forest-ink/60 to-forest-ink/80" aria-hidden="true"></div>
+    <section class="sticky top-0 z-0 h-screen overflow-hidden" aria-label="Hero Plantech">
+        <video class="absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline poster="{{ asset('images/hero.jpg') }}" aria-hidden="true">
+            <source src="{{ asset('videos/hero.mp4') }}" type="video/mp4">
+        </video>
 
-        <div class="container-main relative z-10 text-center text-pure-white py-20">
+        <div class="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center text-white text-shadow">
             <h1 class="font-serif text-display md:text-heading-lg lg:text-display tracking-[-0.012em] mb-6 leading-tight">
                 Tanaman sehat, tanpa lupa menyiram.
             </h1>
-            <p class="text-body md:text-heading-sm max-w-2xl mx-auto mb-10 text-pure-white/90">
-                Sistem penyiraman otomatis berbasis kelembaban tanah. Sensor membaca, ESP32 memutuskan, pompa menyiram — Anda cukup pantau dari HP.
-            </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <x-button variant="primary" size="lg" href="#login">
-                    Mulai Pantau
-                </x-button>
+                @guest
+                    <x-button variant="primary" size="lg" href="{{ route('login') }}">
+                        Mulai Pantau
+                    </x-button>
+                @else
+                    @if (Auth::user()->isAdmin())
+                        <x-button variant="primary" size="lg" href="{{ route('admin.kelola') }}">
+                            Ke Dashboard
+                        </x-button>
+                    @else
+                        <x-button variant="primary" size="lg" href="{{ route('dashboard') }}">
+                            Ke Dashboard
+                        </x-button>
+                    @endif
+                @endguest
                 <x-button variant="outline-white" size="lg" href="#cara-kerja">
                     Lihat Cara Kerja
                 </x-button>
             </div>
-            <p class="mt-8 text-body-sm text-pure-white/60 flex items-center justify-center gap-2">
-                <svg class="w-5 h-5 animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <p class="mt-8 text-body-sm text-white/80 flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 animate-bounce text-pure-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M12 5v14M19 12l-7 7-7-7"/>
                 </svg>
                 Scroll to Explore
@@ -33,11 +43,11 @@
     </section>
 
     {{-- Mengapa Plantech --}}
-    <section id="fitur" class="section-forest">
+    <section id="fitur" class="section-forest relative z-10 py-20">
         <div class="container-main">
             <header class="text-center mb-16">
-                <h2 class="font-serif text-heading-lg tracking-[-0.012em] mb-4">Mengapa Plantech</h2>
-                <p class="text-body text-pure-white/70 max-w-2xl mx-auto">Empat alasan mengapa pecinta tanaman memilih sistem kami</p>
+                <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Mengapa Plantech</h2>
+                <p class="text-body text-pure-white/70 max-w-[60ch] mx-auto">Empat alasan mengapa pecinta tanaman memilih sistem kami</p>
             </header>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -71,8 +81,8 @@
                                 @endswitch
                             </svg>
                         </div>
-                        <h3 class="font-serif text-subheading tracking-[-0.012em] mb-2">{{ $benefit['title'] }}</h3>
-                        <p class="text-body-sm text-charcoal/80">{{ $benefit['desc'] }}</p>
+                        <h3 class="font-serif text-subheading tracking-[-0.012em] mb-2 text-charcoal">{{ $benefit['title'] }}</h3>
+                        <p class="text-body-sm text-charcoal">{{ $benefit['desc'] }}</p>
                     </x-card>
                 @endforeach
             </div>
@@ -80,11 +90,11 @@
     </section>
 
     {{-- Masalah yang Kami Selesaikan --}}
-    <section class="section-bone">
+<section class="section-bone relative z-10 py-20">
         <div class="container-main">
             <header class="text-center mb-16">
-                <h2 class="font-serif text-heading-lg tracking-[-0.012em] mb-4">Masalah yang Kami Selesaikan</h2>
-                <p class="text-body text-pewter max-w-2xl mx-auto">Tantangan nyata yang dihadapi pemilik tanaman</p>
+                <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Kata Pengguna</h2>
+                <p class="text-body text-charcoal/80 max-w-[60ch] mx-auto">Feedback dari komunitas Plantech</p>
             </header>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -94,8 +104,8 @@
                     ['color' => 'sage', 'title' => 'Tidak Bisa Memantau dari Jauh', 'desc' => 'Tidak ada visibilitas kondisi tanah secara real-time, hanya bisa menebak-nebak kapan harus menyiram.'],
                 ] as $index => $problem)
                     <x-card variant="{{ $problem['color'] }}">
-                        <h3 class="font-serif text-subheading tracking-[-0.012em] mb-2">{{ $problem['title'] }}</h3>
-                        <p class="text-body text-charcoal/80">{{ $problem['desc'] }}</p>
+                        <h3 class="font-serif text-subheading tracking-[-0.012em] mb-2 text-charcoal">{{ $problem['title'] }}</h3>
+                        <p class="text-body text-charcoal">{{ $problem['desc'] }}</p>
                     </x-card>
                 @endforeach
             </div>
@@ -103,11 +113,11 @@
     </section>
 
     {{-- Cara Kerja --}}
-    <section id="cara-kerja" class="section-bone">
+    <section id="cara-kerja" class="section-bone relative z-10 py-20">
         <div class="container-main">
             <header class="text-center mb-16">
-                <h2 class="font-serif text-heading-lg tracking-[-0.012em] mb-4">Cara Kerja</h2>
-                <p class="text-body text-pewter max-w-2xl mx-auto">Alur kerja sistem Plantech dalam 4 langkah</p>
+                <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Cara Kerja</h2>
+                <p class="text-body text-charcoal/80 max-w-[60ch] mx-auto">Alur kerja sistem Plantech dalam 4 langkah</p>
             </header>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -122,8 +132,8 @@
                             {{ $step['step'] }}
                         </div>
                         <x-card variant="default" class="pt-16">
-                            <h3 class="font-serif text-subheading tracking-[-0.012em] mb-2">{{ $step['title'] }}</h3>
-                            <p class="text-body text-charcoal/80">{{ $step['desc'] }}</p>
+                            <h3 class="font-serif text-subheading tracking-[-0.012em] mb-2 text-charcoal">{{ $step['title'] }}</h3>
+                            <p class="text-body text-charcoal">{{ $step['desc'] }}</p>
                         </x-card>
                         @if ($index < 3)
                             <div class="hidden lg:block absolute left-full top-8 w-full h-0.5 bg-moss" style="width: calc(50% - 6rem);"></div>
@@ -135,7 +145,7 @@
     </section>
 
     {{-- Statistik Spesifikasi --}}
-    <section class="bg-forest-ink text-pure-white py-12">
+    <section class="bg-forest-ink text-pure-white py-12 relative z-10 py-20">
         <div class="container-main">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                 <div>
@@ -159,11 +169,11 @@
     </section>
 
     {{-- Kata Pengguna --}}
-    <section class="section-bone">
+    <section class="section-bone relative z-10 py-20">
         <div class="container-main">
             <header class="text-center mb-16">
-                <h2 class="font-serif text-heading-lg tracking-[-0.012em] mb-4">Kata Pengguna</h2>
-                <p class="text-body text-pewter max-w-2xl mx-auto">Feedback dari komunitas Plantech</p>
+                <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Kata Pengguna</h2>
+                <p class="text-body text-charcoal/80 max-w-[60ch] mx-auto">Feedback dari komunitas Plantech</p>
             </header>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -183,14 +193,63 @@
         </div>
     </section>
 
+    {{-- Tentang --}}
+    <section id="tentang" class="section-bone relative z-10 py-20">
+        <div class="container-main">
+            <header class="text-center mb-16">
+                <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Tentang Plantech</h2>
+                <p class="text-body text-charcoal/80 max-w-[60ch] mx-auto">Misi kami: membuat perawatan tanaman jadi mudah, efisien, dan menyenangkan</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="font-serif text-heading tracking-[-0.012em] mb-4">Smart Garden untuk Semua Orang</h3>
+                    <p class="text-body text-charcoal/80 mb-4">
+                        Plantech lahir dari kebutuhan nyata: tanaman yang layu karena lupa disiram, atau justru busuk karena kelebihan air.
+                        Kami menggabungkan sensor kelembaban tanah, mikrokontroler ESP32, dan dashboard web modern jadi satu sistem terintegrasi.
+                    </p>
+                    <p class="text-body text-charcoal/80 mb-4">
+                        Logika penyiraman berjalan sepenuhnya di perangkat (edge computing), sehingga tetap berfungsi saat Wi-Fi putus.
+                        Data telemetri dikirim ke server setiap 10 detik untuk visualisasi dan pengendalian jarak jauh.
+                    </p>
+                    <p class="text-body text-charcoal/80">
+                        Estimasi biaya prototipe: ±Rp 450–500 ribu. Cocok untuk hobi, riset, maupun skala kecil komersial.
+                    </p>
+                </div>
+                <div class="relative">
+                    {{-- Placeholder image dengan lazy loading --}}
+                    <div class="aspect-video bg-ash-gray rounded-[var(--radius-card)] border border-moss flex items-center justify-center">
+                        <svg class="w-24 h-24 text-pewter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M12 8v8M8 12h8"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     {{-- CTA --}}
-    <section class="section-forest text-center">
+    <section class="section-forest text-center relative z-10 py-20">
         <div class="container-main">
             <h2 class="font-serif text-heading-lg tracking-[-0.012em] mb-4">Mulai merawat tanaman dengan cerdas</h2>
             <p class="text-body text-pure-white/70 max-w-xl mx-auto mb-8">Gabungkan ribuan pemilik tanaman yang sudah beralih ke penyiraman otomatis Plantech.</p>
-            <x-button variant="primary" size="lg" href="#login">
-                Masuk ke Dashboard
-            </x-button>
+            @guest
+                <x-button variant="primary" size="lg" href="{{ route('login') }}">
+                    Masuk ke Dashboard
+                </x-button>
+            @else
+                @if (Auth::user()->isAdmin())
+                    <x-button variant="primary" size="lg" href="{{ route('admin.kelola') }}">
+                        Ke Dashboard
+                    </x-button>
+                @else
+                    <x-button variant="primary" size="lg" href="{{ route('dashboard') }}">
+                        Ke Dashboard
+                    </x-button>
+                @endif
+            @endguest
         </div>
     </section>
 @endsection

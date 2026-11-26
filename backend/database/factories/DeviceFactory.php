@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Device;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -12,9 +13,10 @@ class DeviceFactory extends Factory
 
     public function definition(): array
     {
-        $plainKey = 'dev_' . Str::random(16);
+        $plainKey = 'dev_'.Str::random(16);
+
         return [
-            'id_user' => null,
+            'id_user' => User::factory(),
             'nama_perangkat' => fake()->words(3, true),
             'lokasi' => fake()->optional()->streetAddress(),
             'api_key_hash' => bcrypt($plainKey),

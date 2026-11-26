@@ -13,6 +13,7 @@ class SensorReadingFactory extends Factory
     {
         $kelembaban = fake()->numberBetween(0, 10000) / 100;
         $statusPompa = $kelembaban < 40;
+
         return [
             'id_device' => null,
             'kelembaban_persen' => $kelembaban,

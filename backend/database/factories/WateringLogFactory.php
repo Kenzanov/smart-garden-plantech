@@ -14,6 +14,7 @@ class WateringLogFactory extends Factory
         $mulai = fake()->dateTimeBetween('-30 days', 'now');
         $durasi = fake()->numberBetween(10, 30);
         $selesai = (clone $mulai)->modify("+{$durasi} seconds");
+
         return [
             'id_device' => null,
             'mulai' => $mulai,

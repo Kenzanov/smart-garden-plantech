@@ -31,7 +31,7 @@
     --radius-input: 33px;
 
     /* Spacing */
-    --spacing-section-gap: 50px;
+    --spacing-section-gap: 80px;
     --spacing-card-padding: 30px;
     --spacing-button-padding-x: 24px;
     --spacing-button-padding-y: 10px;
@@ -49,11 +49,23 @@
         font-family: var(--font-sans);
         background-color: var(--color-bone);
         color: var(--color-charcoal);
+        scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+
+    :target {
+        scroll-margin-top: 7rem;
     }
 
     body {
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+        overflow-x: clip;
     }
 
     h1, h2, h3, h4, h5, h6, .font-serif {
@@ -90,6 +102,9 @@
         display: flex;
         white-space: nowrap;
         animation: var(--animate-marquee);
+    }
+    .marquee-strip:hover .marquee-content {
+        animation-play-state: paused;
     }
     .marquee-item {
         display: flex;
@@ -238,5 +253,24 @@
     .nav-pill-item.active {
         background-color: var(--color-forest-ink);
         color: var(--color-pure-white);
+    }
+
+    /* Header scroll state */
+    .site-header {
+        background: color-mix(in srgb, var(--color-forest-ink) 30%, transparent);
+        backdrop-filter: blur(4px);
+        transition: background-color 300ms ease;
+    }
+    .site-header[data-scrolled="true"] {
+        background: var(--color-forest-ink);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    /* Hero text shadow */
+    .text-shadow {
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
 }

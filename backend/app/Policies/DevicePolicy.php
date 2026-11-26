@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Device;
+use App\Models\User;
+
+class DevicePolicy
+{
+    public function view(User $user, Device $device): bool
+    {
+        return $user->id_user === $device->id_user || $user->isAdmin();
+    }
+
+    public function update(User $user, Device $device): bool
+    {
+        return $user->id_user === $device->id_user || $user->isAdmin();
+    }
+
+    public function delete(User $user, Device $device): bool
+    {
+        return $user->isAdmin();
+    }
+
+    public function sendCommand(User $user, Device $device): bool
+    {
+        return $user->id_user === $device->id_user || $user->isAdmin();
+    }
+
+    public function updateSettings(User $user, Device $device): bool
+    {
+        return $user->id_user === $device->id_user || $user->isAdmin();
+    }
+}

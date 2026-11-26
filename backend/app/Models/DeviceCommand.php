@@ -7,16 +7,20 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['id_device', 'id_user', 'aksi', 'status'])]
+#[Fillable(['id_device', 'id_user', 'aksi', 'status', 'dibuat_pada'])]
 class DeviceCommand extends Model
 {
     /** @use HasFactory<DeviceCommandFactory> */
     use HasFactory;
 
     protected $table = 'device_commands';
+
     protected $primaryKey = 'id_command';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = false;
 
     protected function casts(): array

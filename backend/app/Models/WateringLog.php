@@ -14,8 +14,11 @@ class WateringLog extends Model
     use HasFactory;
 
     protected $table = 'watering_logs';
+
     protected $primaryKey = 'id_log';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
 
     protected function casts(): array

@@ -11,3 +11,5 @@ Thumbs.db
 .cache/
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
+raw/
+*:Zone.Identifier

@@ -14,8 +14,11 @@ class Device extends Model
     use HasFactory;
 
     protected $table = 'devices';
+
     protected $primaryKey = 'id_device';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
 
     protected function casts(): array
@@ -63,6 +66,7 @@ class Device extends Model
         if (! $this->last_seen) {
             return false;
         }
+
         return $this->last_seen->diffInMinutes(now()) <= 5;
     }
 }

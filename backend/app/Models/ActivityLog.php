@@ -14,9 +14,13 @@ class ActivityLog extends Model
     use HasFactory;
 
     protected $table = 'activity_logs';
+
     protected $primaryKey = 'id_log';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = false;
 
     protected function casts(): array

@@ -14,9 +14,13 @@ class SensorReading extends Model
     use HasFactory;
 
     protected $table = 'sensor_readings';
+
     protected $primaryKey = 'id_reading';
+
     public $incrementing = true;
+
     protected $keyType = 'int';
+
     public $timestamps = false;
 
     protected function casts(): array
