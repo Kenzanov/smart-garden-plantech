@@ -6,9 +6,9 @@
 <div class="section-bone">
     <div class="container-main">
         {{-- Sidebar Navigation --}}
-        <div class="flex flex-col lg:flex-row gap-6">
+        <div class="flex flex-col lg:flex-row gap-6 pt-[7rem]">
             {{-- Sidebar --}}
-            <aside class="lg:w-64 flex-shrink-0">
+            <aside class="lg:w-64 flex-shrink-0 sticky top-[7rem]">
                 <nav class="bg-pure-white rounded-[var(--radius-card)] border border-moss p-4" aria-label="Navigasi dashboard">
                     <ul class="space-y-2">
                         <li>
@@ -122,7 +122,7 @@
                                         type="number" 
                                         id="ambang_bawah" 
                                         name="ambang_bawah" 
-                                        value="{{ old('ambang_bawah', $settings->ambang_bawah ?? 30) }}" 
+                                        value="{{ old('ambang_bawah', $settings->ambang_bawah ?? 40) }}" 
                                         min="0" 
                                         max="99" 
                                         class="input"
@@ -144,7 +144,7 @@
                                         type="number" 
                                         id="ambang_atas" 
                                         name="ambang_atas" 
-                                        value="{{ old('ambang_atas', $settings->ambang_atas ?? 70) }}" 
+                                        value="{{ old('ambang_atas', $settings->ambang_atas ?? 60) }}" 
                                         min="1" 
                                         max="100" 
                                         class="input"
@@ -166,26 +166,26 @@
                                 </div>
                                 <div class="relative h-6 bg-ash-gray rounded-[var(--radius-pill)] overflow-hidden">
                                     {{-- Dry zone --}}
-                                    <div class="absolute top-0 bottom-0 bg-red-100" style="width: {{ old('ambang_bawah', $settings->ambang_bawah ?? 30) }}%; left: 0;"></div>
-                                    {{-- Optimal zone --}}
-                                    <div class="absolute top-0 bottom-0 bg-vivid-lime/30" 
-                                        style="left: {{ old('ambang_bawah', $settings->ambang_bawah ?? 30) }}%; width: {{ (old('ambang_atas', $settings->ambang_atas ?? 70) - old('ambang_bawah', $settings->ambang_bawah ?? 30)) }}%;"></div>
-                                    {{-- Wet zone --}}
-                                    <div class="absolute top-0 bottom-0 bg-blue-100" 
-                                        style="left: {{ old('ambang_atas', $settings->ambang_atas ?? 70) }}%; right: 0;"></div>
-                                    {{-- Threshold markers --}}
-                                    <div class="absolute top-0 bottom-0 w-px bg-forest-ink" 
-                                        style="left: {{ old('ambang_bawah', $settings->ambang_bawah ?? 30) }}%;" 
-                                        id="marker-bawah"></div>
-                                    <div class="absolute top-0 bottom-0 w-px bg-red-600" 
-                                        style="left: {{ old('ambang_atas', $settings->ambang_atas ?? 70) }}%;" 
-                                        id="marker-atas"></div>
+<div class="absolute top-0 bottom-0 bg-red-100" style="width: {{ old('ambang_bawah', $settings->ambang_bawah ?? 40) }}%; left: 0;"></div>
+                                     {{-- Optimal zone --}}
+                                     <div class="absolute top-0 bottom-0 bg-vivid-lime/30" 
+                                         style="left: {{ old('ambang_bawah', $settings->ambang_bawah ?? 40) }}%; width: {{ (old('ambang_atas', $settings->ambang_atas ?? 60) - old('ambang_bawah', $settings->ambang_bawah ?? 40)) }}%;"></div>
+                                     {{-- Wet zone --}}
+                                     <div class="absolute top-0 bottom-0 bg-blue-100" 
+                                         style="left: {{ old('ambang_atas', $settings->ambang_atas ?? 60) }}%; right: 0;"></div>
+                                     {{-- Threshold markers --}}
+                                     <div class="absolute top-0 bottom-0 w-px bg-forest-ink" 
+                                         style="left: {{ old('ambang_bawah', $settings->ambang_bawah ?? 40) }}%;" 
+                                         id="marker-bawah"></div>
+                                     <div class="absolute top-0 bottom-0 w-px bg-red-600" 
+                                         style="left: {{ old('ambang_atas', $settings->ambang_atas ?? 60) }}%;" 
+                                         id="marker-atas"></div>
                                 </div>
-                                <div class="flex justify-between text-caption mt-2">
-                                    <span class="text-red-600 font-medium" id="label-bawah">Kering (< {{ old('ambang_bawah', $settings->ambang_bawah ?? 30) }}%)</span>
-                                    <span class="text-forest-ink font-medium" id="label-optimal">Optimal</span>
-                                    <span class="text-blue-600 font-medium" id="label-atas">Basah (> {{ old('ambang_atas', $settings->ambang_atas ?? 70) }}%)</span>
-                                </div>
+<div class="flex justify-between text-caption mt-2">
+                                     <span class="text-red-600 font-medium" id="label-bawah">Kering (< {{ old('ambang_bawah', $settings->ambang_bawah ?? 40) }}%)</span>
+                                     <span class="text-forest-ink font-medium" id="label-optimal">Optimal</span>
+                                     <span class="text-blue-600 font-medium" id="label-atas">Basah (> {{ old('ambang_atas', $settings->ambang_atas ?? 60) }}%)</span>
+                                 </div>
                             </div>
                         </x-card>
 
@@ -329,7 +329,7 @@
 
                         {{-- Submit Buttons --}}
                         <div class="flex flex-col sm:flex-row gap-4">
-                            <button type="submit" class="btn-primary flex-1 py-4 text-lg font-medium">
+                            <button type="submit" class="btn-primary flex-1">
                                 <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                     <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
                                     <polyline points="17 21 17 13 7 13 7 21"></polyline>
@@ -337,7 +337,7 @@
                                 </svg>
                                 Simpan Pengaturan
                             </button>
-                            <a href="{{ route('dashboard') }}" class="btn-secondary flex-1 text-center py-4">Kembali ke Dashboard</a>
+                            <a href="{{ route('dashboard') }}" class="btn-secondary flex-1 text-center">Kembali ke Dashboard</a>
                         </div>
                     </form>
                 @elseif ($selectedDeviceId && !$device)
@@ -380,8 +380,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const ambangAtas = document.getElementById('ambang_atas');
     
     function updateVisuals() {
-        const bawah = parseInt(ambangBawah.value) || 0;
-        const atas = parseInt(ambangAtas.value) || 100;
+        const bawah = parseInt(ambangBawah.value) || 40;
+        const atas = parseInt(ambangAtas.value) || 60;
         
         if (bawah >= atas) {
             ambangAtas.setCustomValidity('Ambang atas harus lebih besar dari ambang bawah');

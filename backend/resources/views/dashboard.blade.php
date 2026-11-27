@@ -5,10 +5,21 @@
 @section('content')
 <div class="section-bone">
     <div class="container-main">
+        {{-- Page Title / Breadcrumb --}}
+        <header class="mb-8">
+            <nav class="flex items-center gap-2 text-body-sm text-pewter mb-4" aria-label="Breadcrumb">
+                <a href="/" class="hover:text-forest-ink transition-colors">Beranda</a>
+                <span>/</span>
+                <span class="text-charcoal font-medium">Dashboard</span>
+            </nav>
+            <h1 class="font-serif text-heading tracking-[-0.012em] mb-2">Dashboard</h1>
+            <p class="text-body text-charcoal/80 max-w-[60ch]">Pantau kondisi tanaman dan kendalikan penyiraman dari sini.</p>
+        </header>
+
         {{-- Sidebar Navigation --}}
-        <div class="flex flex-col lg:flex-row gap-6">
+        <div class="flex flex-col lg:flex-row gap-6 pt-[7rem]">
             {{-- Sidebar --}}
-            <aside class="lg:w-64 flex-shrink-0">
+            <aside class="lg:w-64 flex-shrink-0 sticky top-[7rem]">
                 <nav class="bg-pure-white rounded-[var(--radius-card)] border border-moss p-4" aria-label="Navigasi dashboard">
                     <ul class="space-y-2">
                         <li>
@@ -88,8 +99,36 @@
                     </x-card>
                 @else
                     @foreach ($devices as $device)
-                        <div x-data="deviceDashboard({{ $device->id_device }})" x-init="init()" class="device-dashboard" :key="device.id_device">
-                            {{-- Device Header --}}
+<div x-data="deviceDashboard({{ $device->id_device }})" x-init="init()" class="device-dashboard" :key="device.id_device" x-cloak>
+    {{-- Confirmation Dialog --}}
+    <x-confirm-dialog id="confirm-pump-off"
+                      title="Matikan Pompa"
+                      message="Pompa akan segera dimatikan. Pastikan ini adalah keputusan yang tepat untuk tanaman Anda."
+                      confirm-label="Ya, Matikan Pompa"
+                      cancel-label="Batal"
+                      confirm-variant="danger"
+                      x-bind:open="showConfirm"
+                      @close="showConfirm = false"
+                      @confirm="showConfirm = false; sendCommand('pump_off')">
+    </x-confirm-dialog>
+    {{-- Skeleton Loading --}}
+    <div x-show="loading" class="space-y-6 pt-6">
+        <x-skeleton type="card-header" count="2" />
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <x-skeleton type="gauge" />
+            <x-skeleton type="card-header" count="1" />
+            <x-skeleton type="card-header" count="1" />
+        </div>
+        <x-skeleton type="card-header" count="1" />
+        <div class="grid grid-cols-2 gap-4">
+            <x-skeleton type="button" />
+            <x-skeleton type="button" />
+        </div>
+    </div>
+
+    {{-- Content --}}
+    <div x-show="!loading" class="space-y-8">
+        {{-- Device Header --}}
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                                 <div>
                                     <h1 class="font-serif text-heading tracking-[-0.012em]">{{ $device->nama_perangkat }}</h1>
@@ -101,7 +140,7 @@
                                         <span class="w-2.5 h-2.5 rounded-full" :class="device.is_online ? 'bg-forest-ink' : 'bg-pewter'"></span>
                                         <span x-text="device.is_online ? 'Online' : 'Offline'"></span>
                                     </span>
-                                    <span class="text-body-sm text-pewter hidden sm:inline" x-text="'Terakhir: ' + device.last_seen"></span>
+                                    <span class="text-body-sm text-pewter hidden sm:inline" x-text="'Terakhir diperbarui ' + relativeTime(device.last_seen)"></span>
                                 </div>
                             </div>
 
@@ -126,15 +165,15 @@
                                             <div class="absolute inset-0 flex items-center justify-center">
                                                 <div class="text-center">
                                                     <p class="font-serif text-display text-forest-ink font-medium" x-text="device.kelembaban !== null ? device.kelembaban + '%' : '--%'"></p>
-                                                    <p class="text-body-sm text-pewter" x-text="device.kelembaban !== null ? '' : 'Belum ada data'"></p>
+                                                    <p class="text-body-sm text-pewter" x-text="device.kelembaban !== null ? '' : 'Nyalakan perangkat atau simulator untuk mulai menerima data.'"></p>
                                                 </div>
                                             </div>
                                         </div>
                                         
                                         {{-- Threshold indicators --}}
-                                        <div class="w-full flex justify-between text-caption text-pewter mt-2" x-show="device.settings">
-                                            <span x-text="'Bawah: ' + device.settings.ambang_bawah + '%'"></span>
-                                            <span x-text="'Atas: ' + device.settings.ambang_atas + '%'"></span>
+                                        <div class="w-full flex justify-between text-caption text-pewter mt-2 px-4">
+                                            <span x-text="'Bawah: ' + (device.settings?.ambang_bawah ?? 40) + '%'"></span>
+                                            <span x-text="'Atas: ' + (device.settings?.ambang_atas ?? 60) + '%'"></span>
                                         </div>
                                         
                                         {{-- Sensor error indicator --}}
@@ -206,22 +245,24 @@
                                 <h3 class="font-serif text-subheading tracking-[-0.012em] mb-4">Aksi Cepat</h3>
                                 
                                 {{-- Command Status Display --}}
-                                <div x-show="pendingCommand" class="mb-4 p-4 bg-sky-card border border-moss rounded-[var(--radius-card)]" role="status" aria-live="polite">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-8 h-8 border-4 border-forest-ink border-t-transparent rounded-full animate-spin"></div>
-                                        <div>
-                                            <p class="font-medium text-forest-ink" x-text="pendingCommand.aksi === 'water_now' ? 'Menyiram...' : 'Mematikkan pompa...'"></p>
-                                            <p class="text-body-sm text-pewter" x-text="'Dikirim: ' + pendingCommand.dibuat_pada"></p>
+                                <template x-if="pendingCommand">
+                                    <div class="mb-4 p-4 bg-sky-card border border-moss rounded-[var(--radius-card)]" role="status" aria-live="polite">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-8 h-8 border-4 border-forest-ink border-t-transparent rounded-full animate-spin"></div>
+                                            <div>
+                                                <p class="font-medium text-forest-ink" x-text="pendingCommand.aksi === 'water_now' ? 'Menyiram...' : 'Mematikkan pompa...'"></p>
+                                                <p class="text-body-sm text-pewter" x-text="'Dikirim: ' + pendingCommand.dibuat_pada"></p>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
+                                </template>
 
                                 {{-- Action Buttons --}}
                                 <div class="flex flex-col sm:flex-row gap-3" x-show="!pendingCommand && device.is_online">
                                     <button 
                                         @click="sendCommand('pump_on')"
                                         :disabled="sendingCommand"
-                                        class="btn-blue flex-1 py-4 text-lg font-medium"
+                                        class="btn-blue flex-1"
                                         aria-label="Siram sekarang">
                                         <span x-show="!sendingCommand">Siram Sekarang</span>
                                         <span x-show="sendingCommand" class="flex items-center justify-center gap-2">
@@ -233,9 +274,9 @@
                                         </span>
                                     </button>
                                     <button 
-                                        @click="sendCommand('pump_off')"
+                                        @click="showConfirm = true"
                                         :disabled="sendingCommand"
-                                        class="btn-danger flex-1 py-4 text-lg font-medium"
+                                        class="btn-danger flex-1"
                                         aria-label="Matikan pompa">
                                         <span x-show="!sendingCommand">Matikan Pompa</span>
                                         <span x-show="sendingCommand" class="flex items-center justify-center gap-2">
@@ -250,38 +291,45 @@
 
                                 <div x-show="!device.is_online" class="text-center py-4 text-pewter">
                                     <p class="text-body-sm">Perangkat offline. Aksi tidak tersedia.</p>
-                                    <p class="text-caption mt-1" x-text="'Data terakhir: ' + device.last_seen"></p>
+                                    <p class="text-caption mt-1" x-text="'Data terakhir: ' + relativeTime(device.last_seen)"></p>
                                 </div>
 
-                                <div x-show="pendingCommand && pendingCommand.status === 'executed'" class="mt-3 p-3 bg-green-50 border border-green-200 rounded-[var(--radius-pill)] text-green-700 text-body-sm text-center" role="status">
-                                    Perintah berhasil dieksekusi.
-                                </div>
-                                <div x-show="pendingCommand && pendingCommand.status === 'rejected'" class="mt-3 p-3 bg-red-50 border border-red-200 rounded-[var(--radius-pill)] text-red-700 text-body-sm text-center" role="alert">
-                                    Perintah ditolak perangkat.
-                                </div>
-                                <div x-show="pendingCommand && pendingCommand.status === 'expired'" class="mt-3 p-3 bg-yellow-50 border border-yellow-200 rounded-[var(--radius-pill)] text-yellow-700 text-body-sm text-center" role="alert">
-                                    Perintah kedaluwarsa (perangkat offline > 60 detik).
-                                </div>
+                                <template x-if="pendingCommand && pendingCommand.status === 'executed'">
+                                    <div class="mt-3 p-3 bg-green-50 border border-green-200 rounded-[var(--radius-pill)] text-green-700 text-body-sm text-center" role="status">
+                                        Perintah berhasil dieksekusi.
+                                    </div>
+                                </template>
+                                <template x-if="pendingCommand && pendingCommand.status === 'rejected'">
+                                    <div class="mt-3 p-3 bg-red-50 border border-red-200 rounded-[var(--radius-pill)] text-red-700 text-body-sm text-center" role="alert">
+                                        Perintah ditolak perangkat.
+                                    </div>
+                                </template>
+                                <template x-if="pendingCommand && pendingCommand.status === 'expired'">
+                                    <div class="mt-3 p-3 bg-yellow-50 border border-yellow-200 rounded-[var(--radius-pill)] text-yellow-700 text-body-sm text-center" role="alert">
+                                        Perintah kedaluwarsa (perangkat offline > 60 detik).
+                                    </div>
+                                </template>
                             </x-card>
 
                             {{-- Navigation Links --}}
                             <div class="mt-6 grid grid-cols-2 gap-4">
-                                <a href="{{ route('riwayat') }}?device_id={{ $device->id_device }}" class="btn-secondary text-center py-4">
+                                <a href="{{ route('riwayat') }}?device_id={{ $device->id_device }}" class="btn-secondary text-center">
                                     <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                         <path d="M3 3v18h18"></path>
                                         <path d="m19 9-5 5-4-4-3 3"></path>
                                     </svg>
                                     Lihat Riwayat
                                 </a>
-                                <a href="{{ route('pengaturan') }}?device_id={{ $device->id_device }}" class="btn-primary text-center py-4">
+                                <a href="{{ route('pengaturan') }}?device_id={{ $device->id_device }}" class="btn-primary text-center">
                                     <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                         <circle cx="12" cy="12" r="3"></circle>
-                                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09A1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                                     </svg>
                                     Pengaturan
                                 </a>
                             </div>
                         </div>
+                    </div>
                     @endforeach
                 @endif
             </main>
@@ -301,15 +349,37 @@ function deviceDashboard(deviceId) {
             kelembaban: null,
             waktu_baca: '-',
             sensor_error: false,
-            settings: null,
+            settings: {
+                ambang_bawah: 40,
+                ambang_atas: 60,
+            },
         },
         pendingCommand: null,
         sendingCommand: false,
         pollInterval: null,
+        loading: true,
+        confirmAction: null,
+        showConfirm: false,
 
         async init() {
             await this.fetchData();
+            this.loading = false;
             this.startPolling();
+        },
+
+        relativeTime(waktuString) {
+            if (!waktuString || waktuString === '-') return '-';
+            const waktu = new Date(waktuString);
+            const now = new Date();
+            const diffMs = now - waktu;
+            const diffDetik = Math.floor(diffMs / 1000);
+            if (diffDetik < 10) return 'Baru saja';
+            if (diffDetik < 60) return diffDetik + ' detik lalu';
+            const diffMenit = Math.floor(diffDetik / 60);
+            if (diffMenit < 60) return diffMenit + ' menit lalu';
+            const diffJam = Math.floor(diffMenit / 60);
+            if (diffJam < 24) return diffJam + ' jam lalu';
+            return waktu.toLocaleDateString('id-ID');
         },
 
         async fetchData() {
@@ -323,10 +393,14 @@ function deviceDashboard(deviceId) {
                 if (response.ok) {
                     const data = await response.json();
                     this.device = { ...this.device, ...data.device };
+                    if (!this.device.settings) {
+                        this.device.settings = { ambang_bawah: 40, ambang_atas: 60 };
+                    }
                     this.pendingCommand = data.pending_command;
                 }
             } catch (error) {
                 console.error('Gagal mengambil data perangkat:', error);
+                this.$dispatch('show-toast', { type: 'error', message: 'Gagal mengambil data perangkat.' });
             }
         },
 
@@ -337,6 +411,9 @@ function deviceDashboard(deviceId) {
         },
 
         async sendCommand(aksi) {
+            if (aksi === 'pump_off' && !confirm('Matikan pompa sekarang? Tindakan akan segera mematikan pompa air.')) {
+                return;
+            }
             this.sendingCommand = true;
             try {
                 const response = await fetch(`/api/device/${this.device.id_device}/command`, {
@@ -352,14 +429,14 @@ function deviceDashboard(deviceId) {
                 const data = await response.json();
                 if (data.success) {
                     this.pendingCommand = data.command;
-                    // Refresh immediately after sending command
+                    this.$dispatch('show-toast', { type: 'success', message: 'Perintah berhasil dikirim ke perangkat.' });
                     setTimeout(() => this.fetchData(), 1000);
                 } else {
-                    alert(data.message || 'Gagal mengirim perintah');
+                    this.$dispatch('show-toast', { type: 'error', message: data.message || 'Gagal mengirim perintah' });
                 }
             } catch (error) {
                 console.error('Gagal mengirim perintah:', error);
-                alert('Terjadi kesalahan saat mengirim perintah');
+                this.$dispatch('show-toast', { type: 'error', message: 'Terjadi kesalahan saat mengirim perintah' });
             } finally {
                 this.sendingCommand = false;
             }

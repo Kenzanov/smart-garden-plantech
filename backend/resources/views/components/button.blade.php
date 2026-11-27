@@ -4,6 +4,7 @@
     'disabled' => false,
     'href' => null,
     'class' => '',
+    'size' => 'md',
 ])
 
 @php
@@ -15,8 +16,16 @@
         'blue' => 'btn-blue',
         'outline-white' => 'btn-outline-white',
     ];
-    $classes = $variants[$variant] ?? $variants['primary'];
-    $classes .= ' ' . $class;
+    $variantClass = $variants[$variant] ?? $variants['primary'];
+
+    $sizeClasses = [
+        'sm' => 'btn-sm',
+        'md' => '',
+        'lg' => 'btn-lg',
+    ];
+    $sizeClass = $sizeClasses[$size] ?? $sizeClasses['md'];
+
+    $classes = trim('btn ' . $variantClass . ' ' . $sizeClass . ' ' . $class);
 @endphp
 
 @if ($href)

@@ -91,7 +91,7 @@
         {{-- Logs Table --}}
         <x-card variant="default">
             <div class="overflow-x-auto">
-                <table class="w-full" role="table">
+                <table class="w-full min-w-full" role="table">
                     <thead>
                         <tr class="text-left text-body-sm text-pewter border-b border-moss">
                             <th class="pb-3 font-medium">Waktu</th>

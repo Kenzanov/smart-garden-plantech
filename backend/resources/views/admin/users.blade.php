@@ -97,7 +97,7 @@
             {{-- Users Table --}}
             <x-card variant="default">
                 <div class="overflow-x-auto">
-                    <table class="w-full" role="table">
+                    <table class="w-full min-w-full" role="table">
                         <thead>
                             <tr class="text-left text-body-sm text-pewter border-b border-moss">
                                 <th class="pb-3 font-medium">Nama</th>
@@ -139,7 +139,7 @@
                                         <div class="flex items-center justify-end gap-2">
                                             <button
                                                 @click="bukaUbah({{ Js::from(['id' => $user->id_user, 'nama' => $user->nama, 'email' => $user->email, 'role' => $user->role, 'url' => route('admin.users.update', ['idUser' => $user->id_user])]) }})"
-                                                class="btn-secondary text-sm px-3 py-1.5"
+                                                class="btn-secondary text-sm"
                                                 aria-label="Ubah {{ $user->nama }}"
                                             >
                                                 <svg class="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -152,7 +152,7 @@
                                                 <form action="{{ route('admin.users.destroy', $user->id_user) }}" method="POST" class="inline" onsubmit="return confirm('Hapus pengguna \"{{ addslashes($user->nama) }}\"? Tindakan ini tidak bisa dibatalkan.')">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn-danger text-sm px-3 py-1.5" aria-label="Hapus {{ $user->nama }}">
+                                                    <button type="submit" class="btn-danger text-sm" aria-label="Hapus {{ $user->nama }}">
                                                         <svg class="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                                             <polyline points="3 6 5 6 21 6"></polyline>
                                                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>

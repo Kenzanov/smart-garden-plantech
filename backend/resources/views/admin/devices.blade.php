@@ -90,7 +90,7 @@
                                 <button
                                     type="button"
                                     onclick="navigator.clipboard.writeText('{{ session('api_key') }}').then(() => { this.textContent = 'Tersalin!'; setTimeout(() => this.textContent = 'Salin', 2000); })"
-                                    class="btn-secondary text-sm px-3 py-2 whitespace-nowrap"
+                                    class="btn-secondary text-sm whitespace-nowrap"
                                     aria-label="Salin API Key"
                                 >
                                     Salin
@@ -105,7 +105,7 @@
             {{-- Devices Table --}}
             <x-card variant="default">
                 <div class="overflow-x-auto">
-                    <table class="w-full" role="table">
+                    <table class="w-full min-w-full" role="table">
                         <thead>
                             <tr class="text-left text-body-sm text-pewter border-b border-moss">
                                 <th class="pb-3 font-medium">Nama Perangkat</th>
@@ -155,7 +155,7 @@
                                         <div class="flex items-center justify-end gap-2">
                                             <button
                                                 @click="bukaUbah({{ Js::from(['id' => $device->id_device, 'nama_perangkat' => $device->nama_perangkat, 'lokasi' => $device->lokasi ?? '', 'id_user' => $device->id_user, 'url' => route('admin.devices.update', ['idDevice' => $device->id_device])]) }})"
-                                                class="btn-secondary text-sm px-3 py-1.5"
+                                                class="btn-secondary text-sm"
                                                 aria-label="Ubah {{ $device->nama_perangkat }}"
                                             >
                                                 <svg class="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -171,7 +171,7 @@
                                                 onsubmit="return confirm('Buat ulang API Key untuk \"{{ addslashes($device->nama_perangkat) }}\"? Key lama akan berhenti berlaku dan tidak bisa dilihat lagi.')"
                                             >
                                                 @csrf
-                                                <button type="submit" class="btn-warning text-sm px-3 py-1.5" aria-label="Buat ulang API Key {{ $device->nama_perangkat }}">
+                                                <button type="submit" class="btn-warning text-sm" aria-label="Buat ulang API Key {{ $device->nama_perangkat }}">
                                                     <svg class="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                                         <path d="M23 4v6"></path>
                                                         <path d="M1 20v-6"></path>
@@ -183,7 +183,7 @@
                                             <form action="{{ route('admin.devices.destroy', $device->id_device) }}" method="POST" class="inline" onsubmit="return confirm('Hapus perangkat \"{{ addslashes($device->nama_perangkat) }}\"? Tindakan ini tidak bisa dibatalkan dan akan menghapus semua data terkait.')">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn-danger text-sm px-3 py-1.5" aria-label="Hapus {{ $device->nama_perangkat }}">
+                                                <button type="submit" class="btn-danger text-sm" aria-label="Hapus {{ $device->nama_perangkat }}">
                                                     <svg class="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                                         <polyline points="3 6 5 6 21 6"></polyline>
                                                         <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
@@ -338,7 +338,7 @@
                                 <button
                                     type="button"
                                     @click="bukaRegenerate(form.id)"
-                                    class="btn-warning w-full text-sm"
+                                    class="btn-warning w-full"
                                 >
                                     <svg class="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                         <path d="M23 4v6"></path>

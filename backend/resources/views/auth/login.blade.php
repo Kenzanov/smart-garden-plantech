@@ -63,7 +63,7 @@
                         {{-- Submit --}}
                         <button
                             type="submit"
-                            class="btn-primary w-full py-3 text-body"
+                            class="btn-primary w-full"
                         >
                             Masuk
                         </button>

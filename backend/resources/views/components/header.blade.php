@@ -12,14 +12,14 @@
 
             {{-- Navigation Desktop --}}
             <nav class="hidden md:flex items-center gap-6" aria-label="Navigasi utama">
-                <a href="#fitur" class="text-body-sm hover:text-vivid-lime transition-colors">Fitur</a>
-                <a href="#cara-kerja" class="text-body-sm hover:text-vivid-lime transition-colors">Cara Kerja</a>
+                <a href="{{ route('home') }}#fitur" class="text-body-sm hover:text-vivid-lime transition-colors">Fitur</a>
+                <a href="{{ route('home') }}#cara-kerja" class="text-body-sm hover:text-vivid-lime transition-colors">Cara Kerja</a>
                 @auth
                     <a href="{{ Auth::user()->isAdmin() ? route('admin.kelola') : route('dashboard') }}" class="text-body-sm hover:text-vivid-lime transition-colors">Dashboard</a>
                 @else
                     <a href="{{ route('login') }}" class="text-body-sm hover:text-vivid-lime transition-colors">Dashboard</a>
                 @endauth
-                <a href="#tentang" class="text-body-sm hover:text-vivid-lime transition-colors">Tentang</a>
+                <a href="{{ route('home') }}#tentang" class="text-body-sm hover:text-vivid-lime transition-colors">Tentang</a>
             </nav>
 
             {{-- Right side: Login button + Mobile menu toggle --}}
@@ -69,14 +69,14 @@
             class="md:hidden py-4 border-t border-pure-white/10"
         >
             <nav class="flex flex-col gap-2" aria-label="Navigasi mobile">
-                <a href="#fitur" @click="mobileMenuOpen = false" class="text-body-sm hover:text-vivid-lime transition-colors py-2">Fitur</a>
-                <a href="#cara-kerja" @click="mobileMenuOpen = false" class="text-body-sm hover:text-vivid-lime transition-colors py-2">Cara Kerja</a>
+                <a href="{{ route('home') }}#fitur" @click="mobileMenuOpen = false" class="text-body-sm hover:text-vivid-lime transition-colors py-2">Fitur</a>
+                <a href="{{ route('home') }}#cara-kerja" @click="mobileMenuOpen = false" class="text-body-sm hover:text-vivid-lime transition-colors py-2">Cara Kerja</a>
                 @auth
                     <a href="{{ Auth::user()->isAdmin() ? route('admin.kelola') : route('dashboard') }}" @click="mobileMenuOpen = false" class="text-body-sm hover:text-vivid-lime transition-colors py-2">Dashboard</a>
                 @else
                     <a href="{{ route('login') }}" @click="mobileMenuOpen = false" class="text-body-sm hover:text-vivid-lime transition-colors py-2">Dashboard</a>
                 @endauth
-                <a href="#tentang" @click="mobileMenuOpen = false" class="text-body-sm hover:text-vivid-lime transition-colors py-2">Tentang</a>
+                <a href="{{ route('home') }}#tentang" @click="mobileMenuOpen = false" class="text-body-sm hover:text-vivid-lime transition-colors py-2">Tentang</a>
                 @guest
                     <a href="{{ route('login') }}" @click="mobileMenuOpen = false" class="btn-nav w-full text-center mt-2">Masuk</a>
                 @else

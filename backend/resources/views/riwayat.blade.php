@@ -3,12 +3,34 @@
 @section('title', 'Riwayat — Plantech')
 
 @section('content')
-<div class="section-bone">
+<div class="section-bone" id="riwayat-app" data-route="{{ route('riwayat') }}"
+     x-data="{ showLoading: true }"
+     x-init="
+        setTimeout(() => { showLoading = false; }, 800);
+        @if (session('success'))
+            $dispatch('show-toast', { type: 'success', message: '{{ addslashes(session('success')) }}' });
+        @endif
+        @if ($errors->any())
+            $dispatch('show-toast', { type: 'error', message: '{{ addslashes($errors->first()) }}' });
+        @endif
+     "
+     x-cloak>
     <div class="container-main">
+        {{-- Page Title / Breadcrumb --}}
+        <header class="mb-8">
+            <nav class="flex items-center gap-2 text-body-sm text-pewter mb-4" aria-label="Breadcrumb">
+                <a href="{{ route('dashboard') }}" class="hover:text-forest-ink transition-colors">Dashboard</a>
+                <span>/</span>
+                <span class="text-charcoal font-medium">Riwayat</span>
+            </nav>
+            <h1 class="font-serif text-heading tracking-[-0.012em] mb-2">Riwayat</h1>
+            <p class="text-body text-charcoal/80 max-w-[60ch]">Lihat grafik kelembaban dan riwayat penyiraman perangkat.</p>
+        </header>
+
         {{-- Sidebar Navigation --}}
-        <div class="flex flex-col lg:flex-row gap-6">
+        <div class="flex flex-col lg:flex-row gap-6 pt-[7rem]">
             {{-- Sidebar --}}
-            <aside class="lg:w-64 flex-shrink-0">
+            <aside class="lg:w-64 flex-shrink-0 sticky top-[7rem]">
                 <nav class="bg-pure-white rounded-[var(--radius-card)] border border-moss p-4" aria-label="Navigasi dashboard">
                     <ul class="space-y-2">
                         <li>
@@ -57,7 +79,7 @@
                 @if ($devices->count() > 0)
                     <div class="mt-4 bg-pure-white rounded-[var(--radius-card)] border border-moss p-4">
                         <h3 class="font-serif text-subheading tracking-[-0.012em] mb-3">Pilih Perangkat</h3>
-                        <select id="device-filter" class="input mb-3" onchange="applyFilters()">
+                        <select id="device-filter" class="input mb-3">
                             <option value="">-- Pilih Perangkat --</option>
                             @foreach ($devices as $device)
                                 <option value="{{ $device->id_device }}" {{ $selectedDeviceId == $device->id_device ? 'selected' : '' }}>
@@ -66,22 +88,51 @@
                             @endforeach
                         </select>
                         
-                        <div class="grid grid-cols-2 gap-2 mb-3">
-                            <input type="date" id="start-date" class="input" value="{{ $startDate }}" placeholder="Tanggal mulai">
-                            <input type="date" id="end-date" class="input" value="{{ $endDate }}" placeholder="Tanggal akhir">
+                        <div class="space-y-3 mb-3">
+                            <div>
+                                <label class="text-body-sm text-charcoal block mb-1">Dari</label>
+                                <input type="date" id="start-date" class="input" value="{{ $startDate }}">
+                            </div>
+                            <div>
+                                <label class="text-body-sm text-charcoal block mb-1">Sampai</label>
+                                <input type="date" id="end-date" class="input" value="{{ $endDate }}">
+                            </div>
                         </div>
                         
-                        <button onclick="applyFilters()" class="btn-primary w-full" id="apply-btn">Terapkan</button>
-                        <button onclick="resetFilters()" class="btn-secondary w-full mt-2">Reset</button>
+                        <button class="btn-primary w-full" id="apply-btn">Terapkan</button>
+                        <button class="btn-secondary w-full mt-2" id="reset-btn">Reset</button>
                     </div>
                 @endif
             </aside>
 
             {{-- Main Content --}}
             <main class="flex-1 min-w-0">
+                {{-- Skeleton Loading --}}
+                <div x-show="showLoading" class="space-y-6 pt-6">
+                    <x-skeleton type="card-header" count="2" />
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <x-skeleton type="gauge" />
+                        <x-skeleton type="card-header" count="1" />
+                        <x-skeleton type="card-header" count="1" />
+                    </div>
+                    <x-skeleton type="card-header" count="1" />
+                    <div class="grid grid-cols-2 gap-4">
+                        <x-skeleton type="button" />
+                        <x-skeleton type="button" />
+                    </div>
+                </div>
+
+                {{-- Content --}}
+                <div x-show="!showLoading">
                 @if (session('success'))
                     <div class="mb-6 p-4 bg-sage-card border border-moss rounded-[var(--radius-card)] text-forest-ink" role="alert">
                         {{ session('success') }}
+                    </div>
+                @endif
+
+                @if ($errors->any())
+                    <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-[var(--radius-card)] text-red-700" role="alert">
+                        {{ $errors->first() }}
                     </div>
                 @endif
 
@@ -101,7 +152,7 @@
                     <div class="lg:hidden mb-6 bg-pure-white rounded-[var(--radius-card)] border border-moss p-4">
                         <h3 class="font-serif text-subheading tracking-[-0.012em] mb-3">Filter Data</h3>
                         <div class="space-y-3">
-                            <select id="device-filter-mobile" class="input" onchange="applyFilters()">
+                            <select id="device-filter-mobile" class="input">
                                 <option value="">-- Pilih Perangkat --</option>
                                 @foreach ($devices as $device)
                                     <option value="{{ $device->id_device }}" {{ $selectedDeviceId == $device->id_device ? 'selected' : '' }}>
@@ -109,13 +160,19 @@
                                     </option>
                                 @endforeach
                             </select>
-                            <div class="grid grid-cols-2 gap-2">
-                                <input type="date" id="start-date-mobile" class="input" value="{{ $startDate }}" placeholder="Tanggal mulai">
-                                <input type="date" id="end-date-mobile" class="input" value="{{ $endDate }}" placeholder="Tanggal akhir">
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="text-body-sm text-charcoal block mb-1">Dari</label>
+                                    <input type="date" id="start-date-mobile" class="input" value="{{ $startDate }}">
+                                </div>
+                                <div>
+                                    <label class="text-body-sm text-charcoal block mb-1">Sampai</label>
+                                    <input type="date" id="end-date-mobile" class="input" value="{{ $endDate }}">
+                                </div>
                             </div>
                             <div class="flex gap-2">
-                                <button onclick="applyFilters()" class="btn-primary flex-1">Terapkan</button>
-                                <button onclick="resetFilters()" class="btn-secondary flex-1">Reset</button>
+                                <button class="btn-primary flex-1" id="apply-btn-mobile">Terapkan</button>
+                                <button class="btn-secondary flex-1" id="reset-btn-mobile">Reset</button>
                             </div>
                         </div>
                     </div>
@@ -128,11 +185,11 @@
                                 <div class="flex items-center gap-4 text-body-sm text-pewter" x-show="settings">
                                     <span class="flex items-center gap-1">
                                         <span class="w-3 h-3 rounded-full bg-forest-ink"></span>
-                                        Ambang Bawah: {{ $settings->ambang_bawah }}%
+                                        Ambang Bawah: {{ $settings?->ambang_bawah ?? 40 }}%
                                     </span>
                                     <span class="flex items-center gap-1">
                                         <span class="w-3 h-3 rounded-full bg-red-500"></span>
-                                        Ambang Atas: {{ $settings->ambang_atas }}%
+                                        Ambang Atas: {{ $settings?->ambang_atas ?? 60 }}%
                                     </span>
                                 </div>
                             </div>
@@ -147,7 +204,12 @@
                                 </div>
                             @else
                                 <div class="relative h-80" style="max-height: 400px;">
-                                    <canvas id="moistureChart" aria-label="Grafik kelembaban tanah dalam persen seiring waktu"></canvas>
+                                    <canvas id="moistureChart"
+                                        data-labels="{{ json_encode($readings->map(fn($r) => $r->waktu->format('d/m H:i'))->values()) }}"
+                                        data-values="{{ json_encode($readings->map(fn($r) => (float) $r->kelembaban_persen)->values()) }}"
+                                        data-ambang-bawah="{{ $settings?->ambang_bawah ?? 40 }}"
+                                        data-ambang-atas="{{ $settings?->ambang_atas ?? 60 }}"
+                                        aria-label="Grafik kelembaban tanah dalam persen seiring waktu"></canvas>
                                 </div>
                             @endif
                         </x-card>
@@ -227,197 +289,267 @@
                         </x-card>
                     @endif
                 @endif
+                </div>
             </main>
         </div>
     </div>
 </div>
 
 <script>
-// Chart.js chart instance
-let moistureChart = null;
+document.addEventListener('DOMContentLoaded', function () {
+    var app = document.getElementById('riwayat-app');
+    var routeRiwayat = app ? app.dataset.route : '';
 
-// Apply filters and reload page
-function applyFilters() {
-    const deviceId = document.getElementById('device-filter')?.value || document.getElementById('device-filter-mobile')?.value;
-    const startDate = document.getElementById('start-date')?.value || document.getElementById('start-date-mobile')?.value;
-    const endDate = document.getElementById('end-date')?.value || document.getElementById('end-date-mobile')?.value;
+    var deviceSelectDesktop = document.getElementById('device-filter');
+    var deviceSelectMobile = document.getElementById('device-filter-mobile');
+    var startDateInput = document.getElementById('start-date');
+    var endDateInput = document.getElementById('end-date');
+    var startDateInputMobile = document.getElementById('start-date-mobile');
+    var endDateInputMobile = document.getElementById('end-date-mobile');
+    var applyBtn = document.getElementById('apply-btn');
+    var applyBtnMobile = document.getElementById('apply-btn-mobile');
+    var resetBtn = document.getElementById('reset-btn');
+    var resetBtnMobile = document.getElementById('reset-btn-mobile');
 
-    const params = new URLSearchParams();
-    if (deviceId) params.set('device_id', deviceId);
-    if (startDate) params.set('start_date', startDate);
-    if (endDate) params.set('end_date', endDate);
+    function currentDeviceId() {
+        if (deviceSelectDesktop && deviceSelectDesktop.value) {
+            return deviceSelectDesktop.value;
+        }
+        if (deviceSelectMobile && deviceSelectMobile.value) {
+            return deviceSelectMobile.value;
+        }
+        return '';
+    }
+    function currentStartDate() {
+        if (startDateInput && startDateInput.value) {
+            return startDateInput.value;
+        }
+        if (startDateInputMobile && startDateInputMobile.value) {
+            return startDateInputMobile.value;
+        }
+        return '';
+    }
+    function currentEndDate() {
+        if (endDateInput && endDateInput.value) {
+            return endDateInput.value;
+        }
+        if (endDateInputMobile && endDateInputMobile.value) {
+            return endDateInputMobile.value;
+        }
+        return '';
+    }
 
-    window.location.href = '{{ route('riwayat') }}?' + params.toString();
-}
+    function navigate(deviceId, startDate, endDate) {
+        var params = new URLSearchParams();
+        if (deviceId) {
+            params.set('device_id', deviceId);
+        }
+        if (startDate) {
+            params.set('start_date', startDate);
+        }
+        if (endDate) {
+            params.set('end_date', endDate);
+        }
+        window.location.href = routeRiwayat + '?' + params.toString();
+    }
 
-// Reset filters
-function resetFilters() {
-    window.location.href = '{{ route('riwayat') }}';
-}
+    function syncFilters() {
+        if (deviceSelectDesktop && deviceSelectMobile) {
+            deviceSelectMobile.value = deviceSelectDesktop.value;
+        }
+        if (startDateInput && startDateInputMobile) {
+            startDateInputMobile.value = startDateInput.value;
+        }
+        if (endDateInput && endDateInputMobile) {
+            endDateInputMobile.value = endDateInput.value;
+        }
+    }
 
-// Initialize chart
-document.addEventListener('DOMContentLoaded', function() {
-    const ctx = document.getElementById('moistureChart');
-    if (!ctx) return;
-
-    // Get data from blade
-    const labels = @json($readings->map(fn($r) => $r->waktu->format('d/m H:i'))->toArray());
-    const data = @json($readings->map(fn($r) => (float) $r->kelembaban_persen)->toArray());
-    const ambangBawah = {{ $settings->ambang_bawah ?? 30 }};
-    const ambangAtas = {{ $settings->ambang_atas ?? 70 }};
-
-    if (labels.length === 0) return;
-
-    moistureChart = new Chart(ctx, {
-        type: 'line',
-        data: {
-            labels: labels,
-            datasets: [
-                {
-                    label: 'Kelembaban (%)',
-                    data: data,
-                    borderColor: '#07503f',
-                    backgroundColor: 'rgba(7, 80, 63, 0.1)',
-                    fill: true,
-                    tension: 0.3,
-                    pointRadius: 3,
-                    pointHoverRadius: 5,
-                    pointBackgroundColor: '#07503f',
-                    pointBorderColor: '#ffffff',
-                    pointBorderWidth: 2,
-                },
-                {
-                    label: 'Ambang Bawah',
-                    data: new Array(labels.length).fill(ambangBawah),
-                    borderColor: '#07503f',
-                    borderDash: [5, 5],
-                    borderWidth: 2,
-                    fill: false,
-                    pointRadius: 0,
-                    pointHoverRadius: 0,
-                },
-                {
-                    label: 'Ambang Atas',
-                    data: new Array(labels.length).fill(ambangAtas),
-                    borderColor: '#dc2626',
-                    borderDash: [5, 5],
-                    borderWidth: 2,
-                    fill: false,
-                    pointRadius: 0,
-                    pointHoverRadius: 0,
-                }
-            ]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: {
-                mode: 'index',
-                intersect: false,
-            },
-            plugins: {
-                legend: {
-                    display: true,
-                    position: 'top',
-                    labels: {
-                        usePointStyle: true,
-                        padding: 20,
-                        font: {
-                            family: 'Inter',
-                            size: 12,
-                        },
-                    },
-                },
-                tooltip: {
-                    backgroundColor: '#212529',
-                    titleFont: {
-                        family: 'Cormorant Garamond',
-                        size: 16,
-                    },
-                    bodyFont: {
-                        family: 'Inter',
-                        size: 13,
-                    },
-                    padding: 12,
-                    cornerRadius: 8,
-                    callbacks: {
-                        label: function(context) {
-                            if (context.datasetIndex === 0) {
-                                return `Kelembaban: ${context.parsed.y}%`;
-                            }
-                            return `${context.dataset.label}: ${context.parsed.y}%`;
-                        }
-                    }
-                },
-            },
-            scales: {
-                x: {
-                    grid: {
-                        display: false,
-                    },
-                    ticks: {
-                        maxTicksLimit: 10,
-                        font: {
-                            family: 'Inter',
-                            size: 11,
-                        },
-                        color: '#6d6d6d',
-                    },
-                },
-                y: {
-                    min: 0,
-                    max: 100,
-                    grid: {
-                        color: '#efefef',
-                    },
-                    ticks: {
-                        stepSize: 10,
-                        font: {
-                            family: 'Inter',
-                            size: 11,
-                        },
-                        color: '#6d6d6d',
-                        callback: function(value) {
-                            return value + '%';
-                        }
-                    },
-                    title: {
-                        display: true,
-                        text: 'Kelembaban (%)',
-                        font: {
-                            family: 'Inter',
-                            size: 12,
-                            weight: 500,
-                        },
-                        color: '#353535',
-                    },
-                },
-            },
+    [deviceSelectDesktop, deviceSelectMobile, startDateInput, endDateInput, startDateInputMobile, endDateInputMobile].forEach(function (el) {
+        if (el) {
+            el.addEventListener('change', syncFilters);
         }
     });
+
+    if (applyBtn) {
+        applyBtn.addEventListener('click', function () {
+            navigate(currentDeviceId(), currentStartDate(), currentEndDate());
+        });
+    }
+    if (applyBtnMobile) {
+        applyBtnMobile.addEventListener('click', function () {
+            navigate(currentDeviceId(), currentStartDate(), currentEndDate());
+        });
+    }
+    if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+            window.location.href = routeRiwayat;
+        });
+    }
+    if (resetBtnMobile) {
+        resetBtnMobile.addEventListener('click', function () {
+            window.location.href = routeRiwayat;
+        });
+    }
+
+    // Auto-select first device on first load (no device_id in URL) -> memuat data rentang 7 hari terakhir
+    var urlParams = new URLSearchParams(window.location.search);
+    if (!urlParams.has('device_id')) {
+        var firstSelect = deviceSelectDesktop || deviceSelectMobile;
+        var firstOption = firstSelect ? firstSelect.querySelector('option[value]:not([value=""])') : null;
+        if (firstOption && firstSelect) {
+            firstSelect.value = firstOption.value;
+            syncFilters();
+            navigate(firstOption.value, '', '');
+        }
+    }
+
+    // Grafik garis kelembaban dengan garis ambang bawah/atas; hanya dibuat jika ada data
+    var canvas = document.getElementById('moistureChart');
+    if (canvas) {
+        var labels = JSON.parse(canvas.dataset.labels || '[]');
+        var values = JSON.parse(canvas.dataset.values || '[]');
+        var ambangBawah = parseInt(canvas.dataset.ambangBawah || '40', 10);
+        var ambangAtas = parseInt(canvas.dataset.ambangAtas || '60', 10);
+
+        function initChart() {
+            if (typeof Chart === 'undefined') {
+                setTimeout(initChart, 50);
+                return;
+            }
+            if (labels.length === 0) {
+                return;
+            }
+            var chart = new Chart(canvas, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Kelembaban (%)',
+                            data: values,
+                            borderColor: '#07503f',
+                            backgroundColor: 'rgba(7, 80, 63, 0.1)',
+                            fill: true,
+                            tension: 0.3,
+                            pointRadius: 3,
+                            pointHoverRadius: 5,
+                            pointBackgroundColor: '#07503f',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 2,
+                        },
+                        {
+                            label: 'Ambang Bawah',
+                            data: new Array(labels.length).fill(ambangBawah),
+                            borderColor: '#07503f',
+                            borderDash: [5, 5],
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0,
+                            pointHoverRadius: 0,
+                        },
+                        {
+                            label: 'Ambang Atas',
+                            data: new Array(labels.length).fill(ambangAtas),
+                            borderColor: '#dc2626',
+                            borderDash: [5, 5],
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0,
+                            pointHoverRadius: 0,
+                        },
+                    ],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20,
+                                font: {
+                                    family: 'Inter',
+                                    size: 12,
+                                },
+                            },
+                        },
+                        tooltip: {
+                            backgroundColor: '#212529',
+                            titleFont: {
+                                family: 'Cormorant Garamond',
+                                size: 16,
+                            },
+                            bodyFont: {
+                                family: 'Inter',
+                                size: 13,
+                            },
+                            padding: 12,
+                            cornerRadius: 8,
+                            callbacks: {
+                                label: function (context) {
+                                    if (context.datasetIndex === 0) {
+                                        return 'Kelembaban: ' + context.parsed.y + '%';
+                                    }
+                                    return context.dataset.label + ': ' + context.parsed.y + '%';
+                                },
+                            },
+                        },
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false,
+                            },
+                            ticks: {
+                                maxTicksLimit: 10,
+                                font: {
+                                    family: 'Inter',
+                                    size: 11,
+                                },
+                                color: '#6d6d6d',
+                            },
+                        },
+                        y: {
+                            min: 0,
+                            max: 100,
+                            grid: {
+                                color: '#efefef',
+                            },
+                            ticks: {
+                                stepSize: 10,
+                                font: {
+                                    family: 'Inter',
+                                    size: 11,
+                                },
+                                color: '#6d6d6d',
+                                callback: function (value) {
+                                    return value + '%';
+                                },
+                            },
+                            title: {
+                                display: true,
+                                text: 'Kelembaban (%)',
+                                font: {
+                                    family: 'Inter',
+                                    size: 12,
+                                    weight: 500,
+                                },
+                                color: '#353535',
+                            },
+                        },
+                    },
+                },
+            });
+        }
+        initChart();
+    }
 });
-
-// Sync filter inputs between desktop and mobile
-function syncFilters() {
-    const desktopDevice = document.getElementById('device-filter');
-    const mobileDevice = document.getElementById('device-filter-mobile');
-    const desktopStart = document.getElementById('start-date');
-    const mobileStart = document.getElementById('start-date-mobile');
-    const desktopEnd = document.getElementById('end-date');
-    const mobileEnd = document.getElementById('end-date-mobile');
-
-    if (desktopDevice && mobileDevice) {
-        mobileDevice.value = desktopDevice.value;
-    }
-    if (desktopStart && mobileStart) {
-        mobileStart.value = desktopStart.value;
-    }
-    if (desktopEnd && mobileEnd) {
-        mobileEnd.value = desktopEnd.value;
-    }
-}
-
-// Call sync on load
-document.addEventListener('DOMContentLoaded', syncFilters);
 </script>
 @endsection

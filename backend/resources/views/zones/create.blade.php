@@ -141,11 +141,11 @@
             </select>
 
             <div class="actions">
-                <button type="submit" class="btn primary">
+                <button type="submit" class="btn btn-primary">
                     Simpan Zona
                 </button>
 
-                <a href="{{ route('zones.index') }}" class="btn secondary">
+                <a href="{{ route('zones.index') }}" class="btn btn-secondary">
                     Kembali
                 </a>
             </div>

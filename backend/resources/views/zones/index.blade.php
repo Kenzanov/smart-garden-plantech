@@ -194,10 +194,10 @@
                     <td>
                         <div class="actions">
                             <a href="{{ route('zones.show', $zone) }}"
-                               class="btn detail">Detail</a>
+                               class="btn btn-primary">Detail</a>
 
                             <a href="{{ route('zones.edit', $zone) }}"
-                               class="btn edit">Edit</a>
+                               class="btn btn-secondary">Edit</a>
 
                             <form action="{{ route('zones.destroy', $zone) }}"
                                   method="POST"
@@ -205,7 +205,7 @@
                                 @csrf
                                 @method('DELETE')
 
-                                <button type="submit" class="btn delete">
+                                <button type="submit" class="btn btn-danger">
                                     Hapus
                                 </button>
                             </form>

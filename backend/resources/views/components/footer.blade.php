@@ -20,10 +20,10 @@
             <div>
                 <h4 class="font-serif text-subheading tracking-[-0.012em] mb-4">Tautan</h4>
                 <ul class="space-y-2 text-body-sm text-pure-white/70">
-                    <li><a href="#fitur" class="hover:text-vivid-lime transition-colors">Fitur</a></li>
-                    <li><a href="#cara-kerja" class="hover:text-vivid-lime transition-colors">Cara Kerja</a></li>
-                    <li><a href="#dashboard" class="hover:text-vivid-lime transition-colors">Dashboard</a></li>
-                    <li><a href="#tentang" class="hover:text-vivid-lime transition-colors">Tentang Kami</a></li>
+                    <li><a href="{{ route('home') }}#fitur" class="hover:text-vivid-lime transition-colors">Fitur</a></li>
+                    <li><a href="{{ route('home') }}#cara-kerja" class="hover:text-vivid-lime transition-colors">Cara Kerja</a></li>
+                    <li><a href="{{ auth()->check() && auth()->user()->isAdmin() ? route('admin.kelola') : route('dashboard') }}" class="hover:text-vivid-lime transition-colors">Dashboard</a></li>
+                    <li><a href="{{ route('home') }}#tentang" class="hover:text-vivid-lime transition-colors">Tentang Kami</a></li>
                 </ul>
             </div>
 

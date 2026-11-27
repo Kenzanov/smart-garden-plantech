@@ -33,7 +33,7 @@
         <div x-show="messages.length === 0" class="flex flex-wrap gap-2 bg-bone px-4 pb-3">
             @foreach (['Bagaimana kondisi tanamanku?', 'Cara mengubah ambang kelembaban', 'Kenapa pompa belum menyala?'] as $saran)
                 <button type="button" @click="kirimSaran($el.textContent.trim())"
-                        class="rounded-[100px] border border-graphite px-3 py-1 text-caption text-charcoal">{{ $saran }}</button>
+                        class="btn-secondary text-caption text-xs">{{ $saran }}</button>
             @endforeach
         </div>
 
@@ -42,12 +42,12 @@
                    placeholder="Ketik pesan…" aria-label="Pesan untuk asisten"
                    class="min-w-0 flex-1 rounded-[33px] border border-moss bg-pure-white px-4 py-2.5 text-body-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-forest-ink">
             <button type="submit" :disabled="loading || !input.trim()"
-                    class="rounded-[100px] bg-forest-ink px-5 py-2.5 text-body-sm font-medium text-pure-white disabled:opacity-50">Kirim</button>
+                    class="btn-primary">Kirim</button>
         </form>
     </section>
 
     <button type="button" @click="open = !open" :aria-expanded="open"
-            class="flex items-center gap-2 rounded-[100px] border border-moss bg-pure-white px-5 py-2.5 text-body-sm font-medium text-forest-ink">
+            class="flex items-center gap-2 btn text-forest-ink border border-moss bg-pure-white">
         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12Z"/>
         </svg>
