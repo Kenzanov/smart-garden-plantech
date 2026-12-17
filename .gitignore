@@ -13,3 +13,16 @@ Thumbs.db
 .claude/scheduled_tasks.lock
 raw/
 *:Zone.Identifier
+# Konfigurasi perangkat (jangan simpan di repo)
+/firmware/smartgarden/config.h
+.claude/
+.agents/
+.grok/
+.kilo/
+.codex/
+boost.json
+.mcp.json
+opencode.json
+*.zip
+*.deb
+*:Zone.Identifier
