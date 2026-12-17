@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\KelolaController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ZoneController;
@@ -20,6 +21,9 @@ Route::resource('zones', ZoneController::class);
 Route::get('/login', [LoginController::class, 'show'])->name('login');
 Route::post('/login', [LoginController::class, 'login']);
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+Route::get('/daftar', [RegisterController::class, 'show'])->name('register')->middleware('guest');
+Route::post('/daftar', [RegisterController::class, 'register'])->name('register.post')->middleware('guest', 'throttle:5,1');
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');

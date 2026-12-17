@@ -11,7 +11,7 @@ class SensorReadingFactory extends Factory
 
     public function definition(): array
     {
-        $kelembaban = fake()->numberBetween(0, 10000) / 100;
+        $kelembaban = fake()->numberBetween(3000, 7000) / 100;
         $statusPompa = $kelembaban < 40;
 
         return [

@@ -137,16 +137,25 @@ class KelolaController extends Controller
         $plainKey = $validated['api_key'] ?? 'dev_'.Str::random(36);
         $apiKeyHash = Hash::make($plainKey);
 
-        $device = Device::create([
-            'id_user' => $validated['id_user'],
-            'nama_perangkat' => $validated['nama_perangkat'],
-            'lokasi' => $validated['lokasi'],
-            'api_key_hash' => $apiKeyHash,
-        ]);
+        $device = DB::transaction(function () use ($validated, $apiKeyHash) {
+            $device = Device::create([
+                'id_user' => $validated['id_user'],
+                'nama_perangkat' => $validated['nama_perangkat'],
+                'lokasi' => $validated['lokasi'],
+                'api_key_hash' => $apiKeyHash,
+            ]);
 
-        DeviceSetting::create([
-            'id_device' => $device->id_device,
-        ]);
+            DeviceSetting::create([
+                'id_device' => $device->id_device,
+                'ambang_bawah' => 40,
+                'ambang_atas' => 60,
+                'durasi_maks_pompa' => 30,
+                'jeda_resap' => 60,
+                'mode' => 'auto',
+            ]);
+
+            return $device;
+        });
 
         ActivityLog::create([
             'id_user' => auth()->id(),
@@ -191,7 +200,7 @@ class KelolaController extends Controller
     {
         $device = Device::findOrFail($idDevice);
 
-        $plainKey = 'dev_' . Str::random(36); // 40 chars total: 'dev_' (4) + 36 random = 40
+        $plainKey = 'dev_'.Str::random(36); // 40 chars total: 'dev_' (4) + 36 random = 40
         $apiKeyHash = Hash::make($plainKey);
 
         $device->update(['api_key_hash' => $apiKeyHash]);

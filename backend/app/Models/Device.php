@@ -38,7 +38,14 @@ class Device extends Model
 
     public function setting()
     {
-        return $this->hasOne(DeviceSetting::class, 'id_device', 'id_device');
+        return $this->hasOne(DeviceSetting::class, 'id_device', 'id_device')
+            ->withDefault([
+                'ambang_bawah' => 40,
+                'ambang_atas' => 60,
+                'durasi_maks_pompa' => 30,
+                'jeda_resap' => 60,
+                'mode' => 'auto',
+            ]);
     }
 
     public function sensorReadings()

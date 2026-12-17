@@ -4,11 +4,11 @@ namespace Tests\Feature\Auth;
 
 use App\Models\ActivityLog;
 use App\Models\Device;
-use App\Models\DeviceSetting;
 use App\Models\SensorReading;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
@@ -163,6 +163,23 @@ class LoginTest extends TestCase
         $response->assertSessionHasErrors(['email', 'password']);
     }
 
+    public function test_login_page_has_toggle_links_with_aria_current()
+    {
+        $response = $this->get('/login');
+
+        $response->assertStatus(200);
+        $response->assertSeeHtml('aria-current="page"');
+        $response->assertSeeHtml('aria-current="false"');
+    }
+
+    public function test_login_form_has_csrf_token()
+    {
+        $response = $this->get('/login');
+
+        $response->assertStatus(200);
+        $response->assertSeeHtml('name="_token"');
+    }
+
     public function test_admin_melihat_activity_logs_200()
     {
         $this->actingAs(User::where('email', 'admin@plantech.test')->first());
@@ -176,7 +193,7 @@ class LoginTest extends TestCase
     {
         $this->actingAs(User::where('email', 'admin@plantech.test')->first());
 
-        $response = $this->get('/kelola/activity-logs?from_date=' . now()->format('Y-m-d') . '&to_date=' . now()->format('Y-m-d'));
+        $response = $this->get('/kelola/activity-logs?from_date='.now()->format('Y-m-d').'&to_date='.now()->format('Y-m-d'));
 
         $response->assertStatus(200);
     }
@@ -267,7 +284,7 @@ class LoginTest extends TestCase
 
         for ($i = 0; $i < 20; $i++) {
             $this->post('/chatbot', [
-                'message' => 'Pesan tes ' . $i,
+                'message' => 'Pesan tes '.$i,
             ]);
         }
 
@@ -374,7 +391,7 @@ class LoginTest extends TestCase
 
         Http::fake([
             'api.openai.com/*' => function () {
-                throw new \Illuminate\Http\Client\ConnectionException('Connection timed out');
+                throw new ConnectionException('Connection timed out');
             },
         ]);
 

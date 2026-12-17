@@ -46,7 +46,17 @@ class DeviceTelemetryController extends Controller
             $this->handleWateringLog($device, $validated['status_pompa'], $validated['kelembaban_persen'], $sensorError);
         });
 
-        $setting = $device->setting ?? DeviceSetting::create(['id_device' => $device->id_device]);
+        $setting = $device->setting;
+        if (! $setting->exists) {
+            $setting = DeviceSetting::create([
+                'id_device' => $device->id_device,
+                'ambang_bawah' => 40,
+                'ambang_atas' => 60,
+                'durasi_maks_pompa' => 30,
+                'jeda_resap' => 60,
+                'mode' => 'auto',
+            ]);
+        }
 
         $pendingCommand = DeviceCommand::where('id_device', $device->id_device)
             ->where('status', 'pending')

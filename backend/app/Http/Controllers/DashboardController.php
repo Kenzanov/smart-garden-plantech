@@ -4,13 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\ActivityLog;
 use App\Models\DeviceCommand;
-use App\Models\DeviceSetting;
 use App\Models\SensorReading;
 use App\Models\WateringLog;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\MessageBag;
 
 class DashboardController extends Controller
 {
@@ -40,6 +40,22 @@ class DashboardController extends Controller
             $device = $devices->firstWhere('id_device', $selectedDeviceId);
 
             if ($device) {
+                if ($startDate && $endDate && $endDate < $startDate) {
+                    $errors = new MessageBag([
+                        'end_date' => 'Tanggal akhir tidak boleh lebih awal dari tanggal awal.',
+                    ]);
+
+                    return view('riwayat', compact('devices', 'readings', 'wateringLogs', 'selectedDeviceId', 'startDate', 'endDate', 'settings', 'device'))
+                        ->with('errors', $errors);
+                }
+
+                if (! $startDate) {
+                    $startDate = now()->subDays(6)->format('Y-m-d');
+                }
+                if (! $endDate) {
+                    $endDate = now()->format('Y-m-d');
+                }
+
                 $settings = $device->setting;
 
                 $query = SensorReading::where('id_device', $selectedDeviceId);
@@ -196,7 +212,10 @@ class DashboardController extends Controller
                 'settings' => $device->setting ? [
                     'ambang_bawah' => $device->setting->ambang_bawah,
                     'ambang_atas' => $device->setting->ambang_atas,
-                ] : null,
+                ] : [
+                    'ambang_bawah' => 40,
+                    'ambang_atas' => 60,
+                ],
             ],
             'pending_command' => $pendingCommand ? [
                 'id_command' => $pendingCommand->id_command,
@@ -273,8 +292,8 @@ class DashboardController extends Controller
         return response()->json([
             'labels' => $readings->map(fn ($r) => $r->waktu->format('d/m H:i'))->toArray(),
             'data' => $readings->map(fn ($r) => (float) $r->kelembaban_persen)->toArray(),
-            'ambang_bawah' => $device->setting?->ambang_bawah ?? 30,
-            'ambang_atas' => $device->setting?->ambang_atas ?? 70,
+            'ambang_bawah' => $device->setting?->ambang_bawah ?? 40,
+            'ambang_atas' => $device->setting?->ambang_atas ?? 60,
         ]);
     }
 }

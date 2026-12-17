@@ -8,6 +8,7 @@ use App\Models\Device;
 use App\Models\DeviceSetting;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -61,16 +62,25 @@ class AdminApiController extends Controller
             $plainKey = 'dev_'.Str::random(16);
             $apiKeyHash = Hash::make($plainKey);
 
-            $device = Device::create([
-                'id_user' => $validated['id_user'],
-                'nama_perangkat' => $validated['nama_perangkat'],
-                'lokasi' => $validated['lokasi'],
-                'api_key_hash' => $apiKeyHash,
-            ]);
+            $device = DB::transaction(function () use ($validated, $apiKeyHash) {
+                $device = Device::create([
+                    'id_user' => $validated['id_user'],
+                    'nama_perangkat' => $validated['nama_perangkat'],
+                    'lokasi' => $validated['lokasi'],
+                    'api_key_hash' => $apiKeyHash,
+                ]);
 
-            DeviceSetting::create([
-                'id_device' => $device->id_device,
-            ]);
+                DeviceSetting::create([
+                    'id_device' => $device->id_device,
+                    'ambang_bawah' => 40,
+                    'ambang_atas' => 60,
+                    'durasi_maks_pompa' => 30,
+                    'jeda_resap' => 60,
+                    'mode' => 'auto',
+                ]);
+
+                return $device;
+            });
 
             return response()->json([
                 'device' => $device,

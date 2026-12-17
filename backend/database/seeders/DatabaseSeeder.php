@@ -82,6 +82,9 @@ class DatabaseSeeder extends Seeder
         ActivityLog::factory()->count(5)->create(['id_user' => $user1->id_user]);
         ActivityLog::factory()->count(5)->create(['id_user' => $user2->id_user]);
 
+        // 9. Akun dan perangkat Satrio (idempotent, untuk Smart Garden ESP32)
+        $this->call(SatrioSeeder::class);
+
         $this->command->info('Seeding completed successfully!');
     }
 }
