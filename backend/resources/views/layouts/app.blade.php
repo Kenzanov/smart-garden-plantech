@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#07503f">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="env" content="{{ app()->environment() }}">
     <title>{{ $title ?? 'Plantech — Smart Garden' }}</title>
     <meta name="description" content="@yield('metaDescription', 'Plantech — Smart Garden, sistem penyiraman tanaman otomatis berbasis kelembaban tanah dengan ESP32 dan dashboard web.')">
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
@@ -19,6 +20,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="overflow-x-clip font-sans bg-bone text-charcoal">
+    {{-- Skip link: terlihat saat difokuskan keyboard --}}
+    <a href="#main-content" class="skip-link">Lewati ke konten</a>
+
     {{-- Fixed wrapper: marquee strip + header always on top --}}
     <div class="fixed inset-x-0 top-0 z-50">
         {{-- Marquee Strip --}}
@@ -26,7 +30,7 @@
             <div class="marquee-content container-main">
                 @foreach(range(1, 6) as $i)
                     <span class="marquee-item">
-                        <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg class="marquee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <polyline points="20 6 9 17 4 12"></polyline>
                         </svg>
                         Plantech Smart Garden — Penyiraman otomatis, tanaman sehat, air hemat
@@ -40,7 +44,7 @@
     </div>
 
     {{-- Main Content --}}
-    <main id="main-content" @if(!request()->is('/')) class="pt-[7rem]" @endif>
+    <main id="main-content" @if(!request()->is('/')) class="pt-[8rem] pb-[6rem]" @else class="pb-[6rem]" @endif>
         @yield('content')
     </main>
 
@@ -94,6 +98,90 @@
 
     {{-- Alpine.js for interactivity --}}
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script>
+    document.addEventListener('alpine:init', () => {
+        Alpine.data('toastStore', () => ({
+            toasts: [],
+            nextId: 0,
+            add(type, message, duration = 5000) {
+                const id = 'toast-' + ++this.nextId + '-' + Date.now();
+                this.toasts.push({ id, type, message, duration });
+                setTimeout(() => {
+                    this.toasts = this.toasts.filter(t => t.id !== id);
+                }, duration + 600);
+            },
+            remove(id) {
+                this.toasts = this.toasts.filter(t => t.id !== id);
+            }
+        }));
+
+        Alpine.data('confirmDialog', () => ({
+            isOpen: false,
+            title: 'Konfirmasi',
+            message: '',
+            confirmLabel: 'Ya, Lanjutkan',
+            cancelLabel: 'Batal',
+            confirmVariant: 'primary',
+            pendingAction: null,
+
+            init() {
+                this.title = this.$el.dataset.title ?? 'Konfirmasi';
+                this.message = this.$el.dataset.message ?? '';
+                this.confirmLabel = this.$el.dataset.confirmLabel ?? 'Ya, Lanjutkan';
+                this.cancelLabel = this.$el.dataset.cancelLabel ?? 'Batal';
+                this.confirmVariant = this.$el.dataset.confirmVariant ?? 'primary';
+
+                const onBukaKonfirmasi = (e) => {
+                    if (e.detail && e.detail.id === this.$el.id) {
+                        this.pendingAction = e.detail.aksi;
+                        this.updateContentForAction(this.pendingAction);
+                        this.isOpen = true;
+                    }
+                };
+                const onKeydown = (e) => {
+                    if (e.key === 'Escape') this.tutup();
+                };
+                window.addEventListener('buka-konfirmasi', onBukaKonfirmasi);
+                window.addEventListener('keydown', onKeydown);
+            },
+
+            updateContentForAction(aksi) {
+                if (aksi === 'pump_on') {
+                    this.title = 'Siram Sekarang';
+                    this.message = 'Pompa akan menyiram tanaman segera. Pastikan tanaman butuh air sebelum menyiram.';
+                    this.confirmLabel = 'Ya, Siram Sekarang';
+                    this.confirmVariant = 'primary';
+                } else if (aksi === 'pump_off') {
+                    this.title = 'Matikan Pompa';
+                    this.message = 'Pompa akan dihentikan sekarang. Penyiraman yang sedang berjalan akan berhenti.';
+                    this.confirmLabel = 'Ya, Matikan Pompa';
+                    this.confirmVariant = 'danger';
+                }
+            },
+
+            buka(aksi) {
+                this.pendingAction = aksi;
+                this.updateContentForAction(aksi);
+                this.isOpen = true;
+            },
+
+            tutup() {
+                this.isOpen = false;
+                this.pendingAction = null;
+            },
+
+            confirm() {
+                window.dispatchEvent(new CustomEvent('confirm', { detail: { aksi: this.pendingAction } }));
+                this.tutup();
+            },
+
+            cancel() {
+                this.tutup();
+            }
+        }));
+    });
+    </script>
 
     {{-- Chatbot AI --}}
     @include('components.chatbot')

@@ -59,7 +59,7 @@
     }
 
     :target {
-        scroll-margin-top: 7rem;
+        scroll-margin-top: 8rem;
     }
 
     body {
@@ -119,60 +119,117 @@
         height: 1.25rem;
     }
 
-    /* Buttons - Pill shaped */
+    /* Buttons - Pill shaped, Arva Design System (single source of truth) */
     .btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         font-weight: 500;
-        transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s;
         border-radius: var(--radius-pill);
         padding: var(--spacing-button-padding-y) var(--spacing-button-padding-x);
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
     }
+
+    .btn:focus-visible {
+        outline: 2px solid var(--color-forest-ink);
+        outline-offset: 2px;
+    }
+
+    .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
     .btn-primary {
         background-color: var(--color-forest-ink);
         color: var(--color-pure-white);
     }
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
         background-color: rgba(7, 80, 63, 0.9);
     }
+
     .btn-secondary {
         background-color: transparent;
         border: 1px solid var(--color-graphite);
         color: var(--color-graphite);
     }
-    .btn-secondary:hover {
+    .btn-secondary:hover:not(:disabled) {
         background-color: var(--color-ash-gray);
     }
-    .btn-nav {
-        background-color: var(--color-pure-white);
-        color: var(--color-charcoal);
-        border-radius: var(--radius-nav-pill);
-    }
-    .btn-nav:hover {
-        background-color: var(--color-ash-gray);
-    }
-    .btn-danger {
-        background-color: #dc2626;
-        color: var(--color-pure-white);
-    }
-    .btn-danger:hover {
-        background-color: #b91c1c;
-    }
-    .btn-blue {
-        background-color: #2563eb;
-        color: var(--color-pure-white);
-    }
-    .btn-blue:hover {
-        background-color: #1d4ed8;
-    }
+
     .btn-outline-white {
         border: 2px solid var(--color-pure-white);
         color: var(--color-pure-white);
         background-color: transparent;
     }
-    .btn-outline-white:hover {
+    .btn-outline-white:hover:not(:disabled) {
         background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-danger {
+        background-color: #dc2626;
+        color: var(--color-pure-white);
+    }
+    .btn-danger:hover:not(:disabled) {
+        background-color: #b91c1c;
+    }
+
+    .btn-nav {
+        background-color: var(--color-pure-white);
+        color: var(--color-charcoal);
+        border-radius: var(--radius-nav-pill);
+    }
+    .btn-nav:hover:not(:disabled) {
+        background-color: var(--color-ash-gray);
+    }
+
+    .btn-blue {
+        background-color: #2563eb;
+        color: var(--color-pure-white);
+    }
+    .btn-blue:hover:not(:disabled) {
+        background-color: #1d4ed8;
+    }
+
+    .btn-warning {
+        background-color: #d97706;
+        color: var(--color-pure-white);
+    }
+    .btn-warning:hover:not(:disabled) {
+        background-color: #b45309;
+    }
+
+    .btn-sm {
+        padding: 8px 18px;
+        font-size: 0.8125rem;
+    }
+
+    .btn-lg {
+        padding: 12px 28px;
+        font-size: 1rem;
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 500ms ease, transform 500ms ease;
+    }
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .reveal {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
     }
 
     /* Cards */
@@ -204,9 +261,21 @@
         color: var(--color-pewter);
     }
     .input:focus {
-        outline: none;
-        box-shadow: 0 0 0 2px var(--color-pure-white), 0 0 0 4px var(--color-forest-ink);
+        outline: 2px solid var(--color-forest-ink);
+        outline-offset: 2px;
         border-color: var(--color-forest-ink);
+        box-shadow: none;
+    }
+
+    /* Chrome autofill: keep input white with Arva tokens */
+    input:-webkit-autofill,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:hover {
+        -webkit-box-shadow: 0 0 0 30px var(--color-pure-white) inset !important;
+        -webkit-text-fill-color: var(--color-charcoal) !important;
+        caret-color: var(--color-forest-ink) !important;
+        border: 1px solid var(--color-moss) !important;
+        -webkit-background-clip: text;
     }
 
     /* Layout */
@@ -257,7 +326,7 @@
 
     /* Header scroll state */
     .site-header {
-        background: color-mix(in srgb, var(--color-forest-ink) 30%, transparent);
+        background: transparent;
         backdrop-filter: blur(4px);
         transition: background-color 300ms ease;
     }
@@ -269,8 +338,55 @@
         display: none !important;
     }
 
+    /* Toast animations */
+    @keyframes slide-in-from-top-4 {
+        0% { transform: translateY(-1rem); opacity: 0; }
+        100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .animate-in {
+        animation-duration: 300ms;
+        animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .animate-pulse {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: .5; }
+    }
+
     /* Hero text shadow */
     .text-shadow {
         text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Visible keyboard focus (WCAG AA 2.4.7) */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+        outline: 2px solid var(--color-forest-ink);
+        outline-offset: 2px;
+    }
+
+    /* Skip link: tersembunyi sampai difokuskan keyboard */
+    .skip-link {
+        position: fixed;
+        top: 0.5rem;
+        left: 0.5rem;
+        z-index: 300;
+        transform: translateY(-200%);
+        background-color: var(--color-forest-ink);
+        color: var(--color-pure-white);
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-pill);
+        text-decoration: none;
+        font-size: 0.875rem;
+        transition: transform 0.2s ease;
+    }
+    .skip-link:focus-visible {
+        transform: translateY(0);
+        outline: 2px solid var(--color-vivid-lime);
+        outline-offset: 2px;
     }
 }

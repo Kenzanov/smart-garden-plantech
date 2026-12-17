@@ -3,25 +3,25 @@
      class="fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
 
     <section x-show="open" style="display: none;" aria-label="Asisten Plantech"
-             class="flex h-[min(34rem,70vh)] w-[min(24rem,calc(100vw_-_2rem))] flex-col overflow-hidden rounded-[20px] border border-moss bg-pure-white">
+             class="flex max-h-[calc(100vh-8rem)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[20px] border border-moss bg-pure-white sm:w-[380px]">
 
         <header class="flex items-center justify-between bg-forest-ink px-5 py-4 text-pure-white">
             <span class="font-medium">Asisten Plantech</span>
-            <button type="button" @click="reset()" class="text-caption underline">Hapus percakapan</button>
+            <button type="button" @click="reset()" class="text-xs text-pure-white/80 hover:underline">Hapus percakapan</button>
         </header>
 
-        <div x-ref="list" class="flex-1 space-y-3 overflow-y-auto bg-bone p-4">
-            <p x-show="messages.length === 0" class="text-body-sm text-pewter">
+        <div x-ref="list" class="min-h-0 flex-1 space-y-3 overflow-y-auto bg-bone p-4">
+            <p x-show="messages.length === 0" class="max-w-[85%] rounded-[16px] rounded-tl-[6px] border border-[#e0d3ac] bg-pure-white px-4 py-3 text-sm text-charcoal">
                 Halo! Tanyakan apa saja tentang Plantech atau perawatan tanaman.
             </p>
 
             <template x-for="m in messages" :key="m.id">
                 <div class="flex" :class="m.type === 'user' ? 'justify-end' : 'justify-start'">
-                    <div class="max-w-[85%] whitespace-pre-line break-words rounded-[16px] px-4 py-3 text-body-sm"
+                    <div class="max-w-[85%] whitespace-pre-line break-words rounded-[16px] px-4 py-3 text-sm"
                          :class="{
                              'bg-forest-ink text-pure-white': m.type === 'user',
-                             'bg-sage-card text-charcoal': m.type === 'assistant',
-                             'bg-peach-card text-charcoal': m.type === 'error'
+                             'rounded-tl-[6px] border border-[#e0d3ac] bg-pure-white text-charcoal': m.type === 'assistant',
+                             'rounded-tl-[6px] bg-peach-card text-charcoal': m.type === 'error'
                          }"
                          x-text="m.content"></div>
                 </div>
@@ -33,16 +33,16 @@
         <div x-show="messages.length === 0" class="flex flex-wrap gap-2 bg-bone px-4 pb-3">
             @foreach (['Bagaimana kondisi tanamanku?', 'Cara mengubah ambang kelembaban', 'Kenapa pompa belum menyala?'] as $saran)
                 <button type="button" @click="kirimSaran($el.textContent.trim())"
-                        class="btn-secondary text-caption text-xs">{{ $saran }}</button>
+                        class="rounded-full border border-forest-ink bg-transparent px-3 py-1.5 text-sm text-forest-ink transition-colors hover:bg-forest-ink hover:text-pure-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink">{{ $saran }}</button>
             @endforeach
         </div>
 
         <form @submit.prevent="kirim()" class="flex items-center gap-2 border-t border-moss bg-pure-white p-3">
             <input type="text" x-model="input" maxlength="500" autocomplete="off"
                    placeholder="Ketik pesan…" aria-label="Pesan untuk asisten"
-                   class="min-w-0 flex-1 rounded-[33px] border border-moss bg-pure-white px-4 py-2.5 text-body-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-forest-ink">
+                   class="h-10 min-w-0 flex-1 rounded-full border border-moss bg-pure-white px-4 text-body-sm text-charcoal placeholder:text-pewter focus:outline-none focus:ring-2 focus:ring-forest-ink">
             <button type="submit" :disabled="loading || !input.trim()"
-                    class="btn-primary">Kirim</button>
+                    class="btn-primary h-10 rounded-full px-5 text-sm font-medium hover:bg-[#0b6750] disabled:cursor-not-allowed disabled:opacity-50">Kirim</button>
         </form>
     </section>
 

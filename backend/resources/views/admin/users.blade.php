@@ -3,7 +3,7 @@
 @section('title', 'Kelola Pengguna — Plantech Admin')
 
 @section('content')
-<section class="section-bone">
+<section class="section-bone pt-12">
     <div class="container-main">
         <div
             x-data="userCrud"
@@ -25,9 +25,9 @@
                     </div>
                     <button
                         @click="bukaTambah()"
-                        class="btn btn-primary"
+                        class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest-ink px-5 py-2.5 text-sm font-medium text-pure-white transition-colors hover:bg-[#0b6750] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink"
                     >
-                        <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <line x1="12" y1="5" x2="12" y2="19"></line>
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                         </svg>
@@ -36,7 +36,7 @@
                 </div>
 
                 {{-- Tab Navigation --}}
-                <nav class="nav-pill mb-6" aria-label="Navigasi tab kelola" role="tablist">
+                <nav class="nav-pill mb-6 max-w-full overflow-x-auto [&>*]:shrink-0" aria-label="Navigasi tab kelola" role="tablist">
                     <a href="{{ route('admin.kelola') }}" class="nav-pill-item" role="tab" aria-selected="false">
                         <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
@@ -50,8 +50,6 @@
                         <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                             <circle cx="9" cy="7" r="4"></circle>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                         </svg>
                         Pengguna
                     </a>
@@ -99,34 +97,28 @@
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-full" role="table">
                         <thead>
-                            <tr class="text-left text-body-sm text-pewter border-b border-moss">
-                                <th class="pb-3 font-medium">Nama</th>
-                                <th class="pb-3 font-medium">Email</th>
-                                <th class="pb-3 font-medium">Peran</th>
-                                <th class="pb-3 font-medium">Terdaftar</th>
-                                <th class="pb-3 font-medium text-right">Aksi</th>
+                            <tr class="border-b border-moss text-left text-xs font-medium uppercase tracking-wide text-[#374151]">
+                                <th class="px-4 py-3">Nama</th>
+                                <th class="px-4 py-3">Email</th>
+                                <th class="px-4 py-3">Peran</th>
+                                <th class="whitespace-nowrap px-4 py-3">Terdaftar</th>
+                                <th class="px-4 py-3 text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-moss">
                             @forelse ($users as $user)
                                 <tr class="hover:bg-bone/50 transition-colors">
-                                    <td class="py-4 text-body">{{ $user->nama }}</td>
-                                    <td class="py-4 text-body">{{ $user->email }}</td>
-                                    <td class="py-4">
-                                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-[var(--radius-pill)] text-body-sm font-medium"
+                                    <td class="px-4 py-4 align-middle text-body">{{ $user->nama }}</td>
+                                    <td class="px-4 py-4 align-middle text-body">{{ $user->email }}</td>
+                                    <td class="px-4 py-4 align-middle">
+                                        <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium {{ $user->role === 'admin' ? 'bg-[#DCFCE7] text-[#166534]' : 'bg-[#E5E7EB] text-[#374151]' }}">
                                             @if($user->role === 'admin')
-                                                class="bg-sky-card text-forest-ink"
-                                            @else
-                                                class="bg-peach-card text-charcoal"
-                                            @endif
-                                        >
-                                            @if($user->role === 'admin')
-                                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                                                 </svg>
                                                 Admin
                                             @else
-                                                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                                                     <circle cx="9" cy="7" r="4"></circle>
                                                 </svg>
@@ -134,15 +126,15 @@
                                             @endif
                                         </span>
                                     </td>
-                                    <td class="py-4 text-body-sm text-pewter">{{ $user->created_at->format('d/m/Y H:i') }}</td>
-                                    <td class="py-4 text-right">
-                                        <div class="flex items-center justify-end gap-2">
+                                    <td class="whitespace-nowrap px-4 py-4 align-middle text-body-sm text-pewter">{{ $user->created_at->format('d/m/Y H:i') }}</td>
+                                    <td class="whitespace-nowrap px-4 py-4 align-middle text-right">
+                                        <div class="flex items-center justify-end gap-2 whitespace-nowrap">
                                             <button
                                                 @click="bukaUbah({{ Js::from(['id' => $user->id_user, 'nama' => $user->nama, 'email' => $user->email, 'role' => $user->role, 'url' => route('admin.users.update', ['idUser' => $user->id_user])]) }})"
-                                                class="btn-secondary text-sm"
+                                                class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-forest-ink bg-transparent px-3 py-1.5 text-xs font-medium text-forest-ink transition-colors hover:bg-forest-ink hover:text-pure-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink"
                                                 aria-label="Ubah {{ $user->nama }}"
                                             >
-                                                <svg class="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                                     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                                                     <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                                                 </svg>
@@ -152,8 +144,8 @@
                                                 <form action="{{ route('admin.users.destroy', $user->id_user) }}" method="POST" class="inline" onsubmit="return confirm('Hapus pengguna \"{{ addslashes($user->nama) }}\"? Tindakan ini tidak bisa dibatalkan.')">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn-danger text-sm" aria-label="Hapus {{ $user->nama }}">
-                                                        <svg class="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                    <button type="submit" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#B91C1C] bg-transparent px-3 py-1.5 text-xs font-medium text-[#B91C1C] transition-colors hover:bg-[#B91C1C] hover:text-pure-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]" aria-label="Hapus {{ $user->nama }}">
+                                                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                                             <polyline points="3 6 5 6 21 6"></polyline>
                                                             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
                                                         </svg>
@@ -317,8 +309,8 @@
 
                             {{-- Submit Buttons --}}
                             <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-moss">
-                                <button type="submit" class="btn-primary flex-1" x-text="submitting ? 'Menyimpan…' : (editing ? 'Simpan Perubahan' : 'Tambah Pengguna')"></button>
-                                <button type="button" @click="tutup()" class="btn-secondary flex-1">Batal</button>
+                                <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest-ink px-5 py-2.5 text-sm font-medium text-pure-white transition-colors hover:bg-[#0b6750] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink" x-text="submitting ? 'Menyimpan…' : (editing ? 'Simpan Perubahan' : 'Tambah Pengguna')"></button>
+                                <button type="button" @click="tutup()" class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-forest-ink bg-transparent px-5 py-2.5 text-sm font-medium text-forest-ink transition-colors hover:bg-forest-ink hover:text-pure-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink">Batal</button>
                             </div>
                         </form>
                     </div>

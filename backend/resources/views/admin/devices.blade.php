@@ -3,7 +3,7 @@
 @section('title', 'Kelola Perangkat — Plantech Admin')
 
 @section('content')
-<section class="section-bone">
+<section class="section-bone pt-12">
     <div class="container-main">
         <div
             x-data="deviceCrud"
@@ -26,9 +26,9 @@
                     </div>
                     <button
                         @click="bukaTambah()"
-                        class="btn-primary"
+                        class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest-ink px-5 py-2.5 text-sm font-medium text-pure-white transition-colors hover:bg-[#0b6750] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink"
                     >
-                        <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <line x1="12" y1="5" x2="12" y2="19"></line>
                             <line x1="5" y1="12" x2="19" y2="12"></line>
                         </svg>
@@ -37,7 +37,7 @@
                 </div>
 
                 {{-- Tab Navigation --}}
-                <nav class="nav-pill mb-6" aria-label="Navigasi tab kelola" role="tablist">
+                <nav class="nav-pill mb-6 max-w-full overflow-x-auto [&>*]:shrink-0" aria-label="Navigasi tab kelola" role="tablist">
                     <a href="{{ route('admin.kelola') }}" class="nav-pill-item" role="tab" aria-selected="false">
                         <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
@@ -90,7 +90,7 @@
                                 <button
                                     type="button"
                                     onclick="navigator.clipboard.writeText('{{ session('api_key') }}').then(() => { this.textContent = 'Tersalin!'; setTimeout(() => this.textContent = 'Salin', 2000); })"
-                                    class="btn-secondary text-sm whitespace-nowrap"
+                                    class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-forest-ink bg-transparent px-3 py-1.5 text-xs font-medium text-forest-ink transition-colors hover:bg-forest-ink hover:text-pure-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink"
                                     aria-label="Salin API Key"
                                 >
                                     Salin
@@ -107,58 +107,58 @@
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-full" role="table">
                         <thead>
-                            <tr class="text-left text-body-sm text-pewter border-b border-moss">
-                                <th class="pb-3 font-medium">Nama Perangkat</th>
-                                <th class="pb-3 font-medium">Lokasi</th>
-                                <th class="pb-3 font-medium">Pemilik</th>
-                                <th class="pb-3 font-medium">Status</th>
-                                <th class="pb-3 font-medium">Terakhir Aktif</th>
-                                <th class="pb-3 font-medium text-right">Aksi</th>
+                            <tr class="border-b border-moss text-left text-xs font-medium uppercase tracking-wide text-[#374151]">
+                                <th class="px-4 py-3">Nama Perangkat</th>
+                                <th class="px-4 py-3">Lokasi</th>
+                                <th class="px-4 py-3">Pemilik</th>
+                                <th class="px-4 py-3">Status</th>
+                                <th class="whitespace-nowrap px-4 py-3">Terakhir Aktif</th>
+                                <th class="px-4 py-3 text-right">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-moss">
                             @forelse ($devices as $device)
                                 <tr class="hover:bg-bone/50 transition-colors">
-                                    <td class="py-4">
+                                    <td class="px-4 py-4 align-middle">
                                         <div>
                                             <p class="text-body font-medium">{{ $device->nama_perangkat }}</p>
                                             <p class="text-caption text-pewter font-mono">ID: {{ $device->id_device }}</p>
                                         </div>
                                     </td>
-                                    <td class="py-4 text-body">{{ $device->lokasi ?? '<span class="text-pewter italic">—</span>' }}</td>
-                                    <td class="py-4">
+                                    <td class="max-w-[180px] px-4 py-4 align-middle text-body">
+                                        @empty($device->lokasi)
+                                            <span class="text-pewter italic">—</span>
+                                        @else
+                                            <span class="block truncate" title="{{ $device->lokasi }}">{{ $device->lokasi }}</span>
+                                        @endempty
+                                    </td>
+                                    <td class="px-4 py-4 align-middle">
                                         <div>
                                             <p class="text-body">{{ $device->user->nama ?? '—' }}</p>
                                             <p class="text-caption text-pewter">{{ $device->user->email ?? '—' }}</p>
                                         </div>
                                     </td>
-                                    <td class="py-4">
-                                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-[var(--radius-pill)] text-body-sm font-medium"
-                                            @if($device->status_online)
-                                                class="bg-vivid-lime text-charcoal"
-                                            @else
-                                                class="bg-ash-gray text-pewter"
-                                            @endif
-                                        >
-                                            <span class="w-2 h-2 rounded-full" @if($device->status_online) class="bg-forest-ink" @else class="bg-pewter" @endif></span>
-                                            @if($device->status_online) Online @else Offline @endif
+                                    <td class="px-4 py-4 align-middle">
+                                        <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium {{ $device->status_online ? 'bg-[#DCFCE7] text-[#166534]' : 'bg-[#E5E7EB] text-[#374151]' }}">
+                                            <span class="h-1.5 w-1.5 shrink-0 rounded-full {{ $device->status_online ? 'bg-[#166534]' : 'bg-[#6B7280]' }}"></span>
+                                            {{ $device->status_online ? 'Online' : 'Offline' }}
                                         </span>
                                     </td>
-                                    <td class="py-4 text-body-sm text-pewter">
+                                    <td class="whitespace-nowrap px-4 py-4 align-middle text-body-sm text-pewter">
                                         @if($device->last_seen)
                                             {{ $device->last_seen->format('d/m/Y H:i:s') }}
                                         @else
                                             —
                                         @endif
                                     </td>
-                                    <td class="py-4 text-right">
-                                        <div class="flex items-center justify-end gap-2">
+                                    <td class="whitespace-nowrap px-4 py-4 align-middle text-right">
+                                        <div class="flex items-center justify-end gap-2 whitespace-nowrap">
                                             <button
                                                 @click="bukaUbah({{ Js::from(['id' => $device->id_device, 'nama_perangkat' => $device->nama_perangkat, 'lokasi' => $device->lokasi ?? '', 'id_user' => $device->id_user, 'url' => route('admin.devices.update', ['idDevice' => $device->id_device])]) }})"
-                                                class="btn-secondary text-sm"
+                                                class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-forest-ink bg-transparent px-3 py-1.5 text-xs font-medium text-forest-ink transition-colors hover:bg-forest-ink hover:text-pure-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink"
                                                 aria-label="Ubah {{ $device->nama_perangkat }}"
                                             >
-                                                <svg class="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                                     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                                                     <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                                                 </svg>
@@ -171,8 +171,8 @@
                                                 onsubmit="return confirm('Buat ulang API Key untuk \"{{ addslashes($device->nama_perangkat) }}\"? Key lama akan berhenti berlaku dan tidak bisa dilihat lagi.')"
                                             >
                                                 @csrf
-                                                <button type="submit" class="btn-warning text-sm" aria-label="Buat ulang API Key {{ $device->nama_perangkat }}">
-                                                    <svg class="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <button type="submit" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#B45309]/40 bg-[#FEF3C7] px-3 py-1.5 text-xs font-medium text-[#B45309] transition-colors hover:bg-[#FDE68A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309]" aria-label="Buat ulang API Key {{ $device->nama_perangkat }}">
+                                                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                                         <path d="M23 4v6"></path>
                                                         <path d="M1 20v-6"></path>
                                                         <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
@@ -183,8 +183,8 @@
                                             <form action="{{ route('admin.devices.destroy', $device->id_device) }}" method="POST" class="inline" onsubmit="return confirm('Hapus perangkat \"{{ addslashes($device->nama_perangkat) }}\"? Tindakan ini tidak bisa dibatalkan dan akan menghapus semua data terkait.')">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn-danger text-sm" aria-label="Hapus {{ $device->nama_perangkat }}">
-                                                    <svg class="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <button type="submit" class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#B91C1C] bg-transparent px-3 py-1.5 text-xs font-medium text-[#B91C1C] transition-colors hover:bg-[#B91C1C] hover:text-pure-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B91C1C]" aria-label="Hapus {{ $device->nama_perangkat }}">
+                                                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                                         <polyline points="3 6 5 6 21 6"></polyline>
                                                         <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
                                                     </svg>
@@ -328,8 +328,8 @@
 
                             {{-- Submit Buttons --}}
                             <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-moss">
-                                <button type="submit" class="btn-primary flex-1" x-text="submitting ? 'Menyimpan…' : (editing ? 'Simpan Perubahan' : 'Tambah Perangkat')"></button>
-                                <button type="button" @click="tutup()" class="btn-secondary flex-1">Batal</button>
+                                <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest-ink px-5 py-2.5 text-sm font-medium text-pure-white transition-colors hover:bg-[#0b6750] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink" x-text="submitting ? 'Menyimpan…' : (editing ? 'Simpan Perubahan' : 'Tambah Perangkat')"></button>
+                                <button type="button" @click="tutup()" class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-forest-ink bg-transparent px-5 py-2.5 text-sm font-medium text-forest-ink transition-colors hover:bg-forest-ink hover:text-pure-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink">Batal</button>
                             </div>
                         </form>
 
@@ -338,9 +338,9 @@
                                 <button
                                     type="button"
                                     @click="bukaRegenerate(form.id)"
-                                    class="btn-warning w-full"
+                                    class="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#B45309]/40 bg-[#FEF3C7] px-5 py-2.5 text-sm font-medium text-[#B45309] transition-colors hover:bg-[#FDE68A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309]"
                                 >
-                                    <svg class="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                         <path d="M23 4v6"></path>
                                         <path d="M1 20v-6"></path>
                                         <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
@@ -414,8 +414,8 @@
 
                             {{-- Submit Buttons --}}
                             <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-moss">
-                                <button type="submit" class="btn-warning flex-1" x-text="regenerating ? 'Membuat Ulang…' : 'Buat Ulang API Key'"></button>
-                                <button type="button" @click="tutupRegenerate()" class="btn-secondary flex-1">Batal</button>
+                                <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#B45309]/40 bg-[#FEF3C7] px-5 py-2.5 text-sm font-medium text-[#B45309] transition-colors hover:bg-[#FDE68A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B45309]" x-text="regenerating ? 'Membuat Ulang…' : 'Buat Ulang API Key'"></button>
+                                <button type="button" @click="tutupRegenerate()" class="inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-forest-ink bg-transparent px-5 py-2.5 text-sm font-medium text-forest-ink transition-colors hover:bg-forest-ink hover:text-pure-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink">Batal</button>
                             </div>
                         </form>
                     </div>

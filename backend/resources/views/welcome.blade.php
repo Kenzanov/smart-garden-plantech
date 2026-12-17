@@ -8,13 +8,44 @@
 
 @section('content')
     {{-- Hero Section --}}
-    <section class="sticky top-0 z-0 h-screen overflow-hidden reveal" aria-label="Hero Plantech">
+    <section class="sticky top-0 z-0 h-screen overflow-hidden reveal" aria-label="Hero Plantech"
+        x-data="{
+            videoPlaying: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+            init() {
+                const v = this.$refs.heroVideo;
+                if (!v) return;
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    v.removeAttribute('autoplay');
+                    v.pause();
+                    this.videoPlaying = false;
+                }
+            },
+            toggle() {
+                const v = this.$refs.heroVideo;
+                if (!v) return;
+                if (v.paused) {
+                    v.play();
+                    this.videoPlaying = true;
+                } else {
+                    v.pause();
+                    this.videoPlaying = false;
+                }
+            }
+        }">
         {{-- Poster image (shown on narrow screens, fallback) --}}
-        <img src="{{ asset('images/hero-garden.jpg') }}" alt="Lanskap tanaman hijau di taman" loading="lazy" class="absolute inset-0 h-full w-full object-cover md:hidden" aria-hidden="true">
+        <img src="{{ asset('images/hero-garden.jpg') }}" alt="Lanskap tanaman hijau di taman" width="1920" height="1080" loading="lazy" class="absolute inset-0 h-full w-full object-cover md:hidden" aria-hidden="true">
         {{-- Video background (shown on 768px and up) --}}
-        <video class="absolute inset-0 h-full w-full object-cover hidden md:block" autoplay muted loop playsinline poster="{{ asset('images/hero.jpg') }}" aria-hidden="true">
+        <video x-ref="heroVideo" class="absolute inset-0 h-full w-full object-cover hidden md:block" autoplay muted loop playsinline poster="{{ asset('images/hero.jpg') }}" aria-hidden="true">
             <source src="{{ asset('videos/hero.mp4') }}" type="video/mp4">
         </video>
+
+        {{-- Kontrol jeda/putar video latar (dapat dijangkau keyboard) --}}
+        <button type="button"
+            class="btn btn-outline-white absolute bottom-6 right-6 z-20 text-sm hidden md:inline-flex"
+            @click="toggle()"
+            :aria-label="videoPlaying ? 'Jeda video latar' : 'Putar video latar'">
+            <span x-text="videoPlaying ? 'Jeda video' : 'Putar video'"></span>
+        </button>
 
         <div class="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center text-white text-shadow">
             <h1 class="font-serif text-display md:text-heading-lg lg:text-display tracking-[-0.012em] mb-6 leading-tight">
@@ -41,7 +72,7 @@
                 </x-button>
             </div>
             <p class="mt-8 text-body-sm text-white/80 flex items-center justify-center gap-2">
-                <svg class="w-5 h-5 animate-bounce text-pure-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg class="w-5 h-5 animate-bounce text-pure-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                     <path d="M12 5v14M19 12l-7 7-7-7"/>
                 </svg>
                 Scroll to Explore
@@ -54,42 +85,22 @@
         <div class="container-main">
             <header class="text-center mb-16">
                 <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Mengapa Plantech</h2>
-                <p class="text-body text-pure-white/70 max-w-[60ch] mx-auto">Empat alasan mengapa pecinta tanaman memilih sistem kami</p>
+                <p class="text-body text-center text-pure-white/70 max-w-2xl mx-auto">Empat alasan mengapa pecinta tanaman memilih sistem kami</p>
             </header>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
                 @foreach([
-                    ['icon' => 'droplets', 'title' => 'Penyiraman Sesuai Kebutuhan', 'desc' => 'Sensor kelembaban capacitive membaca tanah tiap 5 detik, pompa hanya menyala saat benar-benar diperlukan.'],
-                    ['icon' => 'leaf', 'title' => 'Hemat Air & Waktu', 'desc' => 'Ambang bawah/atas (default 40%/60%) mencegah penyiraman berlebihan. Anda hemat air hingga 50%.'],
-                    ['icon' => 'smartphone', 'title' => 'Pantau dari HP Kapan Saja', 'desc' => 'Dashboard real-time dengan grafik kelembaban, status pompa, dan kontrol manual dari mana saja.'],
-                    ['icon' => 'rotate-cw', 'title' => 'Sebaran Air Merata', 'desc' => 'Kepala penyiram servo 360° berputar saat pompa menyala, menjamin seluruh area pot tersiram rata.'],
+                    ['gambar' => 'plantech-ikon-01-penyiraman.png', 'alt' => 'Ilustrasi tetesan air dan tanaman', 'title' => 'Penyiraman Sesuai Kebutuhan', 'desc' => 'Sensor kelembaban kapasitif membaca tanah tiap 5 detik, pompa hanya menyala saat benar-benar diperlukan.'],
+                    ['gambar' => 'plantech-ikon-02-pemantauan.png', 'alt' => 'Ilustrasi pemantauan kelembapan melalui smartphone', 'title' => 'Hemat Air & Waktu', 'desc' => 'Ambang bawah/atas (default 40%/60%) mencegah penyiraman berlebihan. Anda hemat air hingga 50%.'],
+                    ['gambar' => 'plantech-ikon-03-pompa-otomatis.png', 'alt' => 'Ilustrasi sistem pompa otomatis', 'title' => 'Pantau dari HP Kapan Saja', 'desc' => 'Dashboard real-time dengan grafik kelembaban, status pompa, dan kontrol manual dari mana saja.'],
+                    ['gambar' => 'plantech-ikon-04-kondisi-tanaman.png', 'alt' => 'Ilustrasi tanaman dan indikator kondisi', 'title' => 'Sebaran Air Merata', 'desc' => 'Kepala penyiram servo 360° berputar saat pompa menyala, menjamin seluruh area pot tersiram rata.'],
                 ] as $index => $benefit)
-                    <x-card variant="{{ ['sky','peach','sage','bone'][$index] }}" class="text-center">
-                        <div class="w-16 h-16 mx-auto mb-4 bg-pure-white/80 rounded-full flex items-center justify-center">
-                            {{-- Icon placeholder --}}
-                            <svg class="w-8 h-8 text-forest-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                @switch($benefit['icon'])
-                                    @case('droplets')
-                                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-                                        <path d="M8 15a3 3 0 0 0 0-6 3 3 0 0 0 0 6z"/>
-                                    @break
-                                    @case('leaf')
-                                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 6.1 17 14.5 14.5 18.8 12.5 22.5 5.5 22.5 5.5 16.5 5.5 11 10 6.1 11 20z"/>
-                                        <path d="M2 21c0-3 1.85-5.36 5.08-6 3.44.82 6.56-.5 9.36-3.34"/>
-                                    @break
-                                    @case('smartphone')
-                                        <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-                                        <path d="M12 18h.01"/>
-                                    @break
-                                    @case('rotate-cw')
-                                        <path d="M23 4v6h-6"/>
-                                        <path d="M1 20a9.5 9.5 0 0 0 14.5-8.5L5 6"/>
-                                    @break
-                                @endswitch
-                            </svg>
+                    <x-card variant="{{ ['sky','peach','sage','bone'][$index] }}" class="card flex h-full flex-col items-center px-6 py-8 text-center sm:px-8">
+                        <div class="mb-5 flex h-[120px] items-center justify-center">
+                            <img src="{{ asset('images/icons/' . $benefit['gambar']) }}" alt="{{ $benefit['alt'] }}" width="120" height="120" loading="lazy" class="mx-auto h-auto max-h-full w-auto max-w-[120px] object-contain">
                         </div>
-                        <h3 class="font-serif text-subheading tracking-[-0.012em] mb-2 text-charcoal">{{ $benefit['title'] }}</h3>
-                        <p class="text-body-sm text-charcoal">{{ $benefit['desc'] }}</p>
+                        <h3 class="font-serif text-subheading leading-[1.15] tracking-[-0.012em] mb-3 flex min-h-[3.5rem] w-full items-start justify-center text-charcoal">{{ $benefit['title'] }}</h3>
+                        <p class="text-body-sm leading-relaxed text-center text-charcoal">{{ $benefit['desc'] }}</p>
                     </x-card>
                 @endforeach
             </div>
@@ -101,18 +112,18 @@
         <div class="container-main">
             <header class="text-center mb-16">
                 <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Masalah yang Kami Selesaikan</h2>
-                <p class="text-body text-charcoal/80 max-w-[60ch] mx-auto">Tiga tantangan umum dalam perawatan tanaman yang Plantech atasi</p>
+                <p class="text-body text-center text-charcoal/80 max-w-2xl mx-auto">Tiga tantangan umum dalam perawatan tanaman yang Plantech atasi</p>
             </header>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 items-stretch gap-6 md:grid-cols-3 lg:gap-8">
                 @foreach([
                     ['color' => 'sky', 'title' => 'Penyiraman Terlewat Saat Bepergian', 'desc' => 'Tanaman layu karena tidak ada yang menyiram saat Anda liburan atau sibuk di luar kota.'],
                     ['color' => 'peach', 'title' => 'Air Berlebihan Membuat Akar Busuk', 'desc' => 'Menyiram terlalu sering tanpa mengukur kelembaban tanah menyebabkan akar busuk dan tanaman mati.'],
                     ['color' => 'sage', 'title' => 'Tidak Bisa Memantau dari Jauh', 'desc' => 'Tidak ada visibilitas kondisi tanah secara real-time, hanya bisa menebak-nebak kapan harus menyiram.'],
                 ] as $problem)
-                    <x-card variant="{{ $problem['color'] }}">
-                        <h3 class="font-serif text-subheading tracking-[-0.012em] mb-2 text-charcoal">{{ $problem['title'] }}</h3>
-                        <p class="text-body text-charcoal">{{ $problem['desc'] }}</p>
+                    <x-card variant="{{ $problem['color'] }}" class="card h-full">
+                        <h3 class="font-serif text-subheading tracking-[-0.012em] mb-3 text-left text-charcoal">{{ $problem['title'] }}</h3>
+                        <p class="text-body leading-relaxed text-left text-charcoal">{{ $problem['desc'] }}</p>
                     </x-card>
                 @endforeach
             </div>
@@ -124,42 +135,20 @@
         <div class="container-main">
             <header class="text-center mb-16">
                 <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Komponen Perangkat</h2>
-                <p class="text-body text-pure-white/70 max-w-[60ch] mx-auto">Empat komponen inti dalam setiap unit Plantech</p>
+                <p class="text-body text-center text-pure-white/70 max-w-2xl mx-auto">Empat komponen inti dalam setiap unit Plantech</p>
             </header>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 @foreach([
-                    ['icon' => 'cpu', 'title' => 'ESP32', 'desc' => 'Mikrokontroler yang membaca sensor, menjalankan logika penyiraman, dan mengirim data ke server setiap 10 detik.'],
-                    ['icon' => 'droplet', 'title' => 'Sensor Kelembaban Tanah', 'desc' => 'Sensor kapasitif mengukur kadar air di tanah setiap 5 detik dan mengonversinya ke persentase (0–100%).'],
-                    ['icon' => 'plug', 'title' => 'Relay dan Pompa', 'desc' => 'Relai menghidupkan pompa air saat kelembaban turun di bawah ambang bawah (40%) dan mematikannya saat >= ambang atas (60%) atau durasi maksimum tercapai.'],
-                    ['icon' => 'rotate-cw', 'title' => 'Servo 360°', 'desc' => 'Memutar kepala penyiram selama pompa menyala agar air tersebar merata ke seluruh area pot tanaman.'],
+                    ['gambar' => 'esp32.svg', 'alt' => 'Papan mikrokontroler ESP32', 'title' => 'ESP32', 'desc' => 'Membaca sensor, menjalankan logika penyiraman, dan mengirim data ke dashboard lewat Wi-Fi.'],
+                    ['gambar' => 'sensor.svg', 'alt' => 'Sensor kelembaban kapasitif', 'title' => 'Sensor Kelembaban Kapasitif', 'desc' => 'Mengukur kelembaban tanah setiap 5 detik.'],
+                    ['gambar' => 'pompa.svg', 'alt' => 'Pompa air', 'title' => 'Pompa Air', 'desc' => 'Menyala saat kelembaban di bawah 40% dan berhenti saat mencapai 60% atau setelah 30 detik (pengaturan bawaan).'],
+                    ['gambar' => 'servo.svg', 'alt' => 'Motor servo 360 derajat', 'title' => 'Servo 360°', 'desc' => 'Berputar saat pompa menyala.'],
                 ] as $komponen)
                     <x-card variant="default" class="text-center border border-moss">
-                        <div class="w-14 h-14 mx-auto mb-4 bg-pure-white rounded-full flex items-center justify-center border border-moss">
-                            <svg class="w-7 h-7 text-forest-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                @switch($komponen['icon'])
-                                    @case('cpu')
-                                        <rect x="2" y="2" width="20" height="20" rx="2"/>
-                                        <path d="M16 11h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3z"/>
-                                        <line x1="7.5" y1="7.5" x2="7.51" y2="7.5"/>
-                                    @break
-                                    @case('droplet')
-                                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-                                        <path d="M12 12a3 3 0 0 0 0-6 3 3 0 0 0 0 6z"/>
-                                    @break
-                                    @case('plug')
-                                        <path d="M5 3h14v18H5z"/>
-                                        <path d="M12 17v-6M8 21h8"/>
-                                    @break
-                                    @case('rotate-cw')
-                                        <path d="M23 4v6h-6"/>
-                                        <path d="M20.5 4.5A2.5 2.5 0 0 1 23 7v2a4 4 0 0 1-8 0V4.5z"/>
-                                    @break
-                                @endswitch
-                            </svg>
-                        </div>
-                        <h3 class="font-serif text-subheading tracking-[-0.012em] mb-2 text-pure-white">{{ $komponen['title'] }}</h3>
-                        <p class="text-body-sm text-pure-white/80 max-w-[60ch] mx-auto">{{ $komponen['desc'] }}</p>
+                        <img src="{{ asset('images/komponen/' . $komponen['gambar']) }}" alt="{{ $komponen['alt'] }}" width="145" height="200" loading="lazy" class="w-full max-w-[145px] mx-auto h-auto mb-4">
+                        <h3 class="font-serif text-subheading tracking-[-0.012em] mb-2 text-center text-forest-ink">{{ $komponen['title'] }}</h3>
+                        <p class="text-body-sm text-center text-charcoal max-w-[60ch] mx-auto">{{ $komponen['desc'] }}</p>
                     </x-card>
                 @endforeach
             </div>
@@ -169,45 +158,54 @@
     {{-- Cara Kerja --}}
     <section id="cara-kerja" class="section-bone relative z-10 py-20 reveal">
         <div class="container-main">
-            <header class="text-center mb-16">
+            <header class="text-center mb-12">
                 <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Cara Kerja</h2>
-                <p class="text-body text-charcoal/80 max-w-[60ch] mx-auto">Alur kerja sistem Plantech dalam 4 langkah</p>
+                <p class="text-body text-center text-charcoal/80 max-w-2xl mx-auto">Alur kerja sistem Plantech dalam 4 langkah</p>
             </header>
 
-            {{-- Screenshot dashboard --}}
-            <div class="mb-12">
-                @if (file_exists(public_path('images/dashboard.jpg')))
-                    <img src="{{ asset('images/dashboard.jpg') }}" alt="Tampilan dashboard Plantech: grafik kelembaban dan status perangkat" loading="lazy" class="w-full h-auto rounded-[var(--radius-card)] border border-moss">
-                @else
-                    <div class="aspect-video bg-ash-gray rounded-[var(--radius-card)] border border-moss flex items-center justify-center">
-                        <svg class="w-24 h-24 text-pewter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                            <line x1="9" y1="9" x2="15" y2="15"/>
-                            <line x1="15" y1="9" x2="9" y2="15"/>
+            {{-- Ilustrasi 3D interaktif alur kerja (three.js dimuat malas dari cara-kerja-3d.js) --}}
+            <div id="cara-kerja-3d" class="bg-pure-white mb-12 overflow-hidden rounded-[20px] border border-moss">
+                <div data-cara-kerja-canvas-wrap class="relative h-[340px] w-full md:h-[500px]">
+                    <canvas data-cara-kerja-canvas class="hidden h-full w-full touch-none" role="img"
+                        aria-label="Ilustrasi 3D alur kerja Plantech: sensor membaca kelembaban tanah, ESP32 memutuskan untuk menyiram, pompa dan kepala penyiram berservo menyiram tanaman, lalu data tampil di dashboard. Seret untuk memutar tampilan, dan gunakan empat kartu langkah di bawah untuk memilih langkah."></canvas>
+
+                    {{-- Blok statis: tampil sebelum WebGL siap dan bila WebGL tidak tersedia --}}
+                    <div data-cara-kerja-fallback class="flex h-full flex-col items-center justify-center gap-6 px-6 py-8">
+                        <svg class="h-16 w-16 text-forest-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+                            <path d="M12 21v-8" />
+                            <path d="M12 13c0-3 2.5-5 6-5 0 3.5-2 6-6 5Z" />
+                            <path d="M12 11c0-2.8-2.2-4.6-5.5-4.7C6.6 9.4 8.6 11.6 12 11Z" />
+                            <path d="M4 21h16" />
                         </svg>
+                        <ol class="grid max-w-3xl grid-cols-1 gap-x-8 gap-y-2 text-left sm:grid-cols-2">
+                            <li class="text-body-sm text-charcoal"><strong>Langkah 1 — Sensor membaca tanah.</strong> Sensor kapasitif membaca kadar air tanah.</li>
+                            <li class="text-body-sm text-charcoal"><strong>Langkah 2 — ESP32 memutuskan.</strong> ESP32 membandingkan nilai dengan ambang bawah dan atas.</li>
+                            <li class="text-body-sm text-charcoal"><strong>Langkah 3 — Pompa + servo menyiram.</strong> Pompa menyala dan kepala berservo berputar.</li>
+                            <li class="text-body-sm text-charcoal"><strong>Langkah 4 — Data tampil di dashboard.</strong> Telemetri tampil sebagai grafik kelembaban.</li>
+                        </ol>
                     </div>
-                @endif
+                </div>
+
+                <div class="flex flex-col gap-4 border-t border-moss px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+                    <p data-cara-kerja-caption aria-live="polite" class="text-body-sm text-charcoal">Langkah 1 — Sensor Membaca Tanah. Sensor kelembaban kapasitif membaca kadar air tanah, lalu nilainya diteruskan ke ESP32.</p>
+                    <x-button variant="primary" size="sm" class="hidden shrink-0" data-cara-kerja-toggle aria-pressed="false" hidden>Jeda animasi</x-button>
+                </div>
+                <p class="px-6 pb-5 text-caption text-pewter">Ilustrasi alur kerja, bukan skala sebenarnya</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4">
                 @foreach([
                     ['step' => '01', 'title' => 'Sensor Membaca Tanah', 'desc' => 'Sensor kelembaban capacitive mengukur kadar air di tanah setiap 5 detik. Data ADC dikonversi ke persentase (0–100%).'],
                     ['step' => '02', 'title' => 'ESP32 Memutuskan', 'desc' => 'Logika lokal di ESP32: jika kelembaban < ambang bawah (40%) → pompa ON. Jika ≥ ambang atas (60%) atau durasi > 30 detik → pompa OFF.'],
                     ['step' => '03', 'title' => 'Pompa + Servo Menyiram', 'desc' => 'Pompa air menyala via relay, servo 360° memutar kepala penyiram agar air tersebar merata ke seluruh area pot.'],
                     ['step' => '04', 'title' => 'Data Tampil di Dashboard', 'desc' => 'ESP32 mengirim telemetri ke server setiap 10 detik. Dashboard menampilkan grafik kelembaban, status perangkat, dan riwayat penyiraman.'],
                 ] as $index => $step)
-                    <div class="relative">
-                        <div class="absolute left-1/2 -translate-x-1/2 top-0 w-12 h-12 bg-forest-ink text-pure-white rounded-full flex items-center justify-center font-serif text-heading-sm font-medium z-10">
-                            {{ $step['step'] }}
-                        </div>
-                        <x-card variant="default" class="pt-16">
-                            <h3 class="font-serif text-subheading tracking-[-0.012em] mb-2 text-charcoal">{{ $step['title'] }}</h3>
-                            <p class="text-body text-charcoal">{{ $step['desc'] }}</p>
-                        </x-card>
-                        @if ($index < 3)
-                            <div class="hidden lg:block absolute left-full top-8 w-full h-0.5 bg-moss" style="width: calc(50% - 6rem);"></div>
-                        @endif
-                    </div>
+                    <button type="button" data-cara-kerja-step="{{ $index }}" @if ($index === 0) aria-current="step" @endif
+                        class="card h-full w-full cursor-pointer border text-left {{ $index === 0 ? 'border-forest-ink' : 'border-moss' }}">
+                        <span class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-forest-ink font-serif text-heading-sm font-medium text-pure-white">{{ $step['step'] }}</span>
+                        <h3 class="font-serif text-subheading tracking-[-0.012em] mb-4 text-charcoal">{{ $step['title'] }}</h3>
+                        <p class="text-body-sm text-charcoal">{{ $step['desc'] }}</p>
+                    </button>
                 @endforeach
             </div>
         </div>
@@ -242,7 +240,7 @@
         <div class="container-main">
             <header class="text-center mb-16">
                 <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Pertanyaan Umum</h2>
-                <p class="text-body text-charcoal/80 max-w-[60ch] mx-auto">Jawaban berdasarkan spesifikasi sistem Plantech</p>
+                <p class="text-body text-center text-charcoal/80 mx-auto max-w-2xl">Jawaban berdasarkan spesifikasi sistem Plantech</p>
             </header>
 
             <div class="max-w-2xl mx-auto space-y-4">
@@ -250,11 +248,11 @@
                     <button @click="open = !open"
                             class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink">
                         <span>Bagaimana cara kerja ambang 40% dan 60%?</span>
-                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <polyline points="6 9 12 15 18 9"/>
                         </svg>
                     </button>
-                    <div x-show="open" x-transition class="pt-4 px-6 pb-2 border-t border-moss text-body-sm text-charcoal/80 max-w-[60ch]">
+                    <div x-show="open" x-transition class="pt-4 px-6 pb-5 border-t border-moss text-body-sm leading-relaxed text-charcoal/80 max-w-[60ch]">
                         Pompa menyala saat kelembaban tanah turun di bawah ambang bawah (40%) dan mati saat kelembaban mencapai ambang atas (60%) atau durasi maksimum pompa tercapai (30 detik).
                     </div>
                 </div>
@@ -263,11 +261,11 @@
                     <button @click="open = !open"
                             class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink">
                         <span>Apa yang terjadi saat Wi-Fi putus?</span>
-                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <polyline points="6 9 12 15 18 9"/>
                         </svg>
                     </button>
-                    <div x-show="open" x-transition class="pt-4 px-6 pb-2 border-t border-moss text-body-sm text-charcoal/80 max-w-[60ch]">
+                    <div x-show="open" x-transition class="pt-4 px-6 pb-5 border-t border-moss text-body-sm leading-relaxed text-charcoal/80 max-w-[60ch]">
                         Logika penyiraman berjalan lokal di ESP32, jadi sistem tetap menyiram sesuai ambang saat Wi-Fi putus. Data baru tampil di dashboard saat koneksi pulih.
                     </div>
                 </div>
@@ -276,11 +274,11 @@
                     <button @click="open = !open"
                             class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink">
                         <span>Berapa lama data masuk ke server?</span>
-                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <polyline points="6 9 12 15 18 9"/>
                         </svg>
                     </button>
-                    <div x-show="open" x-transition class="pt-4 px-6 pb-2 border-t border-moss text-body-sm text-charcoal/80 max-w-[60ch]">
+                    <div x-show="open" x-transition class="pt-4 px-6 pb-5 border-t border-moss text-body-sm leading-relaxed text-charcoal/80 max-w-[60ch]">
                         ESP32 mengirim telemetri ke server setiap 10 detik.
                     </div>
                 </div>
@@ -289,11 +287,11 @@
                     <button @click="open = !open"
                             class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink">
                         <span>Apakah satu perangkat untuk satu tanaman?</span>
-                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <polyline points="6 9 12 15 18 9"/>
                         </svg>
                     </button>
-                    <div x-show="open" x-transition class="pt-4 px-6 pb-2 border-t border-moss text-body-sm text-charcoal/80 max-w-[60ch]">
+                    <div x-show="open" x-transition class="pt-4 px-6 pb-5 border-t border-moss text-body-sm leading-relaxed text-charcoal/80 max-w-[60ch]">
                         Ya, satu perangkat mengendalikan satu pot tanaman.
                     </div>
                 </div>
@@ -302,11 +300,11 @@
                     <button @click="open = !open"
                             class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink">
                         <span>Berapa perkiraan biaya prototipe?</span>
-                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <polyline points="6 9 12 15 18 9"/>
                         </svg>
                     </button>
-                    <div x-show="open" x-transition class="pt-4 px-6 pb-2 border-t border-moss text-body-sm text-charcoal/80 max-w-[60ch]">
+                    <div x-show="open" x-transition class="pt-4 px-6 pb-5 border-t border-moss text-body-sm leading-relaxed text-charcoal/80 max-w-[60ch]">
                         Estimasi biaya prototipe ±Rp 450–500 ribu (perkiraan).
                     </div>
                 </div>
@@ -315,11 +313,11 @@
                     <button @click="open = !open"
                             class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink">
                         <span>Apakah bisa menyiram secara manual?</span>
-                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <polyline points="6 9 12 15 18 9"/>
                         </svg>
                     </button>
-                    <div x-show="open" x-transition class="pt-4 px-6 pb-2 border-t border-moss text-body-sm text-charcoal/80 max-w-[60ch]">
+                    <div x-show="open" x-transition class="pt-4 px-6 pb-5 border-t border-moss text-body-sm leading-relaxed text-charcoal/80 max-w-[60ch]">
                         Ya, penyiraman manual dapat dilakukan melalui tombol "Siram Sekarang" di dashboard.
                     </div>
                 </div>
@@ -357,7 +355,7 @@
         <div class="container-main">
             <header class="text-center mb-16">
                 <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Tentang Plantech</h2>
-                <p class="text-body text-charcoal/80 max-w-[60ch] mx-auto">Misi kami: membuat perawatan tanaman jadi mudah, efisien, dan menyenangkan</p>
+                <p class="text-body text-center text-charcoal/80 max-w-2xl mx-auto">Misi kami: membuat perawatan tanaman jadi mudah, efisien, dan menyenangkan</p>
             </header>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -378,7 +376,7 @@
                 <div class="relative aspect-[16/10]">
                     {{-- Foto harus diganti dengan foto asli. Jika public/images/tentang.jpg tidak ada, tampilkan placeholder di bawah. --}}
                     @if (file_exists(public_path('images/tentang.jpg')))
-                        <img src="{{ asset('images/tentang.jpg') }}" alt="Prototipe Plantech: sensor kelembaban, pompa, dan servo pada pot tanaman" loading="lazy" class="w-full h-full object-cover rounded-[var(--radius-card)]">
+                        <img src="{{ asset('images/tentang.jpg') }}" alt="Prototipe Plantech: sensor kelembaban, pompa, dan servo pada pot tanaman" width="6720" height="4480" loading="lazy" class="w-full h-full object-cover rounded-[var(--radius-card)]">
                     @else
                         <div class="w-full h-full bg-ash-gray rounded-[var(--radius-card)] border border-moss flex items-center justify-center">
                             <svg class="w-24 h-24 text-pewter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -415,6 +413,8 @@
             @endguest
         </div>
     </section>
+
+    @vite('resources/js/cara-kerja-3d.js')
 
     <script>
     document.addEventListener('DOMContentLoaded', function () {

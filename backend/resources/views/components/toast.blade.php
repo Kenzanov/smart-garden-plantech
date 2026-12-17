@@ -51,23 +51,5 @@
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
-    </div>
+    </button>
 </div>
-
-<script>
-document.addEventListener('alpine:init', () => {
-    Alpine.data('toastStore', () => ({
-        toasts: [],
-        add(type, message, duration = 5000) {
-            const id = 'toast-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
-            this.toasts.push({ id, type, message, duration });
-            setTimeout(() => {
-                this.toasts = this.toasts.filter(t => t.id !== id);
-            }, duration + 600);
-        },
-        remove(id) {
-            this.toasts = this.toasts.filter(t => t.id !== id);
-        }
-    }));
-});
-</script>

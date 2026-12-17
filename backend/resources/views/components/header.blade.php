@@ -1,4 +1,4 @@
-<header x-data="{ mobileMenuOpen: false, scrolled: {{ request()->is('/') ? 'false' : 'true' }}, check() { this.scrolled = window.scrollY > window.innerHeight * 0.8 } }" x-init="{{ request()->is('/') ? 'check()' : '' }}" @window.scroll.window.passive="check()" :data-scrolled="scrolled" class="site-header text-pure-white">
+<header x-data="{ mobileMenuOpen: false, scrolled: false, check() { this.scrolled = window.scrollY > window.innerHeight } }" x-init="check()" @window.scroll.window.passive="check()" :data-scrolled="scrolled" class="site-header text-pure-white">
     <div class="container-main">
         <div class="flex items-center justify-between h-20">
             {{-- Logo --}}
@@ -14,18 +14,15 @@
             <nav class="hidden md:flex items-center gap-6" aria-label="Navigasi utama">
                 <a href="{{ route('home') }}#fitur" class="text-body-sm hover:text-vivid-lime transition-colors">Fitur</a>
                 <a href="{{ route('home') }}#cara-kerja" class="text-body-sm hover:text-vivid-lime transition-colors">Cara Kerja</a>
-                @auth
-                    <a href="{{ Auth::user()->isAdmin() ? route('admin.kelola') : route('dashboard') }}" class="text-body-sm hover:text-vivid-lime transition-colors">Dashboard</a>
-                @else
-                    <a href="{{ route('login') }}" class="text-body-sm hover:text-vivid-lime transition-colors">Dashboard</a>
-                @endauth
                 <a href="{{ route('home') }}#tentang" class="text-body-sm hover:text-vivid-lime transition-colors">Tentang</a>
             </nav>
 
             {{-- Right side: Login button + Mobile menu toggle --}}
             <div class="flex items-center gap-3">
                 @guest
-                    <a href="{{ route('login') }}" class="btn-nav hidden sm:inline-flex">Masuk</a>
+                    @if (!request()->routeIs('login') && !request()->routeIs('register'))
+                        <x-button variant="nav" href="{{ route('login') }}" class="hidden sm:inline-flex">Masuk</x-button>
+                    @endif
                 @else
                     <div class="flex items-center gap-3">
                         <span class="text-body-sm text-pure-white/80">{{ Auth::user()->nama }}</span>
@@ -71,14 +68,11 @@
             <nav class="flex flex-col gap-2" aria-label="Navigasi mobile">
                 <a href="{{ route('home') }}#fitur" @click="mobileMenuOpen = false" class="text-body-sm hover:text-vivid-lime transition-colors py-2">Fitur</a>
                 <a href="{{ route('home') }}#cara-kerja" @click="mobileMenuOpen = false" class="text-body-sm hover:text-vivid-lime transition-colors py-2">Cara Kerja</a>
-                @auth
-                    <a href="{{ Auth::user()->isAdmin() ? route('admin.kelola') : route('dashboard') }}" @click="mobileMenuOpen = false" class="text-body-sm hover:text-vivid-lime transition-colors py-2">Dashboard</a>
-                @else
-                    <a href="{{ route('login') }}" @click="mobileMenuOpen = false" class="text-body-sm hover:text-vivid-lime transition-colors py-2">Dashboard</a>
-                @endauth
                 <a href="{{ route('home') }}#tentang" @click="mobileMenuOpen = false" class="text-body-sm hover:text-vivid-lime transition-colors py-2">Tentang</a>
                 @guest
-                    <a href="{{ route('login') }}" @click="mobileMenuOpen = false" class="btn-nav w-full text-center mt-2">Masuk</a>
+                    @if (!request()->routeIs('login') && !request()->routeIs('register'))
+                        <x-button variant="nav" href="{{ route('login') }}" @click="mobileMenuOpen = false" class="w-full text-center mt-2">Masuk</x-button>
+                    @endif
                 @else
                     <div class="flex flex-col gap-2 mt-2">
                         <span class="text-body-sm text-pure-white/80 px-2">{{ Auth::user()->nama }}</span>

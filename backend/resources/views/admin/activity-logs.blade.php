@@ -3,7 +3,7 @@
 @section('title', 'Log Aktivitas — Plantech Admin')
 
 @section('content')
-<section class="section-bone">
+<section class="section-bone pt-12">
     <div class="container-main">
         {{-- Header with navigation tabs --}}
         <header class="mb-8">
@@ -15,7 +15,7 @@
             </div>
 
             {{-- Tab Navigation --}}
-            <nav class="nav-pill mb-6" aria-label="Navigasi tab kelola" role="tablist">
+            <nav class="nav-pill mb-6 max-w-full overflow-x-auto [&>*]:shrink-0" aria-label="Navigasi tab kelola" role="tablist">
                 <a href="{{ route('admin.kelola') }}" class="nav-pill-item" role="tab" aria-selected="false">
                     <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <rect x="3" y="3" width="7" height="7" rx="1"></rect>
@@ -50,30 +50,30 @@
 
         {{-- Filter Form --}}
         <x-card variant="default" class="mb-6">
-            <form method="GET" action="{{ route('admin.activity-logs') }}" class="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-                <div class="flex items-center gap-2">
+            <form method="GET" action="{{ route('admin.activity-logs') }}" class="flex flex-wrap items-end gap-4">
+                <div class="flex w-full items-center gap-2 sm:w-auto">
                     <label for="from_date" class="text-body-sm text-charcoal font-medium whitespace-nowrap">Dari:</label>
-                    <input 
-                        type="date" 
-                        id="from_date" 
-                        name="from_date" 
-                        value="{{ request('from_date') }}" 
-                        class="input w-auto"
+                    <input
+                        type="date"
+                        id="from_date"
+                        name="from_date"
+                        value="{{ request('from_date') }}"
+                        class="input h-10 w-full sm:w-auto"
                     >
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex w-full items-center gap-2 sm:w-auto">
                     <label for="to_date" class="text-body-sm text-charcoal font-medium whitespace-nowrap">Sampai:</label>
-                    <input 
-                        type="date" 
-                        id="to_date" 
-                        name="to_date" 
-                        value="{{ request('to_date') }}" 
-                        class="input w-auto"
+                    <input
+                        type="date"
+                        id="to_date"
+                        name="to_date"
+                        value="{{ request('to_date') }}"
+                        class="input h-10 w-full sm:w-auto"
                     >
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex w-full items-center gap-2 sm:w-auto">
                     <label for="aksi_filter" class="text-body-sm text-charcoal font-medium whitespace-nowrap">Aksi:</label>
-                    <select id="aksi_filter" name="aksi" class="input w-auto">
+                    <select id="aksi_filter" name="aksi" class="input h-10 w-full sm:w-auto">
                         <option value="">Semua Aksi</option>
                         <option value="LOGIN" {{ request('aksi') === 'LOGIN' ? 'selected' : '' }}>LOGIN</option>
                         <option value="LOGIN_GAGAL" {{ request('aksi') === 'LOGIN_GAGAL' ? 'selected' : '' }}>LOGIN_GAGAL</option>
@@ -83,8 +83,8 @@
                         <option value="KELOLA_DATA" {{ request('aksi') === 'KELOLA_DATA' ? 'selected' : '' }}>KELOLA_DATA</option>
                     </select>
                 </div>
-                <button type="submit" class="btn-primary whitespace-nowrap">Terapkan</button>
-                <a href="{{ route('admin.activity-logs') }}" class="btn-secondary whitespace-nowrap">Reset</a>
+                <button type="submit" class="inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-forest-ink px-5 text-sm font-medium text-pure-white transition-colors hover:bg-[#0b6750] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink sm:w-auto">Terapkan</button>
+                <a href="{{ route('admin.activity-logs') }}" class="inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-forest-ink bg-transparent px-5 text-sm font-medium text-forest-ink transition-colors hover:bg-forest-ink hover:text-pure-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink sm:w-auto">Reset</a>
             </form>
         </x-card>
 
@@ -93,19 +93,19 @@
             <div class="overflow-x-auto">
                 <table class="w-full min-w-full" role="table">
                     <thead>
-                        <tr class="text-left text-body-sm text-pewter border-b border-moss">
-                            <th class="pb-3 font-medium">Waktu</th>
-                            <th class="pb-3 font-medium">Pengguna</th>
-                            <th class="pb-3 font-medium">Aksi</th>
-                            <th class="pb-3 font-medium">Detail</th>
-                            <th class="pb-3 font-medium">IP Address</th>
+                        <tr class="border-b border-moss text-left text-xs font-medium uppercase tracking-wide text-[#374151]">
+                            <th class="whitespace-nowrap px-4 py-3">Waktu</th>
+                            <th class="px-4 py-3">Pengguna</th>
+                            <th class="px-4 py-3">Aksi</th>
+                            <th class="px-4 py-3">Detail</th>
+                            <th class="px-4 py-3">IP Address</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-moss">
                         @forelse ($logs as $log)
                             <tr class="hover:bg-bone/50 transition-colors">
-                                <td class="py-4 text-body-sm whitespace-nowrap">{{ $log->waktu->format('d M Y H:i:s') }}</td>
-                                <td class="py-4">
+                                <td class="whitespace-nowrap px-4 py-4 align-middle text-body-sm">{{ $log->waktu->format('d M Y H:i:s') }}</td>
+                                <td class="px-4 py-4 align-middle">
                                     @if($log->user)
                                         <p class="text-body">{{ $log->user->nama }}</p>
                                         <p class="text-caption text-pewter">{{ $log->user->email }}</p>
@@ -113,40 +113,47 @@
                                         <span class="text-body-sm text-pewter italic">Sistem</span>
                                     @endif
                                 </td>
-                                <td class="py-4">
-                                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-[var(--radius-pill)] text-caption font-medium"
-                                        @switch($log->aksi)
-                                            @case('LOGIN')
-                                                class="bg-sage-card text-forest-ink"
-                                                @break
-                                            @case('LOGIN_GAGAL')
-                                                class="bg-red-100 text-red-700"
-                                                @break
-                                            @case('UBAH_AMBANG')
-                                                class="bg-sky-card text-forest-ink"
-                                                @break
-                                            @case('COMMAND_WATER')
-                                            @case('COMMAND_STOP')
-                                                class="bg-peach-card text-charcoal"
-                                                @break
-                                            @case('KELOLA_DATA')
-                                                class="bg-vivid-lime text-charcoal"
-                                                @break
-                                            @default
-                                                class="bg-ash-gray text-pewter"
-                                        @endswitch
-                                    >
+                                <td class="px-4 py-4 align-middle">
+                                    <span class="inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium tracking-wide {{ $log->aksi === 'LOGIN_GAGAL' ? 'bg-red-100 text-red-700' : ($log->aksi === 'UBAH_AMBANG' ? 'bg-[#FEF3C7] text-[#B45309]' : 'bg-[#E5E7EB] text-[#374151]') }}">
                                         {{ $log->aksi }}
                                     </span>
                                 </td>
-                                <td class="py-4 text-body-sm max-w-xs truncate" title="{{ $log->detail }}">
+                                <td class="max-w-[280px] px-4 py-4 align-middle">
                                     @if($log->detail)
-                                        <code class="font-mono">{{ $log->detail }}</code>
+                                        @php
+                                            $formatNilai = function ($v) {
+                                                return is_bool($v) ? ($v ? 'true' : 'false') : (is_scalar($v) ? (string) $v : json_encode($v));
+                                            };
+                                            $detailTampil = $log->detail;
+                                            $terurai = json_decode($log->detail, true);
+                                            if (is_array($terurai)) {
+                                                $bagian = [];
+                                                foreach ($terurai as $kunci => $nilai) {
+                                                    if (is_array($nilai) && array_key_exists('old', $nilai) && array_key_exists('new', $nilai)) {
+                                                        $bagian[] = $kunci . ': ' . $formatNilai($nilai['old']) . ' → ' . $formatNilai($nilai['new']);
+                                                    } elseif (is_array($nilai)) {
+                                                        $sub = [];
+                                                        foreach ($nilai as $subKunci => $subNilai) {
+                                                            if (is_array($subNilai) && array_key_exists('old', $subNilai) && array_key_exists('new', $subNilai)) {
+                                                                $sub[] = $subKunci . ': ' . $formatNilai($subNilai['old']) . ' → ' . $formatNilai($subNilai['new']);
+                                                            } else {
+                                                                $sub[] = $subKunci . ': ' . $formatNilai($subNilai);
+                                                            }
+                                                        }
+                                                        $bagian[] = $kunci . ' (' . implode(', ', $sub) . ')';
+                                                    } else {
+                                                        $bagian[] = $kunci . ': ' . $formatNilai($nilai);
+                                                    }
+                                                }
+                                                $detailTampil = implode(', ', $bagian);
+                                            }
+                                        @endphp
+                                        <code class="block truncate font-mono text-xs" title="{{ $log->detail }}">{{ $detailTampil }}</code>
                                     @else
                                         <span class="text-pewter italic">—</span>
                                     @endif
                                 </td>
-                                <td class="py-4 text-body-sm text-pewter font-mono">{{ $log->ip_address ?? '—' }}</td>
+                                <td class="whitespace-nowrap px-4 py-4 align-middle text-left font-mono text-xs text-pewter">{{ $log->ip_address ?? '—' }}</td>
                             </tr>
                         @empty
                             <tr>
