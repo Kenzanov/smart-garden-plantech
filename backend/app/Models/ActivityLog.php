@@ -30,6 +30,13 @@ class ActivityLog extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::creating(function (ActivityLog $log) {
+            $log->waktu ??= now();
+        });
+    }
+
     public function user()
     {
         return $this->belongsTo(User::class, 'id_user', 'id_user');

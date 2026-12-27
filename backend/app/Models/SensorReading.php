@@ -34,6 +34,13 @@ class SensorReading extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::creating(function (SensorReading $reading) {
+            $reading->waktu ??= now();
+        });
+    }
+
     public function device()
     {
         return $this->belongsTo(Device::class, 'id_device', 'id_device');
