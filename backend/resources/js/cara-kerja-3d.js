@@ -146,7 +146,7 @@ if (root) {
     const fallback = root.querySelector('[data-cara-kerja-fallback]');
     const caption = root.querySelector('[data-cara-kerja-caption]');
     const toggleButton = root.querySelector('[data-cara-kerja-toggle]');
-    const stepButtons = [...root.querySelectorAll('[data-cara-kerja-step]')];
+    const stepButtons = [...document.querySelectorAll('[data-cara-kerja-step]')];
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reducedMotion = motionQuery.matches;
