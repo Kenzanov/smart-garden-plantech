@@ -106,9 +106,11 @@ class DeviceTelemetryController extends Controller
                 'kelembaban_awal' => $kelembabanSekarang,
             ]);
         } elseif (! $pompaSekarang && $activeLog) {
+            $duration = (int) $activeLog->mulai->diffInSeconds(now());
+
             $activeLog->update([
                 'selesai' => now(),
-                'durasi_detik' => $activeLog->mulai->diffInSeconds(now()),
+                'durasi_detik' => $duration > 3600 ? null : $duration,
                 'kelembaban_akhir' => $kelembabanSekarang,
             ]);
         }
