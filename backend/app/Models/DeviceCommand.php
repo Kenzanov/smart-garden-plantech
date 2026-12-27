@@ -30,6 +30,13 @@ class DeviceCommand extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::creating(function (DeviceCommand $command) {
+            $command->dibuat_pada ??= now();
+        });
+    }
+
     public function device()
     {
         return $this->belongsTo(Device::class, 'id_device', 'id_device');
@@ -47,6 +54,14 @@ class DeviceCommand extends Model
 
     public function isExpired(): bool
     {
-        return $this->status === 'expired' || ($this->status === 'pending' && $this->dibuat_pada->diffInSeconds(now()) > 60);
+        if ($this->status === 'expired') {
+            return true;
+        }
+
+        if ($this->status !== 'pending' || $this->dibuat_pada === null) {
+            return false;
+        }
+
+        return $this->dibuat_pada->diffInSeconds(now()) > 60;
     }
 }
