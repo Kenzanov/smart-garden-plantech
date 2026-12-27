@@ -25,7 +25,7 @@
      data-cancel-label="{{ $cancelLabel }}"
      data-confirm-variant="{{ $confirmVariant }}"
      class="fixed inset-0 z-[100] flex items-center justify-center p-4"
-     aria-hidden="true"
+     :aria-hidden="isOpen ? 'false' : 'true'"
      role="dialog"
      aria-modal="true"
      aria-labelledby="confirm-title"
@@ -35,7 +35,6 @@
     <div x-ref="panel"
          class="bg-pure-white rounded-[var(--radius-card)] w-full max-w-md p-6 md:p-7 shadow-none z-[101]"
          @keydown.escape="tutup()"
-         @click.outside="tutup()"
          :class="{ 'overflow-hidden': isOpen }"
          x-init="
              if (isOpen) {
