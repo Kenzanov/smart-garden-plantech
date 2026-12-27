@@ -125,7 +125,7 @@
                         <x-skeleton type="card-header" count="1" />
                     </div>
                     <x-skeleton type="card-header" count="1" />
-                    <div class="grid grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <x-skeleton type="button" />
                         <x-skeleton type="button" />
                     </div>
@@ -241,13 +241,16 @@
 
                         {{-- Summary Cards --}}
                         @if ($wateringLogs->isNotEmpty())
+                            @php
+                                $averageDuration = $wateringLogs->whereNotNull('durasi_detik')->avg('durasi_detik');
+                            @endphp
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
                                 <x-card variant="default" class="p-5 text-center">
                                     <p class="font-serif text-4xl text-forest-ink">{{ $wateringLogs->count() }}</p>
                                     <p class="text-caption text-pewter mt-1">Total Penyiraman</p>
                                 </x-card>
                                 <x-card variant="default" class="p-5 text-center">
-                                    <p class="font-serif text-4xl text-forest-ink">{{ $wateringLogs->avg('durasi_detik') ? number_format($wateringLogs->avg('durasi_detik'), 0) : 0 }} detik</p>
+                                    <p class="font-serif text-4xl text-forest-ink">{{ $averageDuration === null ? '-' : number_format($averageDuration, 0).' detik' }}</p>
                                     <p class="text-caption text-pewter mt-1">Rata-rata Durasi</p>
                                 </x-card>
                                 <x-card variant="default" class="p-5 text-center">
@@ -288,8 +291,8 @@
                                             @foreach ($wateringLogs as $log)
                                                 <tr class="hover:bg-bone/50 transition-colors">
                                                     <td class="py-4 px-4 text-body-sm whitespace-nowrap">{{ $log->mulai->format('d/m/Y H:i:s') }}</td>
-                                                    <td class="py-4 px-4 text-body-sm whitespace-nowrap">{{ $log->selesai->format('d/m/Y H:i:s') }}</td>
-                                                    <td class="py-4 px-4 text-body-sm whitespace-nowrap">{{ $log->durasi_detik }} detik</td>
+                                                    <td class="py-4 px-4 text-body-sm whitespace-nowrap">{{ $log->selesai?->format('d/m/Y H:i:s') ?? 'Berlangsung' }}</td>
+                                                    <td class="py-4 px-4 text-body-sm whitespace-nowrap">{{ $log->durasi_detik === null ? '-' : $log->durasi_detik.' detik' }}</td>
                                                     <td class="py-4 px-4 text-body-sm">
                                                         <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-[var(--radius-pill)] text-caption font-medium"
                                                             @if($log->pemicu === 'manual')

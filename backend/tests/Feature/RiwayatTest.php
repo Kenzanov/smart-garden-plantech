@@ -54,6 +54,29 @@ class RiwayatTest extends TestCase
         $response->assertDontSee('Tidak ada data');
     }
 
+    public function test_riwayat_shows_berlangsung_for_ongoing_watering_log(): void
+    {
+        $user = User::factory()->create();
+        $device = Device::factory()->create(['id_user' => $user->id_user]);
+
+        WateringLog::factory()->create([
+            'id_device' => $device->id_device,
+            'mulai' => now()->subHour(),
+            'selesai' => null,
+            'durasi_detik' => null,
+            'pemicu' => 'auto',
+            'kelembaban_awal' => 45,
+            'kelembaban_akhir' => null,
+        ]);
+
+        $response = $this->actingAs($user)->get(route('riwayat', ['device_id' => $device->id_device]));
+
+        $response->assertStatus(200);
+        $response->assertSee('Berlangsung');
+        $response->assertDontSee('0 detik');
+        $response->assertDontSee(' detik');
+    }
+
     public function test_riwayat_shows_tidak_ada_data_when_empty(): void
     {
         $user = User::factory()->create();
@@ -174,15 +197,18 @@ class RiwayatTest extends TestCase
         $content = $response->getContent();
 
         // Data grafik sekarang ada di <script> window.moistureChartData, bukan di atribut data-*
-        preg_match('/window\.moistureChartData\s*=\s*(\{.*?\});<\/script>/s', $content, $chartMatch);
+        preg_match('/window\.moistureChartData\s*=\s*(\{.*?\})\s*;\s*<\/script>/s', $content, $chartMatch);
 
         $this->assertNotEmpty($chartMatch[1] ?? null, 'window.moistureChartData harus tersedia');
 
-        $chartData = json_decode($chartMatch[1], true);
-        $this->assertIsArray($chartData);
-        $this->assertArrayHasKey('labels', $chartData);
-        $this->assertArrayHasKey('values', $chartData);
-        $this->assertIsArray($chartData['labels']);
-        $this->assertIsArray($chartData['values']);
+        preg_match('/labels:\s*(\[.*?\])\s*,\s*values:\s*(\[.*?\])/s', $chartMatch[1], $dataMatch);
+        $this->assertCount(3, $dataMatch, 'labels/values JSON harus tersedia');
+
+        $labels = json_decode($dataMatch[1], true);
+        $values = json_decode($dataMatch[2], true);
+        $this->assertIsArray($labels);
+        $this->assertIsArray($values);
+        $this->assertNotEmpty($labels);
+        $this->assertNotEmpty($values);
     }
 }
