@@ -462,10 +462,10 @@ function renderHeader(container) {
   header.className = 'header';
   header.innerHTML = `
     <div class="header-inner">
-      <a href="#" class="logo" aria-label="Smart Garden">
+<a href="#" class="logo">
         <div class="logo-mark">SG</div>
         Smart Garden
-      </a>
+</a>
       <nav class="nav-desktop" aria-label="Main navigation">
         <a href="#capabilities" class="nav-link">Kapasitas</a>
         <a href="#steps" class="nav-link">Cara Kerja</a>
@@ -853,14 +853,14 @@ function renderFooter(container) {
     <div class="footer-content">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#" class="logo" aria-label="Smart Garden">
-            <div class="logo-mark">SG</div>
-            Smart Garden
-          </a>
+<a href="#" class="logo">
+          <div class="logo-mark">SG</div>
+          Smart Garden
+</a>
           <p class="footer-desc">Platform IoT pertanian presisi dengan sensor multi-parameter, AI prediktif, dan kontrol irigasi otomatis. Solusi lengkap untuk petani modern.</p>
         </div>
         <div>
-          <h4 class="footer-title">Produk</h4>
+          <h3 class="footer-title">Produk</h3>
           <ul class="footer-links">
             <li><a href="#kapasitas">Kapasitas</a></li>
             <li><a href="#cara-kerja">Cara Kerja</a></li>
@@ -868,14 +868,14 @@ function renderFooter(container) {
           </ul>
         </div>
         <div>
-          <h4 class="footer-title">Layanan</h4>
+          <h3 class="footer-title">Layanan</h3>
           <ul class="footer-links">
             <li><a href="#pertanyaan">Pertanyaan Umum</a></li>
             <li><a href="#tentang">Tentang Kami</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="footer-title">Kontak</h4>
+          <h3 class="footer-title">Kontak</h3>
           <div class="footer-contact">
             <div class="contact-item">
               <span class="contact-icon" aria-label="Email">📧</span>
@@ -1047,14 +1047,14 @@ function renderFallbackUI(container) {
             <p class="footer-desc" style="font-size: 0.875rem; color: var(--neutral-400); max-width: 20rem; margin: 0 auto;">Platform IoT pertanian presisi dengan sensor multi-parameter, AI prediktif, dan kontrol irigasi otomatis. Solusi lengkap untuk petani modern.</p>
           </div>
           <div>
-            <h4 class="footer-title" style="font-size: 1rem; color: var(--brand-ink); margin-bottom: 0.5rem;">Produk</h4>
+            <h3 class="footer-title" style="font-size: 1rem; color: var(--brand-ink); margin-bottom: 0.5rem;">Produk</h3>
             <ul class="footer-links" style="font-size: 0.875rem; color: var(--neutral-400); gap: 0.25rem;">
               <li><a href="#kapasitas" style="color: var(--neutral-400);">Kapasitas</a></li>
               <li><a href="#cara-kerja" style="color: var(--neutral-400);">Cara Kerja</a></li>
             </ul>
           </div>
           <div>
-            <h4 class="footer-title" style="font-size: 1rem; color: var(--brand-ink); margin-bottom: 0.5rem;">Kontak</h4>
+            <h3 class="footer-title" style="font-size: 1rem; color: var(--brand-ink); margin-bottom: 0.5rem;">Kontak</h3>
             <div class="footer-contact" style="font-size: 0.875rem; color: var(--neutral-400); gap: 0.5rem;">
               <div class="contact-item" style="display: flex; align-items: center; gap: 0.5rem;">
                 <span class="contact-icon" aria-label="Email">📧</span>

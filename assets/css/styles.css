@@ -15,12 +15,12 @@
   --color-sky-card: #b2cee7;
   --color-peach-card: #fceace;
   --color-sage-card: #e6ecd5;
-  --color-moss: #c3cda7;           /* Border halus, outline input, divider dalam konten */
+  --color-moss: #6a7a60;           /* Border halus, outline input, divider dalam konten */
 
   /* Neutral */
   --color-charcoal: #212529;       /* Teks utama, heading di background terang, stroke ikon */
   --color-graphite: #353535;       /* Teks sekunder, border link/tombol */
-  --color-pewter: #6d6d6d;         /* Teks bantu/muted, tombol tersier */
+  --color-pewter: #666666;         /* Teks bantu/muted, tombol tersier */
   --color-bone: #f1efdf;           /* Kanvas halaman, pengganti putih murni */
   --color-ash: #efefef;            /* Permukaan kartu sekunder, divider halus */
   --color-white: #ffffff;          /* Permukaan kartu, fill input, teks tombol */
@@ -166,11 +166,11 @@
   --color-sky-card: #6ba8d0;
   --color-peach-card: #ffe8b2;
   --color-sage-card: #c3d8b8;
-  --color-moss: #a3be8c;
+  --color-moss: #8a8a8a;
 
   --color-charcoal: #e0e7e2;
   --color-graphite: #aab0a8;
-  --color-pewter: #b0b8b0;
+  --color-pewter: #e6e6e6;
   --color-bone: #3d4a42;
   --color-ash: #5d6a61;
   --color-white: #f5f0e8;
@@ -260,7 +260,7 @@ body {
 
 .btn-tertiary {
   background-color: var(--color-pewter);
-  color: var(--color-charcoal);
+  color: var(--text-on-brand);
   border: 1px solid transparent;
 }
 
@@ -315,6 +315,7 @@ body {
   z-index: var(--z-three-canvas);
 }
 
+.header {
   background-color: var(--bg-header);
   position: sticky;
   top: 0;
@@ -331,6 +332,24 @@ body {
   gap: var(--space-4);
 }
 
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--text-on-brand);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.logo:hover {
+  color: var(--color-vivid-lime);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
 .header a {
   color: var(--text-on-brand);
   text-decoration: none;
@@ -345,6 +364,24 @@ body {
   display: flex;
   gap: var(--space-4);
   align-items: center;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: var(--text-on-brand);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-vivid-lime);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .header-actions {
@@ -369,7 +406,58 @@ body {
 
 footer {
   background-color: var(--bg-footer);
-  color: var(--text-secondary);
+  color: var(--text-on-brand);
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--color-vivid-lime);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.footer-legal {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.footer-legal a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 48px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.footer-legal a:hover {
+  color: var(--color-vivid-lime);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* --- Hero scroll styling --- */
@@ -472,10 +560,10 @@ footer {
 .hero-eyebrow {
   display: inline-block;
   padding: 0.5rem 1rem;
-  background-color: rgba(7, 80, 63, 0.6);
+  background-color: var(--color-forest-ink);
   color: var(--color-white);
   font-family: var(--font-display), serif;
-  font-size: var(--text-sm);
+  font-size: var(--text-xl);
   font-weight: 400;
   letter-spacing: 0.2em;
   text-transform: uppercase;
