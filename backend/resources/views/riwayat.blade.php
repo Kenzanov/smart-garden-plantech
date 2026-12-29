@@ -59,7 +59,7 @@
   <nav class="rp-tabs" aria-label="Menu dashboard">
     <a class="rp-tab" href="{{ route('dashboard') }}">MONITOR</a>
     <a class="rp-tab active" href="{{ route('riwayat') }}" aria-current="page">RIWAYAT</a>
-    <a class="rp-tab" href="{{ route('pengaturan') }}">SETELAN</a>
+    <a class="rp-tab" href="{{ route('pengaturan', ['device_id' => $selectedDeviceId]) }}">SETELAN</a>
   </nav>
 
   @if (session('success'))<p class="rp-msg" role="alert">{{ session('success') }}</p>@endif

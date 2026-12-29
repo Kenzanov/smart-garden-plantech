@@ -2,7 +2,7 @@
 @section('title', 'Dashboard — Plantech')
 @section('content')
 <style>
-.rp-dev-wrap{padding:10.5rem 16px 5rem;font-family:'Space Mono',monospace;color:#141310}
+.rp-dev-wrap{background:#141511;min-height:100vh;padding:10.5rem 16px 5rem;font-family:'Space Mono',monospace;color:#141310}
 .rp-dev{position:relative;width:min(600px,100%);margin:0 auto;background:linear-gradient(168deg,#f6cd63,#ecb83e 46%,#d99f27 118%);border:3px solid #141310;border-radius:30px;box-shadow:12px 14px 0 rgba(0,0,0,.85),inset 0 2px 0 rgba(255,255,255,.45);padding:26px clamp(16px,4.5vw,30px) 20px}
 .rp-vents{position:absolute;top:16px;display:flex;gap:5px}.rp-vents.left{left:22px}.rp-vents.right{right:22px}
 .rp-vents i{width:5px;height:16px;border-radius:3px;background:rgba(20,19,16,.55);transform:rotate(24deg)}
@@ -61,8 +61,8 @@
   </div>
   <nav class="rp-tabs" aria-label="Menu dashboard">
     <a class="rp-tab active" href="{{ route('dashboard') }}" aria-current="page">MONITOR</a>
-    <a class="rp-tab" href="{{ route('riwayat') }}">RIWAYAT</a>
-    <a class="rp-tab" href="{{ route('pengaturan') }}">SETELAN</a>
+    <a class="rp-tab" href="{{ route('riwayat', ['device_id' => $devices->first()?->id_device]) }}">RIWAYAT</a>
+    <a class="rp-tab" href="{{ route('pengaturan', ['device_id' => $devices->first()?->id_device]) }}">SETELAN</a>
   </nav>
 
   @if (session('success'))<p class="rp-msg" role="alert">{{ session('success') }}</p>@endif
@@ -87,7 +87,7 @@
     </section>
   @else
     @foreach ($devices as $device)
-    <div x-data="deviceDashboard({{ $device->id_device }})" x-init="init()" @confirm.window="sendCommand($event.detail.aksi)" :key="device.id_device" x-cloak>
+    <div x-data="deviceDashboard({{ $device->id_device }})" x-init="init()" @confirm.window="sendCommand($event.detail.aksi)" :key="device.id_device">
       <x-confirm-dialog id="confirm-siram-{{ $device->id_device }}" title="Siram Sekarang" message="Pompa akan menyiram tanaman segera. Pastikan tanaman butuh air sebelum menyiram." confirm-label="Ya, Siram Sekarang" cancel-label="Batal" confirm-variant="primary"></x-confirm-dialog>
 
       <div x-show="loading" class="rp-card" style="text-align:center;font-family:'Press Start 2P',monospace;font-size:11px">MEMUAT DATA...</div>
@@ -176,7 +176,7 @@ function deviceDashboard(deviceId) {
         pendingCommand: null,
         sendingCommand: false,
         pollInterval: null,
-        loading: true,
+        loading: false,
 
         async init() {
             await this.fetchData();

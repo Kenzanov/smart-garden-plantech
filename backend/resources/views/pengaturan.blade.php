@@ -63,7 +63,7 @@
   </header>
   <nav class="rp-tabs" aria-label="Menu dashboard">
     <a class="rp-tab" href="{{ route('dashboard') }}">MONITOR</a>
-    <a class="rp-tab" href="{{ route('riwayat') }}">RIWAYAT</a>
+    <a class="rp-tab" href="{{ route('riwayat', ['device_id' => $selectedDeviceId]) }}">RIWAYAT</a>
     <a class="rp-tab active" href="{{ route('pengaturan') }}" aria-current="page">SETELAN</a>
   </nav>
 

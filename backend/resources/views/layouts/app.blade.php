@@ -18,6 +18,9 @@
         <meta property="og:type" content="website">
     @endif
     @vite(['resources/css/app.css', 'resources/css/landing-retro.css', 'resources/js/app.js'])
+    @unless(request()->is('/'))
+    <style id="rp-dark-main">html,body{background:#141511!important}main#main-content{background:#141511!important}</style>
+    @endunless
 </head>
 <body class="overflow-x-clip font-sans landing-canvas">
     {{-- Skip link: terlihat saat difokuskan keyboard --}}
