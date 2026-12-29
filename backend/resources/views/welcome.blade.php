@@ -72,15 +72,222 @@
     </div>
   </section>
   </main>
-    {{-- Placeholder: Game (kosong, potongan berikutnya) --}}
-    <section id="game" class="section-bone relative z-10 py-20 reveal">
-        <div class="container-main">
-            <div class="text-center py-16">
-                <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Game</h2>
-                <p class="text-body text-charcoal/80">Konten masih dalam pengembangan.</p>
+  <!-- mini game -->
+  <section class="section" id="game">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">[ MINI GAME ]</span>
+        <h2>Jaga 40–60: Siram Tepat Sasaran</h2>
+        <p>Tanah terus mengering sendiri. Tahan tombol pompa untuk menyiram, lepas untuk berhenti — dan jaga kelembaban tetap di zona ideal 40–60% selama mungkin. Terlalu kering tanaman haus, terlalu basah akar kebanjiran.</p>
+      </div>
+
+      <div class="console game-console" aria-label="Konsol mini game Plantech Jaga 40 sampai 60">
+        <div class="vents left" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="vents right" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="microtext">Plantech Arcade · Game-01</p>
+        <div class="bezel">
+          <div class="bezel-bar">
+            <span class="pwr"><i></i>PWR</span>
+            <span>OLED · JAGA 40–60</span>
+            <span class="clock" id="gameStageLabel">TAHAP: TUNAS</span>
+          </div>
+          <div class="screen game-screen" id="gameScreen">
+            <div class="screen-top"><span class="live">● GAME</span><span>KELEMBABAN TANAH</span><span>ESP32</span></div>
+            <div class="game-banner" id="gameBanner" aria-live="polite">JAGA DI ZONA HIJAU 40–60%</div>
+
+            <div class="game-hud" aria-label="Papan skor permainan">
+              <div class="hud-box"><div class="hl-label">Skor</div><div class="hl-val mint" id="hudScore">0</div></div>
+              <div class="hud-box"><div class="hl-label">Waktu</div><div class="hl-val" id="hudTime">0:00</div></div>
+              <div class="hud-box"><div class="hl-label">Terbaik</div><div class="hl-val amber" id="hudBest">0</div></div>
+              <div class="hud-box"><div class="hl-label">Kesehatan</div><div class="hl-val coral hearts" id="hudHearts" aria-label="Kesehatan tanaman penuh">♥♥♥</div></div>
             </div>
+
+            <div class="game-stage">
+              <canvas id="gameCanvas" width="480" height="280" role="img" aria-label="Tanaman pixel di dalam pot. Tanaman tumbuh dari tunas menjadi berbunga selama kelembaban dijaga di zona ideal, dan wajahnya berubah saat haus atau kebanjiran."></canvas>
+              <div class="game-overlay" id="gameOverlay">
+                <div>
+                  <h3 id="ovTitle">JAGA 40–60</h3>
+                  <p id="ovText">Tahan tombol pompa (atau tombol spasi) untuk menyiram. Lepas sebelum lewat 60% — jaga tanah di zona hijau dan buat tanamanmu berbunga!</p>
+                  <div class="ov-stats" id="ovStats" hidden></div>
+                  <button class="btn mint" type="button" id="ovBtn">▶ MULAI MAIN</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="moist-row game-moist">
+              <div>
+                <div class="moist-label">Kelembaban</div>
+                <div class="moist-num"><span id="gameMoistNum">50</span><small>%</small></div>
+              </div>
+              <div>
+                <div class="zone-pill" id="gameZone">IDEAL (^‿^)</div>
+                <div class="combo-line" id="gameCombo">Combo <b>×1</b></div>
+              </div>
+            </div>
+
+            <div class="meter" aria-hidden="true">
+              <div class="zone-frame"></div>
+              <div class="marker" id="meterMarker"></div>
+            </div>
+            <div class="meter-labels" aria-hidden="true">
+              <span>Kering &lt;40%</span><span class="ideal-l">▼ Ideal 40–60% ▼</span><span>Basah &gt;60%</span>
+            </div>
+
+            <div class="health-row">
+              <span class="h-label">Kesehatan</span>
+              <div class="health-bar" aria-hidden="true"><div class="health-fill" id="healthFill"></div></div>
+              <span class="h-label" id="healthPct">100%</span>
+            </div>
+          </div>
         </div>
-    </section>
+
+        <div class="game-controls">
+          <button class="pump-btn" type="button" id="pumpBtn" aria-pressed="false" aria-label="Tahan untuk menyiram tanaman">
+            TAHAN UNTUK MENYIRAM
+            <small>Mouse · Sentuh · Spasi — lepas untuk berhenti</small>
+          </button>
+          <div class="game-side-btns">
+            <button class="chip-btn" type="button" id="gamePauseBtn" aria-pressed="false" disabled>❚❚ JEDA</button>
+            <button class="chip-btn" type="button" id="gameMuteBtn" aria-pressed="false">SUARA: ON</button>
+          </div>
+        </div>
+        <div class="console-foot">
+          <span class="pump-dot" id="gamePumpDot"><i></i><span id="gamePumpText">Pompa mati</span></span>
+          <span>Zona hijau = skor + tanaman tumbuh</span>
+        </div>
+      </div>
+
+      <div class="game-bridge">
+        <p>Susah menjaga 40–60% manual?<br><span class="hl2">Plantech melakukannya otomatis.</span></p>
+        <button class="btn primary" type="button" data-dashboard>▶ Ke Dashboard</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- mengapa plantech -->
+  <section class="section" id="fitur">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">[ FITUR ]</span>
+        <h2>Mengapa Plantech?</h2>
+        <p>Bukan sekadar timer penyiraman. Plantech mengambil keputusan dari kondisi tanah yang sebenarnya, lalu melaporkannya ke dashboard secara real-time.</p>
+      </div>
+      <div class="grid c4">
+        <article class="card">
+          <span class="num">01</span>
+          <div class="icon-tile" style="--tile:#c9f5da">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><polygon fill="#2fbf71" points="7,1 9,1 9,3 11,5 11,7 13,9 13,13 11,15 5,15 3,13 3,9 5,7 5,5 7,3"/><rect x="5" y="9" width="2" height="4" fill="#fff4d8"/></svg>
+          </div>
+          <h3>Penyiraman Sesuai Kebutuhan</h3>
+          <p>Sensor kapasitif membaca kelembaban tanah tiap 5 detik. Pompa hanya menyala saat tanah benar-benar kering — bukan karena jadwal.</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <div class="icon-tile" style="--tile:#ffe9b8">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="1" width="10" height="2" fill="#141310"/><polygon fill="#ffb340" points="4,3 12,3 9,7 9,9 12,13 4,13 7,9 7,7"/><rect x="3" y="13" width="10" height="2" fill="#141310"/></svg>
+          </div>
+          <h3>Hemat Air &amp; Waktu</h3>
+          <p>Ambang bawah dan atas (default 40% dan 60%) menjaga tanah tetap ideal tanpa boros. Hemat air hingga 50% dibanding menyiram manual.</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <div class="icon-tile" style="--tile:#c4eef5">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1" width="8" height="14" fill="#141310"/><rect x="5" y="3" width="6" height="9" fill="#5fd8e8"/><rect x="6" y="9" width="1" height="2" fill="#141310"/><rect x="8" y="7" width="1" height="4" fill="#141310"/><rect x="10" y="5" width="1" height="6" fill="#141310"/><rect x="7" y="13" width="2" height="1" fill="#fff4d8"/></svg>
+          </div>
+          <h3>Pantau dari HP Kapan Saja</h3>
+          <p>Dashboard real-time menampilkan grafik kelembaban, status pompa dan servo, riwayat penyiraman, plus kontrol siram manual.</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <div class="icon-tile" style="--tile:#ffd9e2">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="7" y="6" width="2" height="4" fill="#141310"/><rect x="5" y="10" width="6" height="3" fill="#2fbf71"/><rect x="7" y="13" width="2" height="2" fill="#141310"/><rect x="2" y="3" width="2" height="2" fill="#5fd8e8"/><rect x="12" y="3" width="2" height="2" fill="#5fd8e8"/><rect x="4" y="1" width="2" height="2" fill="#5fd8e8"/><rect x="10" y="1" width="2" height="2" fill="#5fd8e8"/><rect x="1" y="7" width="2" height="2" fill="#5fd8e8"/><rect x="13" y="7" width="2" height="2" fill="#5fd8e8"/></svg>
+          </div>
+          <h3>Sebaran Air Merata</h3>
+          <p>Kepala penyiram digerakkan servo 360° yang berputar selama pompa menyala, jadi air tersebar merata ke seluruh permukaan pot.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- masalah -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">[ MASALAH ]</span>
+        <h2>Masalah yang Kami Selesaikan</h2>
+        <p>Tiga penyebab paling umum tanaman di rumah layu atau mati — dan semuanya soal air yang tidak terpantau.</p>
+      </div>
+      <div class="grid c3">
+        <article class="card dark">
+          <span class="num">!</span>
+          <div class="icon-tile" style="--tile:#ffd9a8">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="2" width="6" height="2" fill="#141310"/><rect x="2" y="5" width="12" height="9" fill="#ffb340"/><rect x="2" y="8" width="12" height="2" fill="#141310"/><rect x="7" y="7" width="2" height="4" fill="#fff4d8"/></svg>
+          </div>
+          <h3>Penyiraman Terlewat Saat Bepergian</h3>
+          <p>Pulang dari liburan, tanaman sudah layu. Plantech tetap menyiram sendiri selama kamu pergi — logikanya berjalan langsung di perangkat.</p>
+        </article>
+        <article class="card dark">
+          <span class="num">!</span>
+          <div class="icon-tile" style="--tile:#ffc9c2">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="7" y="1" width="2" height="5" fill="#2fbf71"/><rect x="4" y="2" width="3" height="2" fill="#2fbf71"/><rect x="9" y="2" width="3" height="2" fill="#2fbf71"/><rect x="2" y="7" width="12" height="2" fill="#8a5a33"/><rect x="7" y="9" width="2" height="3" fill="#c98d54"/><rect x="4" y="11" width="2" height="2" fill="#c98d54"/><rect x="10" y="11" width="2" height="2" fill="#c98d54"/><rect x="3" y="14" width="2" height="2" fill="#5fd8e8"/><rect x="11" y="14" width="2" height="2" fill="#5fd8e8"/></svg>
+          </div>
+          <h3>Air Berlebihan Membuat Akar Busuk</h3>
+          <p>Menyiram “biar aman” justru membunuh akar. Plantech berhenti tepat di ambang atas 60%, jadi tanah tidak pernah kebanjiran.</p>
+        </article>
+        <article class="card dark">
+          <span class="num">!</span>
+          <div class="icon-tile" style="--tile:#c4eef5">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="7" y="11" width="2" height="2" fill="#141310"/><rect x="4" y="8" width="2" height="2" fill="#141310"/><rect x="10" y="8" width="2" height="2" fill="#141310"/><rect x="2" y="5" width="2" height="2" fill="#141310"/><rect x="12" y="5" width="2" height="2" fill="#141310"/><rect x="5" y="3" width="6" height="2" fill="#141310"/><polygon fill="#ff6b5e" points="13,1 15,1 3,15 1,15"/></svg>
+          </div>
+          <h3>Tidak Bisa Memantau dari Jauh</h3>
+          <p>Tanpa data, kamu menebak-nebak kondisi tanaman. Telemetri tiap 10 detik membuat status tanah dan pompa selalu terlihat di dashboard.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- komponen -->
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">[ HARDWARE ]</span>
+        <h2>Komponen Perangkat</h2>
+        <p>Empat komponen inti yang bekerja sama di dalam satu pot pintar — sederhana, murah, dan mudah dirakit ulang.</p>
+      </div>
+      <div class="grid c4">
+        <article class="card">
+          <div class="icon-tile" style="--tile:#c9f5da">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="8" height="10" fill="#141310"/><rect x="6" y="5" width="4" height="4" fill="#7df0b2"/><rect x="6" y="11" width="4" height="1" fill="#ecb83e"/><rect x="2" y="4" width="2" height="1" fill="#141310"/><rect x="2" y="7" width="2" height="1" fill="#141310"/><rect x="2" y="10" width="2" height="1" fill="#141310"/><rect x="12" y="4" width="2" height="1" fill="#141310"/><rect x="12" y="7" width="2" height="1" fill="#141310"/><rect x="12" y="10" width="2" height="1" fill="#141310"/><rect x="7" y="1" width="2" height="2" fill="#5fd8e8"/></svg>
+          </div>
+          <h3>ESP32</h3>
+          <p>Membaca sensor, menjalankan logika penyiraman, dan mengirim data ke dashboard lewat Wi-Fi.</p>
+        </article>
+        <article class="card">
+          <div class="icon-tile" style="--tile:#ffe9b8">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="6" y="1" width="4" height="3" fill="#141310"/><rect x="7" y="4" width="2" height="6" fill="#2fbf71"/><rect x="1" y="10" width="14" height="5" fill="#8a5a33"/><rect x="3" y="12" width="2" height="1" fill="#5d3c20"/><rect x="11" y="13" width="2" height="1" fill="#5d3c20"/><rect x="7" y="10" width="2" height="4" fill="#2fbf71"/></svg>
+          </div>
+          <h3>Sensor Kelembaban Kapasitif</h3>
+          <p>Mengukur kelembaban tanah setiap 5 detik tanpa kontak logam langsung, jadi lebih awet dan tidak berkarat.</p>
+        </article>
+        <article class="card">
+          <div class="icon-tile" style="--tile:#c4eef5">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="7" width="4" height="3" fill="#141310"/><rect x="5" y="5" width="7" height="7" fill="#5fd8e8"/><rect x="7" y="7" width="3" height="3" fill="#141310"/><rect x="12" y="7" width="3" height="3" fill="#141310"/><polygon fill="#5fd8e8" points="13,11 15,11 15,13 14,15 12,15 12,13"/></svg>
+          </div>
+          <h3>Pompa Air</h3>
+          <p>Menyala saat kelembaban di bawah 40%, berhenti saat mencapai 60% atau setelah 30 detik (pengaturan bawaan).</p>
+        </article>
+        <article class="card">
+          <div class="icon-tile" style="--tile:#ffd9e2">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="8" width="10" height="6" fill="#141310"/><rect x="6" y="10" width="4" height="2" fill="#ff8fab"/><rect x="7" y="5" width="2" height="3" fill="#141310"/><rect x="4" y="4" width="8" height="2" fill="#ecb83e"/><rect x="12" y="2" width="2" height="2" fill="#2fbf71"/><rect x="10" y="1" width="2" height="1" fill="#2fbf71"/><rect x="2" y="2" width="2" height="2" fill="#2fbf71"/></svg>
+          </div>
+          <h3>Servo 360°</h3>
+          <p>Berputar saat pompa menyala, menggerakkan kepala penyiram agar air tersebar merata ke semua sisi.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
 
     {{-- Fitur: Mengapa Plantech + Masalah yang Kami Selesaikan --}}
     <section id="fitur" class="section-bone relative z-10 py-20 reveal">
