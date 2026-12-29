@@ -7,85 +7,88 @@
 @section('ogImage', asset('images/hero.jpg'))
 
 @section('content')
-    {{-- Hero Section --}}
-    <section class="sticky top-0 z-0 h-screen overflow-hidden reveal" aria-label="Hero Plantech"
-        x-data="{
-            videoPlaying: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-            init() {
-                const v = this.$refs.heroVideo;
-                if (!v) return;
-                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                    v.removeAttribute('autoplay');
-                    v.pause();
-                    this.videoPlaying = false;
-                }
-            },
-            toggle() {
-                const v = this.$refs.heroVideo;
-                if (!v) return;
-                if (v.paused) {
-                    v.play();
-                    this.videoPlaying = true;
-                } else {
-                    v.pause();
-                    this.videoPlaying = false;
-                }
-            }
-        }">
-        {{-- Poster image (shown on narrow screens, fallback) --}}
-        <img src="{{ asset('images/hero-garden.jpg') }}" alt="Lanskap tanaman hijau di taman" width="1920" height="1080" loading="lazy" class="absolute inset-0 h-full w-full object-cover md:hidden" aria-hidden="true">
-        {{-- Video background (shown on 768px and up) --}}
-        <video x-ref="heroVideo" class="absolute inset-0 h-full w-full object-cover hidden md:block" autoplay muted loop playsinline poster="{{ asset('images/hero.jpg') }}" aria-hidden="true">
-            <source src="{{ asset('videos/hero.mp4') }}" type="video/mp4">
-        </video>
 
-        {{-- Kontrol jeda/putar video latar (dapat dijangkau keyboard) --}}
-        <button type="button"
-            class="btn btn-outline-white absolute bottom-6 right-6 z-20 text-sm hidden md:inline-flex"
-            @click="toggle()"
-            :aria-label="videoPlaying ? 'Jeda video latar' : 'Putar video latar'">
-            <span x-text="videoPlaying ? 'Jeda video' : 'Putar video'"></span>
-        </button>
+    {{-- Hero --}}
+    <main id="atas">
+    <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><i></i>Retro Pixel Edition</span>
+        <h1 class="hero-title">Tanaman <span class="hl">sehat</span>,<br>tanpa lupa<br><span class="hl2">menyiram.</span></h1>
+        <p class="hero-sub">Plantech membaca kelembaban tanah setiap 5 detik dan menyiram otomatis hanya saat tanaman benar-benar butuh air. Kamu tinggal pantau dari dashboard — di rumah, di kantor, atau saat bepergian.</p>
+        <div class="hero-cta">
+          @guest
+            <a class="btn primary" href="{{ route('login') }}">▶ Ke Dashboard</a>
+          @else
+            <a class="btn primary" href="{{ Auth::user()->isAdmin() ? route('admin.kelola') : route('dashboard') }}">▶ Ke Dashboard</a>
+          @endguest
+          <a class="btn mint" href="#cara-kerja">Lihat Cara Kerja</a>
+        </div>
+        <div class="hero-points" style="margin-top:26px">
+          <span>Sensor <b>5 dtk</b></span>
+          <span>Ambang <b>40% / 60%</b></span>
+          <span>Servo <b>360°</b></span>
+          <span>Hemat air <b>hingga 50%</b></span>
+        </div>
+        <a class="scroll-hint" href="#fitur"><span class="arr">↓</span> Scroll to Explore</a>
+      </div>
 
-        <div class="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center text-white text-shadow">
-            <h1 class="font-serif text-display md:text-heading-lg lg:text-display tracking-[-0.012em] mb-6 leading-tight">
-                Tanaman sehat, tanpa lupa menyiram.
-            </h1>
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                @guest
-                    <x-button variant="primary" size="lg" href="{{ route('login') }}">
-                        Mulai Pantau
-                    </x-button>
-                @else
-                    @if (Auth::user()->isAdmin())
-                        <x-button variant="primary" size="lg" href="{{ route('admin.kelola') }}">
-                            Ke Dashboard
-                        </x-button>
-                    @else
-                        <x-button variant="primary" size="lg" href="{{ route('dashboard') }}">
-                            Ke Dashboard
-                        </x-button>
-                    @endif
-                @endguest
-                <x-button variant="outline-white" size="lg" href="#cara-kerja">
-                    Lihat Cara Kerja
-                </x-button>
+      <div class="console hero-console" aria-label="Konsol Plantech dengan animasi kebun pixel minimalis">
+        <div class="vents left" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="vents right" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="microtext">Plantech Smart Garden</p>
+        <div class="bezel">
+          <div class="bezel-bar">
+            <span class="pwr"><i></i>PWR</span>
+            <span>Kebun Pixel · Live</span>
+            <span class="clock" id="clock">--:--:--</span>
+          </div>
+          <div class="garden" id="heroScreen" role="button" tabindex="0" aria-label="Animasi kebun pixel minimalis Plantech.">
+            <canvas id="gardenCanvas" width="960" height="600" aria-hidden="true"></canvas>
+            <span class="garden-chip left"><i></i>Live</span>
+          </div>
+          <div class="readout">
+            <div class="moist-row">
+              <div>
+                <div class="moist-label">Kelembaban Tanah</div>
+                <div class="moist-num"><span id="moistNum">38</span><small>%</small></div>
+              </div>
+              <div class="status-pill" id="statusPill">Menyiram…<br><small>menuju 60%</small></div>
             </div>
-            <p class="mt-8 text-body-sm text-white/80 flex items-center justify-center gap-2">
-                <svg class="w-5 h-5 animate-bounce text-pure-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-                    <path d="M12 5v14M19 12l-7 7-7-7"/>
-                </svg>
-                Scroll to Explore
-            </p>
+            <div class="led-bar" id="ledBar" aria-hidden="true"></div>
+            <div class="led-scale"><span>0%</span><span class="th">▼ 40% POMPA ON</span><span class="th">60% OFF ▼</span><span>100%</span></div>
+          </div>
+        </div>
+        <div class="console-controls">
+          <button class="chip-btn" type="button" data-preset="dry">KERING<br>25%</button>
+          <button class="chip-btn" type="button" data-preset="ideal">IDEAL<br>55%</button>
+          <button class="chip-btn" type="button" data-preset="wet">BASAH<br>85%</button>
+        </div>
+        <div class="console-foot">
+          <span class="pump-dot" id="pumpDot"><i></i><span id="pumpText">Pompa menyala</span></span>
+          <span>Ketuk kebun = sapa tanaman</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+    {{-- Placeholder: Game (kosong, potongan berikutnya) --}}
+    <section id="game" class="section-bone relative z-10 py-20 reveal">
+        <div class="container-main">
+            <div class="text-center py-16">
+                <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Game</h2>
+                <p class="text-body text-charcoal/80">Konten masih dalam pengembangan.</p>
+            </div>
         </div>
     </section>
 
-    {{-- Mengapa Plantech --}}
-    <section id="fitur" class="section-forest relative z-10 py-20 reveal">
+    {{-- Fitur: Mengapa Plantech + Masalah yang Kami Selesaikan --}}
+    <section id="fitur" class="section-bone relative z-10 py-20 reveal">
         <div class="container-main">
+            {{-- Mengapa Plantech --}}
             <header class="text-center mb-16">
                 <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Mengapa Plantech</h2>
-                <p class="text-body text-center text-pure-white/70 max-w-2xl mx-auto">Empat alasan mengapa pecinta tanaman memilih sistem kami</p>
+                <p class="text-body text-center text-charcoal/80 max-w-2xl mx-auto">Empat alasan mengapa pecinta tanaman memilih sistem kami</p>
             </header>
 
             <div class="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
@@ -104,13 +107,9 @@
                     </x-card>
                 @endforeach
             </div>
-        </div>
-    </section>
 
-    {{-- Masalah yang Kami Selesaikan --}}
-    <section class="section-bone relative z-10 py-20 reveal">
-        <div class="container-main">
-            <header class="text-center mb-16">
+            {{-- Masalah yang Kami Selesaikan --}}
+            <header class="text-center mb-16 mt-20">
                 <h2 class="font-serif text-heading tracking-[-0.012em] mb-4">Masalah yang Kami Selesaikan</h2>
                 <p class="text-body text-center text-charcoal/80 max-w-2xl mx-auto">Tiga tantangan umum dalam perawatan tanaman yang Plantech atasi</p>
             </header>
@@ -155,7 +154,7 @@
         </div>
     </section>
 
-    {{-- Cara Kerja --}}
+    {{-- Cara Kerja (retro pixel, animasi 3D + kartu langkah diklik dipertahankan) --}}
     <section id="cara-kerja" class="section-bone relative z-10 py-20 reveal">
         <div class="container-main">
             <header class="text-center mb-12">
@@ -201,7 +200,7 @@
                     ['step' => '04', 'title' => 'Data Tampil di Dashboard', 'desc' => 'ESP32 mengirim telemetri ke server setiap 10 detik. Dashboard menampilkan grafik kelembaban, status perangkat, dan riwayat penyiraman.'],
                 ] as $index => $step)
                     <button type="button" data-cara-kerja-step="{{ $index }}" @if ($index === 0) aria-current="step" @endif
-                        class="card h-full w-full cursor-pointer border text-left {{ $index === 0 ? 'border-forest-ink' : 'border-moss' }}">
+                        class="card h-full w-full cursor-pointer border text-left min-h-[48px] {{ $index === 0 ? 'border-forest-ink' : 'border-moss' }}">
                         <span class="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-forest-ink font-serif text-heading-sm font-medium text-pure-white">{{ $step['step'] }}</span>
                         <h3 class="font-serif text-subheading tracking-[-0.012em] mb-4 text-charcoal">{{ $step['title'] }}</h3>
                         <p class="text-body-sm text-charcoal">{{ $step['desc'] }}</p>
@@ -211,7 +210,7 @@
         </div>
     </section>
 
-    {{-- Statistik Spesifikasi --}}
+    {{-- Strip Statistik --}}
     <section class="bg-forest-ink text-pure-white py-12 relative z-10 py-20 reveal">
         <div class="container-main">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
@@ -246,7 +245,7 @@
             <div class="max-w-2xl mx-auto space-y-4">
                 <div x-data="{ open: false }" class="reveal">
                     <button @click="open = !open"
-                            class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink">
+                            class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink min-h-[48px]">
                         <span>Bagaimana cara kerja ambang 40% dan 60%?</span>
                         <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <polyline points="6 9 12 15 18 9"/>
@@ -259,7 +258,7 @@
 
                 <div x-data="{ open: false }" class="reveal">
                     <button @click="open = !open"
-                            class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink">
+                            class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink min-h-[48px]">
                         <span>Apa yang terjadi saat Wi-Fi putus?</span>
                         <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <polyline points="6 9 12 15 18 9"/>
@@ -272,7 +271,7 @@
 
                 <div x-data="{ open: false }" class="reveal">
                     <button @click="open = !open"
-                            class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink">
+                            class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink min-h-[48px]">
                         <span>Berapa lama data masuk ke server?</span>
                         <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <polyline points="6 9 12 15 18 9"/>
@@ -285,7 +284,7 @@
 
                 <div x-data="{ open: false }" class="reveal">
                     <button @click="open = !open"
-                            class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink">
+                            class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink min-h-[48px]">
                         <span>Apakah satu perangkat untuk satu tanaman?</span>
                         <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <polyline points="6 9 12 15 18 9"/>
@@ -298,20 +297,7 @@
 
                 <div x-data="{ open: false }" class="reveal">
                     <button @click="open = !open"
-                            class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink">
-                        <span>Berapa perkiraan biaya prototipe?</span>
-                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-                            <polyline points="6 9 12 15 18 9"/>
-                        </svg>
-                    </button>
-                    <div x-show="open" x-transition class="pt-4 px-6 pb-5 border-t border-moss text-body-sm leading-relaxed text-charcoal/80 max-w-[60ch]">
-                        Estimasi biaya prototipe ±Rp 450–500 ribu (perkiraan).
-                    </div>
-                </div>
-
-                <div x-data="{ open: false }" class="reveal">
-                    <button @click="open = !open"
-                            class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink">
+                            class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink min-h-[48px]">
                         <span>Apakah bisa menyiram secara manual?</span>
                         <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
                             <polyline points="6 9 12 15 18 9"/>
@@ -319,6 +305,19 @@
                     </button>
                     <div x-show="open" x-transition class="pt-4 px-6 pb-5 border-t border-moss text-body-sm leading-relaxed text-charcoal/80 max-w-[60ch]">
                         Ya, penyiraman manual dapat dilakukan melalui tombol "Siram Sekarang" di dashboard.
+                    </div>
+                </div>
+
+                <div x-data="{ open: false }" class="reveal">
+                    <button @click="open = !open"
+                            class="w-full flex items-center justify-between py-4 px-6 text-left text-charcoal font-medium border border-moss rounded-[var(--radius-card)] hover:bg-bone/50 transition-colors focus:outline-none focus:ring-2 focus:ring-forest-ink min-h-[48px]">
+                        <span>Berapa perkiraan biaya prototipe?</span>
+                        <svg class="w-5 h-5 text-pewter transition-transform duration-300" :class="{'rotate-180': open}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </button>
+                    <div x-show="open" x-transition class="pt-4 px-6 pb-5 border-t border-moss text-body-sm leading-relaxed text-charcoal/80 max-w-[60ch]">
+                        Estimasi biaya prototipe ±Rp 450–500 ribu (perkiraan).
                     </div>
                 </div>
             </div>
@@ -374,7 +373,6 @@
                     </p>
                 </div>
                 <div class="relative aspect-[16/10]">
-                    {{-- Foto harus diganti dengan foto asli. Jika public/images/tentang.jpg tidak ada, tampilkan placeholder di bawah. --}}
                     @if (file_exists(public_path('images/tentang.jpg')))
                         <img src="{{ asset('images/tentang.jpg') }}" alt="Prototipe Plantech: sensor kelembaban, pompa, dan servo pada pot tanaman" width="6720" height="4480" loading="lazy" class="w-full h-full object-cover rounded-[var(--radius-card)]">
                     @else
@@ -397,23 +395,18 @@
             <h2 class="font-serif text-heading-lg tracking-[-0.012em] mb-4">Mulai merawat tanaman dengan cerdas</h2>
             <p class="text-body text-pure-white/70 max-w-xl mx-auto mb-8">Gabungkan ribuan pemilik tanaman yang sudah beralih ke penyiraman otomatis Plantech.</p>
             @guest
-                <x-button variant="primary" size="lg" href="{{ route('login') }}">
-                    Masuk ke Dashboard
-                </x-button>
+                <a href="{{ route('login') }}" class="btn btn-primary btn-lg">Masuk ke Dashboard</a>
             @else
                 @if (Auth::user()->isAdmin())
-                    <x-button variant="primary" size="lg" href="{{ route('admin.kelola') }}">
-                        Ke Dashboard
-                    </x-button>
+                    <a href="{{ route('admin.kelola') }}" class="btn btn-primary btn-lg">Ke Dashboard</a>
                 @else
-                    <x-button variant="primary" size="lg" href="{{ route('dashboard') }}">
-                        Ke Dashboard
-                    </x-button>
+                    <a href="{{ route('dashboard') }}" class="btn btn-primary btn-lg">Ke Dashboard</a>
                 @endif
             @endguest
         </div>
     </section>
 
+    @vite(['resources/css/landing-retro.css', 'resources/js/landing-retro.js'])
     @vite('resources/js/cara-kerja-3d.js')
 
     <script>

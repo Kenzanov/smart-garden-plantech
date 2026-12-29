@@ -19,7 +19,7 @@
     @endif
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="overflow-x-clip font-sans bg-bone text-charcoal">
+<body class="overflow-x-clip font-sans @if(request()->is('/')) landing-canvas @else bg-bone text-charcoal @endif">
     {{-- Skip link: terlihat saat difokuskan keyboard --}}
     <a href="#main-content" class="skip-link">Lewati ke konten</a>
 
@@ -39,8 +39,15 @@
             </div>
         </div>
 
-        {{-- Header --}}
+    {{-- Landing detection: tampilkan header/footer gaya retro pixel pada beranda --}}
+    @php $isLanding = request()->is('/'); @endphp
+
+    {{-- Header --}}
+    @if ($isLanding)
+        @include('components.landing-header')
+    @else
         @include('components.header')
+    @endif
     </div>
 
     {{-- Main Content --}}
@@ -49,7 +56,11 @@
     </main>
 
     {{-- Footer --}}
-    @include('components.footer')
+    @if ($isLanding)
+        @include('components.landing-footer')
+    @else
+        @include('components.footer')
+    @endif
 
     {{-- Toast notifications container --}}
     <div x-data="toastStore" class="pointer-events-none fixed top-0 right-0 h-full w-full z-[200]"
