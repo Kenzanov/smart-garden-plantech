@@ -32,7 +32,7 @@
 .rp-field label{display:block;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
 .rp-input{width:100%;min-height:54px;background:#fff;border:2px solid #141310;border-radius:12px;box-shadow:3px 3px 0 #141310;padding:12px 14px;font-family:'Space Mono',monospace;font-size:15px;position:static!important;display:block!important}
 .rp-err{color:#c0392b;font-size:12px;font-weight:700;margin:7px 0 0}
-.rp-save{width:100%;min-height:58px;background:#141310;color:#7df0b2;border:2px solid #141310;border-radius:13px;box-shadow:5px 5px 0 #141310;font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer}
+.rp-save{text-transform:uppercase;width:100%;min-height:58px;background:#141310;color:#7df0b2;border:2px solid #141310;border-radius:13px;box-shadow:5px 5px 0 #141310;font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer}
 .rp-demo{margin-top:20px;padding-top:16px;border-top:2px dashed rgba(20,19,16,.25);font-size:12px;color:rgba(20,19,16,.65);line-height:1.9;text-align:center}
 .rp-foot{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:2px dashed rgba(20,19,16,.3);font-size:11px;font-weight:700;letter-spacing:.2em;color:rgba(20,19,16,.68);background:transparent!important;box-shadow:none!important}
 @media(max-width:640px){.rp-dev-wrap{padding-top:9rem}.rp-logo{width:48px;height:48px}}
@@ -84,7 +84,7 @@
         @error('password_confirmation')<p id="password-confirm-error" class="rp-err" role="alert">{{ $message }}</p>@enderror
       </div>
       @endif
-      <button class="rp-save" type="submit">{{ strtoupper($submitLabel) }}</button>
+      <button class="rp-save" type="submit">{{ $submitLabel }}</button>
     </form>
 
 @if ($isLogin && app()->environment('local'))

@@ -46,7 +46,7 @@
   var pumpText = document.getElementById("pumpText");
   var ledBar = document.getElementById("ledBar");
   var leds = [];
-  for (var li = 0; li < 20; li++){ var seg = document.createElement("i"); ledBar.appendChild(seg); leds.push(seg); }
+  if (ledBar) for (var li = 0; li < 20; li++){ var seg = document.createElement("i"); ledBar.appendChild(seg); leds.push(seg); }
 
   function faceState(now){
     if (now < tickleUntil) return "tickle";
@@ -63,6 +63,7 @@
     tickle:   ["Geli!<br><small>hihi, terima kasih</small>", "#f0b8a6", "on-mint"]
   };
   function renderSim(){
+    if (!moistNum || !statusPill || !pumpDot || !pumpText) return;
     var st = faceState(Date.now());
     var shown = Math.round(moisture);
     moistNum.textContent = shown;
@@ -111,7 +112,7 @@
 
   /* diorama kebun pixel minimalis di canvas (960 x 600, anti-alias lembut) */
   var cv = document.getElementById("gardenCanvas");
-  var ctx = cv.getContext("2d");
+  var ctx = cv ? cv.getContext("2d") : null;
   var GW = 960, GH = 600;
 
   /* keadaan visual yang dihaluskan: transisi kering/ideal/basah memudar pelan */
@@ -509,7 +510,7 @@
 
     requestAnimationFrame(drawGarden);
   }
-  requestAnimationFrame(drawGarden);
+  if (cv && ctx) requestAnimationFrame(drawGarden);
 
   var heroScreen = document.getElementById("heroScreen");
   function tickle(){
@@ -517,8 +518,8 @@
     renderSim();
     showToast("Tanamanmu geli disapa. (>◡<)");
   }
-  heroScreen.addEventListener("click", tickle);
-  heroScreen.addEventListener("keydown", function(e){
+  if (heroScreen) heroScreen.addEventListener("click", tickle);
+  if (heroScreen) heroScreen.addEventListener("keydown", function(e){
     if (e.key === "Enter" || e.key === " "){ e.preventDefault(); tickle(); }
   });
 
@@ -535,7 +536,7 @@
     stepCards.forEach(function(c, i){ c.setAttribute("aria-pressed", i === n ? "true" : "false"); });
     segBtns.forEach(function(b, i){
       b.classList.toggle("done", i < n);
-      b.querySelector("i").style.width = i < n ? "100%" : "0%";
+      var bi=b.querySelector("i"); if(bi) bi.style.width = i < n ? "100%" : "0%";
     });
   }
   function flowLoop(ts){
@@ -543,17 +544,18 @@
     var dt = ts - lastTs; lastTs = ts;
     if (!paused){
       stepElapsed += dt;
-      var fill = segBtns[step].querySelector("i");
-      fill.style.width = Math.min(100, stepElapsed / STEP_MS * 100) + "%";
+      var fill = segBtns[step] ? segBtns[step].querySelector("i") : null;
+      if (fill) fill.style.width = Math.min(100, stepElapsed / STEP_MS * 100) + "%";
       if (stepElapsed >= STEP_MS) setStep((step + 1) % 4);
     }
     requestAnimationFrame(flowLoop);
   }
   function syncPauseBtn(){
+    if (!pauseBtn) return;
     pauseBtn.textContent = paused ? "▶ Lanjut animasi" : "❚❚ Jeda animasi";
     pauseBtn.setAttribute("aria-pressed", paused ? "true" : "false");
   }
-  pauseBtn.addEventListener("click", function(){ paused = !paused; syncPauseBtn(); });
+  if (pauseBtn) pauseBtn.addEventListener("click", function(){ paused = !paused; syncPauseBtn(); });
   segBtns.concat(stepCards).forEach(function(el){
     el.addEventListener("click", function(){ setStep(parseInt(el.getAttribute("data-step"), 10)); });
   });
@@ -1078,8 +1080,8 @@
     }
     if (open) document.getElementById("termInput").focus();
   }
-  openBtn.addEventListener("click", function(){ togglePanel(!panel.classList.contains("open")); });
-  document.getElementById("assistantClose").addEventListener("click", function(){ togglePanel(false); });
+  if (openBtn && panel) openBtn.addEventListener("click", function(){ togglePanel(!panel.classList.contains("open")); });
+  var ac=document.getElementById("assistantClose"); if(ac) ac.addEventListener("click", function(){ togglePanel(false); });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && panel.classList.contains("open")) togglePanel(false);
   });
@@ -1089,7 +1091,7 @@
       ask(kind === "status" ? "Cek status tanaman" : kind === "cara" ? "Bagaimana cara kerjanya?" : "Berapa biaya prototipenya?");
     });
   });
-  document.getElementById("termForm").addEventListener("submit", function(e){
+  var tf=document.getElementById("termForm"); if(tf) tf.addEventListener("submit", function(e){
     e.preventDefault();
     var input = document.getElementById("termInput");
     var q = input.value.trim();
