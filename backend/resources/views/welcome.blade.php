@@ -293,11 +293,11 @@
 
   <section class="section" id="cara-kerja">
     <div class="wrap">
-      <div class="sec-head">
+      <header class="sec-head" style="position:static;background:transparent;box-shadow:none;border:none;text-align:center">
         <span class="sec-tag">[ ALUR SISTEM ]</span>
         <h2>Cara Kerja</h2>
-        <p>Empat langkah yang berputar terus, dari tanah sampai layar HP kamu. Klik kartunya untuk melompat ke langkah tertentu.</p>
-      </div>
+        <p style="text-align:center;margin-left:auto;margin-right:auto;max-width:640px">Empat langkah yang berputar terus, dari tanah sampai layar HP kamu. Klik kartunya untuk melompat ke langkah tertentu.</p>
+      </header>
 
             <div id="cara-kerja-3d" style="background:#050807;border:3px solid #141310;border-radius:18px;box-shadow:8px 8px 0 rgba(0,0,0,.8);overflow:hidden;margin-bottom:26px;color:#fff4d8">
                 <div data-cara-kerja-canvas-wrap class="relative h-[340px] w-full md:h-[500px]">
