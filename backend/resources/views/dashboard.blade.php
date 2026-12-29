@@ -1,287 +1,160 @@
 @extends('layouts.app')
-
 @section('title', 'Dashboard — Plantech')
-
 @section('content')
 <style>
-.rp-dash{background:#141511;background-image:radial-gradient(#2b2d26 1.5px,transparent 1.5px);background-size:22px 22px;color:#f5f1e3;font-family:'Space Mono',monospace}
-.rp-dash aside nav,.rp-dash aside>div{background:#1d1f1a!important;border:3px solid #000!important;border-radius:16px!important;box-shadow:6px 6px 0 #000;color:#f5f1e3}
-.rp-dash aside h3{color:#f5f1e3;font-family:'Press Start 2P',monospace;font-size:13px}
-.rp-dash .nav-pill-item{color:#f5f1e3;border:2px solid transparent;border-radius:10px;min-height:48px;display:flex;align-items:center}
-.rp-dash .nav-pill-item.active{background:#000;color:#35d99a;border-color:#000}
-.rp-dash .nav-pill-item:hover{border-color:#f5f1e3}
-.rp-console{background:#e9c25c;border:3px solid #000;border-radius:28px;box-shadow:10px 10px 0 #000;padding:22px;max-width:760px;margin:0 auto}
-.rp-console-top{display:flex;justify-content:space-between;align-items:center;color:#141310;font-family:'Press Start 2P',monospace;font-size:11px;letter-spacing:2px;margin-bottom:14px}
-.rp-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
-.rp-tab{min-height:48px;display:flex;align-items:center;justify-content:center;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;background:#fff3c4;color:#141310;font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none}
-.rp-tab.active{background:#11161b;color:#35d99a}
-.rp-oled{background:#11161b;border:4px solid #000;border-radius:20px;padding:20px;color:#f5f7fa;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:6px 6px}
-.rp-oled-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.rp-device-name{color:#35d99a;font-family:'Press Start 2P',monospace;font-size:13px}
-.rp-online{display:inline-flex;align-items:center;gap:8px;background:#000;border:2px solid #35d99a;color:#35d99a;border-radius:999px;padding:6px 14px;font-family:'Press Start 2P',monospace;font-size:10px}
-.rp-online.off{border-color:#8a8f98;color:#8a8f98}
-.rp-dot{width:10px;height:10px;border-radius:50%;background:#35d99a;box-shadow:0 0 10px #35d99a}
-.rp-online.off .rp-dot{background:#8a8f98;box-shadow:none}
-.rp-face{text-align:center;font-family:'Press Start 2P',monospace;font-size:64px;line-height:1.25;padding:26px 0 8px;color:#fff;text-shadow:0 0 18px rgba(53,217,154,.45);animation:rp-blink 4.6s infinite}
-@keyframes rp-blink{0%,92%,100%{opacity:1}95%{opacity:.25}}
-@media (prefers-reduced-motion:reduce){.rp-face{animation:none}}
-.rp-status-line{text-align:center;color:#29c7e8;font-family:'Press Start 2P',monospace;font-size:12px;margin-bottom:14px}
-.rp-moisture-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.rp-moisture{font-family:'Press Start 2P',monospace;font-size:52px;color:#35d99a;line-height:1}
-.rp-moisture-label{font-size:11px;letter-spacing:3px;color:#9aa3ad;text-transform:uppercase}
-.rp-led{display:flex;gap:4px;margin:16px 0 8px}
-.rp-led span{flex:1;height:16px;border-radius:4px;background:#262c33}
-.rp-led span.on{background:#35d99a;box-shadow:0 0 8px rgba(53,217,154,.7)}
-.rp-led span.on.dry{background:#ffc21c;box-shadow:0 0 8px rgba(255,194,28,.7)}
-.rp-led span.on.wet{background:#29c7e8;box-shadow:0 0 8px rgba(41,199,232,.7)}
-.rp-thresholds{display:flex;justify-content:space-between;font-size:12px;color:#9aa3ad;flex-wrap:wrap;gap:8px}
-.rp-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-@media (max-width:560px){.rp-cards{grid-template-columns:1fr}.rp-face{font-size:44px}.rp-moisture{font-size:40px}}
-.rp-card{background:#11161b;border:3px solid #000;border-radius:16px;box-shadow:5px 5px 0 #000;padding:18px;color:#f5f7fa}
-.rp-card h3{font-family:'Press Start 2P',monospace;font-size:12px;margin-bottom:10px}
-.rp-card .rp-state{font-size:14px;color:#9aa3ad;margin-bottom:14px}
-.rp-btn{width:100%;min-height:52px;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.rp-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
-.rp-btn:disabled{opacity:.5;cursor:not-allowed}
-.rp-btn-pump{background:#ff4d6d;color:#fff}
-.rp-btn-stop{background:#262c33;color:#f5f7fa}
-.rp-btn-link{background:#fff3c4;color:#141310}
-.rp-alert{margin-top:14px;padding:14px;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;background:#fff3c4;color:#141310;font-size:14px;text-align:center}
-.rp-navlinks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-@media (max-width:560px){.rp-navlinks{grid-template-columns:1fr}}
-.rp-footer{display:flex;justify-content:space-between;color:#141310;font-family:'Press Start 2P',monospace;font-size:10px;margin-top:16px}
+.rp-dev-wrap{padding:10.5rem 16px 5rem;font-family:'Space Mono',monospace;color:#141310}
+.rp-dev{position:relative;width:min(600px,100%);margin:0 auto;background:linear-gradient(168deg,#f6cd63,#ecb83e 46%,#d99f27 118%);border:3px solid #141310;border-radius:30px;box-shadow:12px 14px 0 rgba(0,0,0,.85),inset 0 2px 0 rgba(255,255,255,.45);padding:26px clamp(16px,4.5vw,30px) 20px}
+.rp-vents{position:absolute;top:16px;display:flex;gap:5px}.rp-vents.left{left:22px}.rp-vents.right{right:22px}
+.rp-vents i{width:5px;height:16px;border-radius:3px;background:rgba(20,19,16,.55);transform:rotate(24deg)}
+.rp-micro{text-align:center;font-size:10px;font-weight:700;letter-spacing:.34em;color:rgba(20,19,16,.62);margin:2px 0 18px}
+.rp-head{display:flex;align-items:center;gap:14px;position:static!important;background:transparent!important;box-shadow:none!important;border:none!important}
+.rp-logo{width:56px;height:56px;display:grid;place-items:center;background:#141310;border-radius:14px;box-shadow:4px 4px 0 #141310;color:#7df0b2;font-family:'Press Start 2P',monospace;font-size:26px}
+.rp-head h1{margin:0;font-family:'Press Start 2P',monospace;font-size:clamp(15px,4.4vw,20px);line-height:1.35}
+.rp-head p{margin:5px 0 0;font-size:11px;font-weight:700;letter-spacing:.22em;color:rgba(20,19,16,.66)}
+.rp-badge{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:#141310;color:#fff4d8;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:700;letter-spacing:.18em;box-shadow:4px 4px 0 #141310}
+.rp-badge i{width:9px;height:9px;border-radius:50%;background:#7df0b2;box-shadow:0 0 9px #7df0b2}
+.rp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 20px}
+.rp-tab{min-height:48px;display:flex;align-items:center;justify-content:center;border:2px solid #141310;border-radius:13px;background:#fff4d8;box-shadow:4px 4px 0 #141310;font-family:'Press Start 2P',monospace;font-size:clamp(9px,2.8vw,11px);color:#141310;text-decoration:none}
+.rp-tab.active{background:#141310;color:#7df0b2}
+.rp-bezel{background:#1b1c19;border:3px solid #141310;border-radius:20px;padding:12px;box-shadow:5px 5px 0 #141310}
+.rp-bezel-bar{display:flex;justify-content:space-between;color:#b9c9bd;font-size:10px;font-weight:700;letter-spacing:.2em;padding:2px 4px 10px}
+.rp-bezel-bar i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff6b5e;margin-right:6px}
+.rp-screen{background:#050807;border-radius:14px;padding:18px;color:#fff4d8;box-shadow:inset 0 0 24px rgba(125,240,178,.12)}
+.rp-screen-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.rp-status{color:#7df0b2;font-weight:700;letter-spacing:.06em;margin:14px 0 4px}
+.rp-main{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rp-percent{font-family:'Press Start 2P',monospace;font-size:clamp(38px,10vw,58px);color:#7df0b2;line-height:1.2}
+.rp-percent small{font-size:.45em}
+.rp-lembab{font-size:10px;font-weight:700;letter-spacing:.3em;color:#b9c9bd}
+.rp-face{font-family:'Press Start 2P',monospace;font-size:clamp(30px,8vw,46px);color:#fff;text-shadow:0 0 16px rgba(125,240,178,.5);white-space:nowrap}
+.rp-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;color:#b9c9bd;margin-top:12px}
+.rp-auto{background:#123528;color:#7df0b2;border-radius:6px;padding:2px 8px}
+.rp-led{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:12px}
+.rp-led i{height:14px;border-radius:3px;background:#1d2a24}
+.rp-led i.on-dry{background:#ffb340}.rp-led i.on-ok{background:#7df0b2}.rp-led i.on-wet{background:#5fd8e8}
+.rp-sub{color:#b9c9bd;font-size:11px;margin-top:10px;line-height:1.7}
+.rp-controls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.rp-control{background:#141310;color:#fff4d8;border:2px solid #141310;border-radius:16px;box-shadow:5px 5px 0 #141310;padding:17px 16px 16px}
+.rp-control h3{margin:6px 0;font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6}
+.rp-state{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.1em;color:#b9c9bd;text-transform:uppercase;min-height:18px}
+.rp-state i{width:9px;height:9px;border-radius:50%;background:#5a5a50}
+.rp-state.on{color:#7df0b2}.rp-state.on i{background:#7df0b2;box-shadow:0 0 9px #7df0b2}
+.rp-timer{font-size:10px;letter-spacing:.12em;color:#8d9a8f;margin-top:5px;text-transform:uppercase;line-height:1.6}
+.rp-ctl{width:100%;margin-top:13px;min-height:50px;border:2px solid #141310;border-radius:12px;box-shadow:4px 4px 0 rgba(255,244,216,.9);font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.55;color:#141310;cursor:pointer}
+.rp-ctl.coral{background:#ff6b5e}.rp-ctl.cyan{background:#5fd8e8}
+.rp-ctl:disabled{opacity:.45;cursor:not-allowed}
+.rp-card{background:#fff4d8;border:2px solid #141310;border-radius:16px;box-shadow:5px 5px 0 #141310;padding:18px;margin-top:20px}
+.rp-alert{background:#fff4d8;border:2px solid #141310;border-radius:14px;box-shadow:4px 4px 0 #141310;padding:14px;margin-top:16px;font-weight:700;font-size:12px;line-height:1.7}
+.rp-select{width:100%;min-height:50px;background:#fff;border:2px solid #141310;border-radius:11px;box-shadow:3px 3px 0 #141310;padding:10px 12px;font-family:'Space Mono',monospace;font-weight:700;position:static!important;display:block!important}
+.rp-msg{text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#146c3c}
+.rp-foot{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:2px dashed rgba(20,19,16,.3);font-size:11px;font-weight:700;letter-spacing:.2em;color:rgba(20,19,16,.68);background:transparent!important;box-shadow:none!important}
+@media(max-width:640px){.rp-dev-wrap{padding-top:9rem}.rp-controls{grid-template-columns:1fr}.rp-logo{width:48px;height:48px}}
 </style>
+<div class="rp-dev-wrap"><main class="rp-dev">
+  <div class="rp-vents left" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="rp-vents right" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="rp-micro">SMART GARDEN CONSOLE</div>
+  <div class="rp-head">
+    <div class="rp-logo" aria-hidden="true">P</div>
+    <div><h1>PLANTECH PET</h1><p>v1.0 • OLED EDITION</p></div>
+    <span class="rp-badge"><i></i>ONLINE</span>
+  </div>
+  <nav class="rp-tabs" aria-label="Menu dashboard">
+    <a class="rp-tab active" href="{{ route('dashboard') }}" aria-current="page">MONITOR</a>
+    <a class="rp-tab" href="{{ route('riwayat') }}">RIWAYAT</a>
+    <a class="rp-tab" href="{{ route('pengaturan') }}">SETELAN</a>
+  </nav>
 
-<div class="rp-dash">
-    <div class="container-main">
-        {{-- Sidebar Navigation --}}
-        <div class="flex flex-col lg:flex-row gap-6 pt-8 lg:pt-10">
-            {{-- Sidebar --}}
-            <aside class="lg:w-64 flex-shrink-0 sticky top-[8rem]">
-                <nav class="bg-pure-white rounded-[var(--radius-card)] border border-moss p-4" aria-label="Navigasi dashboard">
-                    <ul class="space-y-2">
-                        <li>
-                            <a href="{{ route('dashboard') }}" class="nav-pill-item active block" aria-current="page">
-                                <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-                                </svg>
-                                Dashboard
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('riwayat') }}" class="nav-pill-item block">
-                                <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M3 3v18h18"></path>
-                                    <path d="m19 9-5 5-4-4-3 3"></path>
-                                </svg>
-                                Riwayat
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('pengaturan') }}" class="nav-pill-item block">
-                                <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="3"></circle>
-                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06-.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09A1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                                </svg>
-                                Pengaturan
-                            </a>
-                        </li>
-                        @if (Auth::user()->isAdmin())
-                            <li>
-                                <a href="{{ route('admin.kelola') }}" class="nav-pill-item block">
-                                    <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                    </svg>
-                                    Kelola
-                                </a>
-                            </li>
-                        @endif
-                    </ul>
-                </nav>
+  @if (session('success'))<p class="rp-msg" role="alert">{{ session('success') }}</p>@endif
 
-                {{-- Device Selector (if multiple devices) --}}
-                @if ($devices->count() > 1)
-                    <div class="mt-4 bg-pure-white rounded-[var(--radius-card)] border border-moss p-4">
-                        <h3 class="font-serif text-subheading tracking-[-0.012em] mb-3">Pilih Perangkat</h3>
-                        <label for="device-selector" class="sr-only">Pilih Perangkat</label>
-                        <select id="device-selector" class="input" wire:model.live="selectedDeviceId">
-                            <option value="">-- Pilih Perangkat --</option>
-                            @foreach ($devices as $device)
-                                <option value="{{ $device->id_device }}" {{ request()->routeIs('dashboard') ? '' : '' }}>
-                                    {{ $device->nama_perangkat }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                @endif
-            </aside>
+  @if ($devices->count() > 1)
+    <section class="rp-card" style="margin-top:0;margin-bottom:20px">
+      <label for="device-selector" style="font-weight:700;font-size:12px;letter-spacing:.08em">PILIH PERANGKAT</label>
+      <select id="device-selector" class="rp-select" wire:model.live="selectedDeviceId">
+        <option value="">-- Pilih Perangkat --</option>
+        @foreach ($devices as $deviceOption)
+          <option value="{{ $deviceOption->id_device }}">{{ $deviceOption->nama_perangkat }}</option>
+        @endforeach
+      </select>
+    </section>
+  @endif
 
-            {{-- Main Content --}}
-            <main class="flex-1 min-w-0">
-                @if (session('success'))
-                    <div class="mb-6 p-4 bg-sage-card border border-moss rounded-[var(--radius-card)] text-forest-ink" role="alert">
-                        {{ session('success') }}
-                    </div>
-                @endif
+  @if ($devices->isEmpty())
+    <section class="rp-card" style="text-align:center">
+      <p style="font-family:'Press Start 2P',monospace;font-size:12px;line-height:1.8">BELUM ADA PERANGKAT</p>
+      <p>Belum ada perangkat yang terhubung ke akunmu. Hubungi admin untuk menambahkan perangkat.</p>
+      <a class="rp-ctl cyan" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="{{ route('admin.kelola') }}">KELOLA PERANGKAT</a>
+    </section>
+  @else
+    @foreach ($devices as $device)
+    <div x-data="deviceDashboard({{ $device->id_device }})" x-init="init()" @confirm.window="sendCommand($event.detail.aksi)" :key="device.id_device" x-cloak>
+      <x-confirm-dialog id="confirm-siram-{{ $device->id_device }}" title="Siram Sekarang" message="Pompa akan menyiram tanaman segera. Pastikan tanaman butuh air sebelum menyiram." confirm-label="Ya, Siram Sekarang" cancel-label="Batal" confirm-variant="primary"></x-confirm-dialog>
 
-                @if ($devices->isEmpty())
-                    <x-card variant="default" class="text-center py-16">
-                        <svg class="w-16 h-16 mx-auto text-pewter mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                        </svg>
-                        <h2 class="font-serif text-heading tracking-[-0.012em] mb-2">Belum Ada Perangkat</h2>
-                        <p class="text-body text-pewter mb-6">Belum ada perangkat yang terhubung ke akunmu. Hubungi admin untuk menambahkan perangkat.</p>
-                        <a href="{{ route('admin.kelola') }}" class="btn-primary">Kelola Perangkat</a>
-                    </x-card>
-                @else
-                    @foreach ($devices as $device)
-<div x-data="deviceDashboard({{ $device->id_device }})" x-init="init()" @confirm.window="sendCommand($event.detail.aksi)" class="device-dashboard" :key="device.id_device" x-cloak>
-    <x-confirm-dialog id="confirm-siram-{{ $device->id_device }}"
-                      title="Siram Sekarang"
-                      message="Pompa akan menyiram tanaman segera. Pastikan tanaman butuh air sebelum menyiram."
-                      confirm-label="Ya, Siram Sekarang"
-                      cancel-label="Batal"
-                      confirm-variant="primary">
-    </x-confirm-dialog>
-    {{-- Skeleton Loading --}}
-    <div x-show="loading" class="space-y-6 pt-6">
-        <x-skeleton type="card-header" count="2" />
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <x-skeleton type="gauge" />
-            <x-skeleton type="card-header" count="1" />
-            <x-skeleton type="card-header" count="1" />
-        </div>
-        <x-skeleton type="card-header" count="1" />
-        <div class="grid grid-cols-2 gap-4">
-            <x-skeleton type="button" />
-            <x-skeleton type="button" />
-        </div>
-    </div>
+      <div x-show="loading" class="rp-card" style="text-align:center;font-family:'Press Start 2P',monospace;font-size:11px">MEMUAT DATA...</div>
 
-    {{-- Content: konsol Retro Pixel OLED, data & aksi asli dipertahankan --}}
-    <div x-show="!loading" class="rp-console">
-        <div class="rp-console-top"><span>PLANTECH PET</span><span>v1.0 • OLED EDITION</span></div>
-
-        <nav class="rp-tabs" aria-label="Tab dashboard">
-            <a href="{{ route('dashboard') }}" class="rp-tab active" aria-current="page">[MONITOR]</a>
-            <a href="{{ route('riwayat') }}?device_id={{ $device->id_device }}" class="rp-tab">[RIWAYAT]</a>
-            <a href="{{ route('pengaturan') }}?device_id={{ $device->id_device }}" class="rp-tab">[SETELAN]</a>
-        </nav>
-
-        <section class="rp-oled" aria-label="Layar status perangkat">
-            <div class="rp-oled-head">
-                <div>
-                    <p class="rp-device-name">{{ $device->nama_perangkat }}</p>
-                    <p style="color:#9aa3ad;font-size:13px">{{ $device->lokasi ?? 'Lokasi tidak disetel' }}</p>
-                </div>
-                <span class="rp-online" :class="device.is_online ? '' : 'off'">
-                    <span class="rp-dot"></span>
-                    <span x-text="device.is_online ? 'ONLINE' : 'OFFLINE'"></span>
-                </span>
+      <div x-show="!loading">
+        <section class="rp-bezel">
+          <div class="rp-bezel-bar"><span><i></i>PWR</span><span x-text="formatDateTime(device.waktu_baca)"></span></div>
+          <div class="rp-screen">
+            <div class="rp-screen-top"><span>{{ $device->nama_perangkat }}</span><span x-text="device.is_online ? 'Online' : 'Offline'"></span></div>
+            <p class="rp-status" x-text="!device.is_online ? '> PERANGKAT OFFLINE' : (device.status_pompa ? '> SEDANG MENYIRAM...' : (device.kelembaban === null ? '> MENUNGGU DATA SENSOR' : (device.kelembaban < (device.settings?.ambang_bawah ?? 40) ? '> TANAH KERING, BUTUH AIR!' : (device.kelembaban > (device.settings?.ambang_atas ?? 60) ? '> TANAH TERLALU BASAH' : '> TANAMAN SEHAT!'))))"></p>
+            <div class="rp-main">
+              <div><div class="rp-percent"><span x-text="device.kelembaban === null ? '--' : Math.round(device.kelembaban)"></span><small>%</small></div><div class="rp-lembab">LEMBAB</div></div>
+              <div class="rp-face" aria-hidden="true" x-text="!device.is_online ? '-_-' : (device.status_pompa ? '^▽^' : (device.kelembaban === null ? '•_•' : (device.kelembaban < (device.settings?.ambang_bawah ?? 40) ? 'T_T' : (device.kelembaban > (device.settings?.ambang_atas ?? 60) ? '@_@' : '>_<'))))"></div>
             </div>
-
-            <p class="rp-face" aria-hidden="true" x-text="!device.is_online ? '-_-' : (device.status_pompa ? '^▽^' : (device.kelembaban === null ? '•_•' : (device.kelembaban < (device.settings?.ambang_bawah ?? 40) ? 'T_T' : (device.kelembaban > (device.settings?.ambang_atas ?? 60) ? '@_@' : '>_<'))))"></p>
-            <p class="rp-status-line" x-text="!device.is_online ? '> PERANGKAT OFFLINE' : (device.status_pompa ? '> SEDANG MENYIRAM!' : (device.kelembaban === null ? '> MENUNGGU DATA...' : (device.kelembaban < (device.settings?.ambang_bawah ?? 40) ? '> HAUS! BUTUH AIR!' : (device.kelembaban > (device.settings?.ambang_atas ?? 60) ? '> KEBANJIRAN!' : '> TANAMAN SEHAT!'))))"></p>
-
-            <div class="rp-moisture-row">
-                <div>
-                    <p class="rp-moisture-label">Kelembaban Tanah</p>
-                    <p class="rp-moisture" x-text="formatMoisture(device.kelembaban)"></p>
-                </div>
-                <p style="color:#9aa3ad;font-size:13px;text-align:right">
-                    <span x-text="'Diperbarui: ' + formatDateTime(device.waktu_baca)"></span><br>
-                    <span x-text="'Terakhir terlihat: ' + formatDateTime(device.last_seen)"></span>
-                </p>
+            <div class="rp-meta">
+              <span x-text="'MIN ' + (device.settings?.ambang_bawah ?? 40) + '%'"></span>
+              <span class="rp-auto" x-text="device.is_online ? 'AUTO ON' : 'AUTO -'"></span>
+              <span x-text="'MAX ' + (device.settings?.ambang_atas ?? 60) + '%'"></span>
             </div>
-
             <div class="rp-led" aria-hidden="true">
-                <template x-for="i in 20" :key="i">
-                    <span :class="{ 'on': device.kelembaban !== null && i <= Math.round(Math.min(Math.max(device.kelembaban, 0), 100) / 5), 'dry': device.kelembaban !== null && device.kelembaban < (device.settings?.ambang_bawah ?? 40), 'wet': device.kelembaban !== null && device.kelembaban > (device.settings?.ambang_atas ?? 60) }"></span>
-                </template>
+              <template x-for="i in 20" :key="i"><i :class="device.kelembaban !== null && i <= Math.round(device.kelembaban / 5) ? (device.kelembaban < (device.settings?.ambang_bawah ?? 40) ? 'on-dry' : (device.kelembaban > (device.settings?.ambang_atas ?? 60) ? 'on-wet' : 'on-ok')) : ''"></i></template>
             </div>
-            <div class="rp-thresholds">
-                <span x-text="'MIN: ' + (device.settings?.ambang_bawah ?? 40) + '%'"></span>
-                <span x-text="device.is_online ? 'AUTO: ON' : 'AUTO: -'"></span>
-                <span x-text="'MAX: ' + (device.settings?.ambang_atas ?? 60) + '%'"></span>
-            </div>
-
-            <div x-show="device.sensor_error" class="rp-alert" role="alert">
-                Peringatan: Sensor Error (nilai di luar jangkauan 0-100%)
-            </div>
-            <p x-show="device.kelembaban === null" style="color:#9aa3ad;font-size:13px;text-align:center;margin-top:12px">Nyalakan perangkat atau simulator untuk mulai menerima data.</p>
+            <p class="rp-sub">{{ $device->lokasi ?? 'Lokasi tidak disetel' }} • Kelembaban Tanah <span x-text="formatMoisture(device.kelembaban)"></span><br>Diperbarui: <span x-text="formatDateTime(device.waktu_baca)"></span> • Terakhir terlihat: <span x-text="formatDateTime(device.last_seen)"></span></p>
+            <p class="rp-sub" x-show="device.kelembaban === null">Nyalakan perangkat atau simulator untuk mulai menerima data.</p>
+            <p class="rp-sub" style="color:#ff8a7a" x-show="device.sensor_error" role="alert">Peringatan: Sensor Error (nilai di luar jangkauan 0-100%)</p>
+          </div>
         </section>
 
-        <div class="rp-cards">
-            <section class="rp-card" aria-label="Status pompa">
-                <h3>POMPA AIR</h3>
-                <p class="rp-state">STATUS: <span x-text="device.status_pompa ? 'MENYIRAM' : 'MATI'"></span></p>
-                <div x-show="!pendingCommand && device.is_online">
-                    <button type="button"
-                        @click="$dispatch('buka-konfirmasi', { id: 'confirm-siram-' + {{ $device->id_device }}, aksi: 'pump_on' })"
-                        :disabled="sendingCommand"
-                        class="rp-btn rp-btn-pump"
-                        aria-label="Siram sekarang">
-                        <span x-show="!sendingCommand">SIRAM SEKARANG</span>
-                        <span x-show="sendingCommand">MENGIRIM...</span>
-                    </button>
-                </div>
-            </section>
-
-            <section class="rp-card" aria-label="Status servo">
-                <h3>SERVO KATUP</h3>
-                <p class="rp-state">STATUS: <span x-text="device.status_servo ? 'TERBUKA' : 'TERTUTUP'"></span></p>
-                <div x-show="!pendingCommand && device.is_online">
-                    <button type="button"
-                        @click="$dispatch('buka-konfirmasi', { id: 'confirm-siram-' + {{ $device->id_device }}, aksi: 'pump_off' })"
-                        :disabled="sendingCommand"
-                        class="rp-btn rp-btn-stop"
-                        aria-label="Matikan pompa">
-                        <span x-show="!sendingCommand">MATIKAN POMPA</span>
-                        <span x-show="sendingCommand">MENGIRIM...</span>
-                    </button>
-                </div>
-            </section>
+        <div class="rp-controls">
+          <section class="rp-control">
+            <h3>POMPA AIR</h3>
+            <div class="rp-state" :class="device.status_pompa ? 'on' : ''"><i></i><span x-text="device.status_pompa ? 'Menyala' : 'Mati • Siaga'"></span></div>
+            <div class="rp-timer">Status Pompa • Batas aman 30 detik</div>
+            <button class="rp-ctl coral" @click="$dispatch('buka-konfirmasi', { id: 'confirm-siram-' + {{ $device->id_device }}, aksi: 'pump_on' })" :disabled="sendingCommand || pendingCommand || !device.is_online" aria-label="Siram sekarang"><span x-show="!sendingCommand">Siram Sekarang</span><span x-show="sendingCommand">Mengirim...</span></button>
+          </section>
+          <section class="rp-control">
+            <h3>SERVO KATUP</h3>
+            <div class="rp-state" :class="device.status_servo ? 'on' : ''"><i></i><span x-text="device.status_servo ? 'Terbuka' : 'Tertutup • 0°'"></span></div>
+            <div class="rp-timer">Status Servo • Sprinkler putar 360°</div>
+            <button class="rp-ctl cyan" @click="$dispatch('buka-konfirmasi', { id: 'confirm-siram-' + {{ $device->id_device }}, aksi: 'pump_off' })" :disabled="sendingCommand || pendingCommand || !device.is_online" aria-label="Matikan pompa"><span x-show="!sendingCommand">Matikan Pompa</span><span x-show="sendingCommand">Mengirim...</span></button>
+          </section>
         </div>
 
         <template x-if="pendingCommand">
-            <div class="rp-alert" role="status" aria-live="polite">
-                <p x-text="pendingCommand.aksi === 'pump_on' ? 'Menyiram...' : 'Mematikan pompa...'"></p>
-                <p x-text="pendingCommand.aksi === 'pump_on' ? 'Perintah siram dikirim, menunggu perangkat' : 'Perintah matikan dikirim, menunggu perangkat'"></p>
-            </div>
+          <div class="rp-alert" role="status" aria-live="polite">
+            <span x-text="pendingCommand.aksi === 'pump_on' ? 'Menyiram...' : 'Mematikan pompa...'"></span><br>
+            <span x-text="pendingCommand.aksi === 'pump_on' ? 'Perintah siram dikirim, menunggu perangkat' : 'Perintah matikan dikirim, menunggu perangkat'"></span>
+          </div>
         </template>
-
-        <div x-show="!device.is_online && !pendingCommand" class="rp-alert" role="status">
-            <p>Perangkat offline. Aksi tidak tersedia.</p>
-            <p x-text="'Data terakhir: ' + formatDateTime(device.last_seen)"></p>
+        <div class="rp-alert" x-show="!device.is_online && !pendingCommand" role="status">
+          Perangkat offline. Aksi tidak tersedia.<br>Data terakhir: <span x-text="formatDateTime(device.last_seen)"></span>
         </div>
+        <template x-if="pendingCommand && pendingCommand.status === 'executed'"><div class="rp-alert" role="status">Perintah berhasil dieksekusi.</div></template>
+        <template x-if="pendingCommand && pendingCommand.status === 'rejected'"><div class="rp-alert" role="alert">Perintah ditolak perangkat.</div></template>
+        <template x-if="pendingCommand && pendingCommand.status === 'expired'"><div class="rp-alert" role="alert">Perintah kedaluwarsa (perangkat offline &gt; 60 detik).</div></template>
 
-        <template x-if="pendingCommand && pendingCommand.status === 'executed'">
-            <div class="rp-alert" role="status">Perintah berhasil dieksekusi.</div>
-        </template>
-        <template x-if="pendingCommand && pendingCommand.status === 'rejected'">
-            <div class="rp-alert" role="alert">Perintah ditolak perangkat.</div>
-        </template>
-        <template x-if="pendingCommand && pendingCommand.status === 'expired'">
-            <div class="rp-alert" role="alert">Perintah kedaluwarsa (perangkat offline &gt; 60 detik).</div>
-        </template>
-
-        <div class="rp-navlinks">
-            <a href="{{ route('riwayat') }}?device_id={{ $device->id_device }}" class="rp-btn rp-btn-link">LIHAT RIWAYAT</a>
-            <a href="{{ route('pengaturan') }}?device_id={{ $device->id_device }}" class="rp-btn rp-btn-link">PENGATURAN</a>
+        <div class="rp-controls">
+          <a class="rp-ctl cyan" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="{{ route('riwayat') }}?device_id={{ $device->id_device }}">Lihat Riwayat</a>
+          <a class="rp-ctl coral" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="{{ route('pengaturan') }}?device_id={{ $device->id_device }}">Pengaturan</a>
         </div>
-
-        <div class="rp-footer"><span>© PLANTECH 2026</span><span>SELECT • START</span></div>
+      </div>
     </div>
-</div>
-                    @endforeach
-                @endif
-            </main>
-        </div>
-    </div>
-</div>
+    @endforeach
+  @endif
+
+  <div class="rp-foot"><span>© PLANTECH 2026</span><span>SELECT • START</span></div>
+</main></div>
 
 <script>
 function deviceDashboard(deviceId) {
