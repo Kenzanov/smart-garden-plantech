@@ -7,7 +7,7 @@
 
         <header class="flex items-center justify-between gap-3 px-4 py-4" style="background:#141310;color:#7df0b2;border-bottom:3px solid #141310;position:static;box-shadow:none">
             <span style="font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:1px;white-space:nowrap">ASISTEN PLANTECH</span>
-            <button type="button" @click="reset()" class="text-xs hover:underline" style="color:#fff4d8;white-space:nowrap">Hapus percakapan</button>
+            <button type="button" @click="reset()" class="text-xs hover:underline" style="color:#fff4d8;white-space:nowrap">Hapus</button>
         </header>
 
         <div x-ref="list" class="min-h-0 flex-1 space-y-3 overflow-y-auto p-4" style="background:#141511;background-image:radial-gradient(circle,rgba(255,244,216,.08) 1.2px,transparent 1.3px);background-size:20px 20px">
@@ -17,7 +17,7 @@
 
             <template x-for="m in messages" :key="m.id">
                 <div class="flex" :class="m.type === 'user' ? 'justify-end' : 'justify-start'">
-                    <div class="max-w-[85%] whitespace-pre-line break-words px-4 py-3 text-sm" :style="m.type === 'user' ? 'background:#7df0b2;border:3px solid #141310;border-radius:14px;border-top-right-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.6)' : (m.type === 'error' ? 'background:#ffb3ab;border:3px solid #141310;border-radius:14px;border-top-left-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.6)' : 'background:#fff4d8;border:3px solid #141310;border-radius:14px;border-top-left-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.6)')"
+                    <div class="max-w-[85%] whitespace-pre-line break-words px-4 py-3 text-sm" :style="m.type === 'user' ? 'background:#7df0b2;color:#141310 !important;border:3px solid #141310;border-radius:14px;border-top-right-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.6)' : (m.type === 'error' ? 'background:#ffb3ab;color:#141310 !important;border:3px solid #141310;border-radius:14px;border-top-left-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.6)' : 'background:#fff4d8;color:#141310 !important;border:3px solid #141310;border-radius:14px;border-top-left-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.6)')"
                          :class="{
                              'text-[#141310]': m.type === 'user',
                              'text-[#141310]': m.type === 'assistant',
