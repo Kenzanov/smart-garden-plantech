@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#07503f">
+    <meta name="theme-color" content="#141511">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="env" content="{{ app()->environment() }}">
     <title>{{ $title ?? 'Plantech — Smart Garden' }}</title>
@@ -17,9 +17,9 @@
         <meta property="og:image" content="@yield('ogImage')">
         <meta property="og:type" content="website">
     @endif
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/landing-retro.css', 'resources/js/app.js'])
 </head>
-<body class="overflow-x-clip font-sans @if(request()->is('/')) landing-canvas @else bg-bone text-charcoal @endif">
+<body class="overflow-x-clip font-sans landing-canvas">
     {{-- Skip link: terlihat saat difokuskan keyboard --}}
     <a href="#main-content" class="skip-link">Lewati ke konten</a>
 
@@ -42,12 +42,8 @@
     {{-- Landing detection: tampilkan header/footer gaya retro pixel pada beranda --}}
     @php $isLanding = request()->is('/'); @endphp
 
-    {{-- Header --}}
-    @if ($isLanding)
-        @include('components.landing-header')
-    @else
-        @include('components.header')
-    @endif
+    {{-- Header retro pixel untuk semua halaman --}}
+    @include('components.landing-header')
     </div>
 
     {{-- Main Content --}}
@@ -55,12 +51,8 @@
         @yield('content')
     </main>
 
-    {{-- Footer --}}
-    @if ($isLanding)
-        @include('components.landing-footer')
-    @else
-        @include('components.footer')
-    @endif
+    {{-- Footer retro pixel untuk semua halaman --}}
+    @include('components.landing-footer')
 
     {{-- Toast notifications container --}}
     <div x-data="toastStore" class="pointer-events-none fixed top-0 right-0 h-full w-full z-[200]"

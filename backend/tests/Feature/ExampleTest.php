@@ -36,7 +36,7 @@ class ExampleTest extends TestCase
         $this->assertStringContainsString('rel="icon" href="'.asset('favicon.ico').'" sizes="48x48"', $content);
         $this->assertStringContainsString('rel="icon" href="'.asset('favicon.svg').'" type="image/svg+xml"', $content);
         $this->assertStringContainsString('rel="apple-touch-icon" href="'.asset('apple-touch-icon.png').'"', $content);
-        $this->assertStringContainsString('name="theme-color" content="#07503f"', $content);
+        $this->assertStringContainsString('name="theme-color" content="#141511"', $content);
 
         $this->assertFileExists(public_path('favicon.ico'));
         $this->assertFileExists(public_path('favicon.svg'));
