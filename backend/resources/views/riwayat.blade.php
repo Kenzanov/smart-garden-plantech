@@ -3,7 +3,7 @@
 @section('content')
 <style>
 .rp-dev-wrap{padding:10.5rem 16px 5rem;font-family:'Space Mono',monospace;color:#141310}
-.rp-dev{position:relative;width:min(680px,100%);margin:0 auto;background:linear-gradient(168deg,#f6cd63,#ecb83e 46%,#d99f27 118%);border:3px solid #141310;border-radius:30px;box-shadow:12px 14px 0 rgba(0,0,0,.85),inset 0 2px 0 rgba(255,255,255,.45);padding:26px clamp(16px,4.5vw,30px) 20px}
+.rp-dev{position:relative;width:min(600px,100%);margin:0 auto;background:linear-gradient(168deg,#f6cd63,#ecb83e 46%,#d99f27 118%);border:3px solid #141310;border-radius:30px;box-shadow:12px 14px 0 rgba(0,0,0,.85),inset 0 2px 0 rgba(255,255,255,.45);padding:26px clamp(16px,4.5vw,30px) 20px}
 .rp-vents{position:absolute;top:16px;display:flex;gap:5px}.rp-vents.left{left:22px}.rp-vents.right{right:22px}
 .rp-vents i{width:5px;height:16px;border-radius:3px;background:rgba(20,19,16,.55);transform:rotate(24deg)}
 .rp-micro{text-align:center;font-size:10px;font-weight:700;letter-spacing:.34em;color:rgba(20,19,16,.62);margin:2px 0 18px}

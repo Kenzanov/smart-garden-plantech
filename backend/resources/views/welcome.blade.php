@@ -7,6 +7,42 @@
 @section('ogImage', asset('images/hero.jpg'))
 
 @section('content')
+<style id="rp-scale">
+.wrap{width:min(1080px,100% - 40px)!important}
+.hero{padding:34px 0 18px!important}
+.hero-grid{gap:34px!important}
+.hero-title{font-size:clamp(32px,4vw,50px)!important;line-height:1.25!important}
+.hero-sub{font-size:14px!important;line-height:1.75!important}
+.section{padding:48px 0 4px!important}
+.console{max-width:500px;margin-left:auto}
+h2{font-size:clamp(19px,2.6vw,27px)!important}
+.flow-panel{max-width:920px!important;margin:0 auto!important}
+.flow-screen{min-height:340px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.scene{width:100%!important}
+.scene-in{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;padding:34px 24px!important}
+.scene-in svg{width:230px!important;height:auto!important;margin-bottom:22px!important}
+.big-px{font-family:'Press Start 2P',monospace!important;font-size:clamp(14px,2.4vw,20px)!important;color:#7df0b2!important;text-align:center!important;line-height:1.6!important}
+.scene .sub{text-align:center!important;max-width:580px!important;margin:14px auto 0!important;line-height:1.8!important;font-size:13px!important}
+.step-cards{max-width:920px!important;margin-left:auto!important;margin-right:auto!important}
+.stats{max-width:920px!important;margin-left:auto!important;margin-right:auto!important}
+.flow-panel{width:min(920px,100%)!important}
+.flow-screen{height:auto!important;min-height:400px!important}
+.scene-in{padding:28px 24px!important}
+.scene-in svg{width:200px!important}
+.step-cards{width:min(920px,100%)!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:16px!important}
+@media(max-width:820px){.step-cards{grid-template-columns:1fr 1fr!important}}
+.flow-panel{width:100%!important;max-width:none!important}
+.step-cards{width:100%!important;max-width:none!important}
+.stats{width:100%!important;max-width:none!important}
+.flow-screen{min-height:360px!important}
+.scene svg{width:160px!important;height:112px!important;margin-bottom:14px!important}
+.scene .big-px{font-size:18px!important}
+.scene .sub{font-size:13px!important}
+#cara-kerja .wrap{margin-left:auto!important;margin-right:auto!important}
+#cara-kerja .flow-panel,#cara-kerja .step-cards,#cara-kerja .stats{margin-left:auto!important;margin-right:auto!important}
+#cara-kerja .wrap{display:block!important;width:min(1080px,94vw)!important;margin-left:auto!important;margin-right:auto!important}
+#cara-kerja .flow-panel,#cara-kerja .step-cards,#cara-kerja .stats{width:100%!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
+</style>
 
     {{-- Hero --}}
     <main id="atas">
@@ -297,7 +333,95 @@
         <span class="sec-tag">[ ALUR SISTEM ]</span>
         <h2>Cara Kerja</h2>
         <p style="text-align:center;margin-left:auto;margin-right:auto;max-width:640px">Empat langkah yang berputar terus, dari tanah sampai layar HP kamu. Klik kartunya untuk melompat ke langkah tertentu.</p>
-      <div class="grid c4 step-cards" id="stepCards">
+      </header>
+      <div class="flow-panel" style="width:100%!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important">
+        <div class="flow-screen" aria-live="polite">
+          <div class="scene active" data-scene="0">
+            <div class="scene-in">
+              <svg viewBox="0 0 32 22" aria-hidden="true">
+                <rect x="14" y="1" width="4" height="4" fill="#7df0b2"/>
+                <rect x="15" y="5" width="2" height="8" fill="#2fbf71"/>
+                <rect x="2" y="13" width="28" height="8" fill="#8a5a33"/>
+                <rect x="5" y="16" width="3" height="2" fill="#5d3c20"/>
+                <rect x="23" y="17" width="3" height="2" fill="#5d3c20"/>
+                <rect x="15" y="13" width="2" height="6" fill="#2fbf71"/>
+                <rect x="9" y="3" width="2" height="2" fill="#5fd8e8" class="blink"/>
+                <rect x="21" y="3" width="2" height="2" fill="#5fd8e8" class="blink"/>
+                <rect x="6" y="6" width="2" height="2" fill="#5fd8e8"/>
+                <rect x="24" y="6" width="2" height="2" fill="#5fd8e8"/>
+              </svg>
+              <div class="big-px">01 · SENSOR MEMBACA TANAH</div>
+              <p class="sub">Sensor kapasitif mengukur kelembaban tanah setiap <b>5 detik</b> dan mengirim nilainya ke ESP32.</p>
+            </div>
+          </div>
+          <div class="scene" data-scene="1">
+            <div class="scene-in">
+              <svg viewBox="0 0 32 22" aria-hidden="true">
+                <rect x="10" y="4" width="12" height="14" fill="#141310" stroke="#7df0b2" stroke-width="1"/>
+                <rect x="13" y="7" width="6" height="6" fill="#7df0b2"/>
+                <rect x="13" y="15" width="6" height="1" fill="#ecb83e"/>
+                <rect x="6" y="6" width="4" height="2" fill="#7df0b2"/>
+                <rect x="6" y="10" width="4" height="2" fill="#7df0b2"/>
+                <rect x="6" y="14" width="4" height="2" fill="#7df0b2"/>
+                <rect x="22" y="6" width="4" height="2" fill="#7df0b2"/>
+                <rect x="22" y="10" width="4" height="2" fill="#7df0b2"/>
+                <rect x="22" y="14" width="4" height="2" fill="#7df0b2"/>
+                <rect x="15" y="1" width="2" height="3" fill="#5fd8e8" class="blink"/>
+              </svg>
+              <div class="big-px">02 · ESP32 MEMUTUSKAN</div>
+              <p class="sub">Di bawah <b>40%</b> pompa <span class="blink" style="color:var(--cyan);font-weight:700">ON</span>. Di atas <b>60%</b> atau lebih dari <b>30 detik</b>, pompa OFF. Keputusan diambil lokal di perangkat.</p>
+            </div>
+          </div>
+          <div class="scene" data-scene="2">
+            <div class="scene-in">
+              <svg viewBox="0 0 32 22" aria-hidden="true">
+                <rect x="13" y="8" width="6" height="5" fill="#ecb83e"/>
+                <rect x="15" y="13" width="2" height="4" fill="#fff4d8"/>
+                <rect x="9" y="17" width="14" height="4" fill="#8a5a33"/>
+                <rect x="4" y="4" width="3" height="3" fill="#5fd8e8" class="blink"/>
+                <rect x="25" y="4" width="3" height="3" fill="#5fd8e8" class="blink"/>
+                <rect x="7" y="9" width="3" height="3" fill="#5fd8e8"/>
+                <rect x="22" y="9" width="3" height="3" fill="#5fd8e8"/>
+                <rect x="2" y="10" width="3" height="3" fill="#5fd8e8"/>
+                <rect x="27" y="10" width="3" height="3" fill="#5fd8e8"/>
+                <rect x="10" y="2" width="3" height="3" fill="#5fd8e8"/>
+                <rect x="19" y="2" width="3" height="3" fill="#5fd8e8"/>
+              </svg>
+              <div class="big-px">03 · POMPA + SERVO <span class="cyn">MENYIRAM</span></div>
+              <p class="sub">Pompa mengalirkan air sementara servo 360° memutar kepala penyiram, jadi sebarannya merata ke seluruh pot.</p>
+            </div>
+          </div>
+          <div class="scene" data-scene="3">
+            <div class="scene-in">
+              <svg viewBox="0 0 32 22" aria-hidden="true">
+                <rect x="11" y="1" width="10" height="20" fill="#141310" stroke="#7df0b2" stroke-width="1"/>
+                <rect x="13" y="4" width="6" height="12" fill="#0c1712"/>
+                <rect x="14" y="12" width="1" height="3" fill="#7df0b2"/>
+                <rect x="16" y="9" width="1" height="6" fill="#7df0b2"/>
+                <rect x="18" y="6" width="1" height="9" fill="#ecb83e"/>
+                <rect x="15" y="18" width="2" height="1" fill="#fff4d8"/>
+                <rect x="4" y="6" width="2" height="2" fill="#5fd8e8" class="blink"/>
+                <rect x="26" y="6" width="2" height="2" fill="#5fd8e8" class="blink"/>
+                <rect x="6" y="11" width="2" height="2" fill="#5fd8e8"/>
+                <rect x="24" y="11" width="2" height="2" fill="#5fd8e8"/>
+              </svg>
+              <div class="big-px">04 · DATA TAMPIL DI DASHBOARD</div>
+              <p class="sub">Telemetri dikirim ke server tiap <b>10 detik</b>: kelembaban, status pompa, dan status servo tampil real-time.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flow-bar">
+          <div class="flow-segs" id="flowSegs" role="group" aria-label="Pilih langkah cara kerja">
+            <button type="button" data-step="0" aria-label="Langkah 1: Sensor membaca tanah"><i></i></button>
+            <button type="button" data-step="1" aria-label="Langkah 2: ESP32 memutuskan"><i></i></button>
+            <button type="button" data-step="2" aria-label="Langkah 3: Pompa dan servo menyiram"><i></i></button>
+            <button type="button" data-step="3" aria-label="Langkah 4: Data tampil di dashboard"><i></i></button>
+          </div>
+          <button class="pause-btn" type="button" id="pauseBtn" aria-pressed="false">❚❚ Jeda animasi</button>
+        </div>
+      </div>
+
+      <div class="grid c4 step-cards" id="stepCards" style="width:100%!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important">
         <button class="card step-card" type="button" data-step="0" data-cara-kerja-step="0" aria-pressed="true" aria-current="step">
           <span class="num">01</span>
           <h3>Sensor Membaca Tanah</h3>
@@ -320,7 +444,7 @@
         </button>
       </div>
 
-      <div class="stats" aria-label="Statistik sistem Plantech">
+      <div class="stats" style="width:100%!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important" aria-label="Statistik sistem Plantech">
         <div class="stat"><div class="v">5 dtk</div><div class="l">Baca Sensor</div></div>
         <div class="stat"><div class="v">10 dtk</div><div class="l">Data Masuk Server</div></div>
         <div class="stat"><div class="v">40% / 60%</div><div class="l">Ambang Default</div></div>
