@@ -297,37 +297,6 @@
         <span class="sec-tag">[ ALUR SISTEM ]</span>
         <h2>Cara Kerja</h2>
         <p style="text-align:center;margin-left:auto;margin-right:auto;max-width:640px">Empat langkah yang berputar terus, dari tanah sampai layar HP kamu. Klik kartunya untuk melompat ke langkah tertentu.</p>
-      </header>
-
-            <div id="cara-kerja-3d" style="background:#050807;border:3px solid #141310;border-radius:18px;box-shadow:8px 8px 0 rgba(0,0,0,.8);overflow:hidden;margin-bottom:26px;color:#fff4d8">
-                <div data-cara-kerja-canvas-wrap class="relative h-[340px] w-full md:h-[500px]">
-                    <canvas data-cara-kerja-canvas class="hidden h-full w-full touch-none" role="img"
-                        aria-label="Ilustrasi 3D alur kerja Plantech: sensor membaca kelembaban tanah, ESP32 memutuskan untuk menyiram, pompa dan kepala penyiram berservo menyiram tanaman, lalu data tampil di dashboard. Seret untuk memutar tampilan, dan gunakan empat kartu langkah di bawah untuk memilih langkah."></canvas>
-
-                    {{-- Blok statis: tampil sebelum WebGL siap dan bila WebGL tidak tersedia --}}
-                    <div data-cara-kerja-fallback class="flex h-full flex-col items-center justify-center gap-6 px-6 py-8">
-                        <svg class="h-16 w-16 " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
-                            <path d="M12 21v-8" />
-                            <path d="M12 13c0-3 2.5-5 6-5 0 3.5-2 6-6 5Z" />
-                            <path d="M12 11c0-2.8-2.2-4.6-5.5-4.7C6.6 9.4 8.6 11.6 12 11Z" />
-                            <path d="M4 21h16" />
-                        </svg>
-                        <ol class="grid max-w-3xl grid-cols-1 gap-x-8 gap-y-2 text-left sm:grid-cols-2">
-                            <li style="font-size:13px;line-height:1.7"><strong>Langkah 1 — Sensor membaca tanah.</strong> Sensor kapasitif membaca kadar air tanah.</li>
-                            <li style="font-size:13px;line-height:1.7"><strong>Langkah 2 — ESP32 memutuskan.</strong> ESP32 membandingkan nilai dengan ambang bawah dan atas.</li>
-                            <li style="font-size:13px;line-height:1.7"><strong>Langkah 3 — Pompa + servo menyiram.</strong> Pompa menyala dan kepala berservo berputar.</li>
-                            <li style="font-size:13px;line-height:1.7"><strong>Langkah 4 — Data tampil di dashboard.</strong> Telemetri tampil sebagai grafik kelembaban.</li>
-                        </ol>
-                    </div>
-                </div>
-
-                <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-top:2px dashed rgba(255,244,216,.3);padding:18px 22px">
-                    <p data-cara-kerja-caption aria-live="polite" style="font-size:13px;line-height:1.7">Langkah 1 — Sensor Membaca Tanah. Sensor kelembaban kapasitif membaca kadar air tanah, lalu nilainya diteruskan ke ESP32.</p>
-                    <x-button variant="primary" size="sm" class="hidden shrink-0" data-cara-kerja-toggle aria-pressed="false" hidden>Jeda animasi</x-button>
-                </div>
-                <p style="padding:0 22px 18px;font-size:11px;opacity:.65">Ilustrasi alur kerja, bukan skala sebenarnya</p>
-            </div>
-
       <div class="grid c4 step-cards" id="stepCards">
         <button class="card step-card" type="button" data-step="0" data-cara-kerja-step="0" aria-pressed="true" aria-current="step">
           <span class="num">01</span>
@@ -350,7 +319,6 @@
           <p>Telemetri masuk server tiap 10 detik dan tampil real-time.</p>
         </button>
       </div>
-      <p class="flow-note">Ilustrasi alur kerja, bukan skala sebenarnya</p>
 
       <div class="stats" aria-label="Statistik sistem Plantech">
         <div class="stat"><div class="v">5 dtk</div><div class="l">Baca Sensor</div></div>
@@ -461,5 +429,4 @@
   </section>
 
     @vite(['resources/css/landing-retro.css', 'resources/js/landing-retro.js'])
-    @vite('resources/js/cara-kerja-3d.js')
 @endsection
