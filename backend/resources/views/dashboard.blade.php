@@ -3,7 +3,56 @@
 @section('title', 'Dashboard — Plantech')
 
 @section('content')
-<div class="section-bone">
+<style>
+.rp-dash{background:#141511;background-image:radial-gradient(#2b2d26 1.5px,transparent 1.5px);background-size:22px 22px;color:#f5f1e3;font-family:'Space Mono',monospace}
+.rp-dash aside nav,.rp-dash aside>div{background:#1d1f1a!important;border:3px solid #000!important;border-radius:16px!important;box-shadow:6px 6px 0 #000;color:#f5f1e3}
+.rp-dash aside h3{color:#f5f1e3;font-family:'Press Start 2P',monospace;font-size:13px}
+.rp-dash .nav-pill-item{color:#f5f1e3;border:2px solid transparent;border-radius:10px;min-height:48px;display:flex;align-items:center}
+.rp-dash .nav-pill-item.active{background:#000;color:#35d99a;border-color:#000}
+.rp-dash .nav-pill-item:hover{border-color:#f5f1e3}
+.rp-console{background:#e9c25c;border:3px solid #000;border-radius:28px;box-shadow:10px 10px 0 #000;padding:22px;max-width:760px;margin:0 auto}
+.rp-console-top{display:flex;justify-content:space-between;align-items:center;color:#141310;font-family:'Press Start 2P',monospace;font-size:11px;letter-spacing:2px;margin-bottom:14px}
+.rp-tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.rp-tab{min-height:48px;display:flex;align-items:center;justify-content:center;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;background:#fff3c4;color:#141310;font-family:'Press Start 2P',monospace;font-size:11px;text-decoration:none}
+.rp-tab.active{background:#11161b;color:#35d99a}
+.rp-oled{background:#11161b;border:4px solid #000;border-radius:20px;padding:20px;color:#f5f7fa;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:6px 6px}
+.rp-oled-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.rp-device-name{color:#35d99a;font-family:'Press Start 2P',monospace;font-size:13px}
+.rp-online{display:inline-flex;align-items:center;gap:8px;background:#000;border:2px solid #35d99a;color:#35d99a;border-radius:999px;padding:6px 14px;font-family:'Press Start 2P',monospace;font-size:10px}
+.rp-online.off{border-color:#8a8f98;color:#8a8f98}
+.rp-dot{width:10px;height:10px;border-radius:50%;background:#35d99a;box-shadow:0 0 10px #35d99a}
+.rp-online.off .rp-dot{background:#8a8f98;box-shadow:none}
+.rp-face{text-align:center;font-family:'Press Start 2P',monospace;font-size:64px;line-height:1.25;padding:26px 0 8px;color:#fff;text-shadow:0 0 18px rgba(53,217,154,.45);animation:rp-blink 4.6s infinite}
+@keyframes rp-blink{0%,92%,100%{opacity:1}95%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.rp-face{animation:none}}
+.rp-status-line{text-align:center;color:#29c7e8;font-family:'Press Start 2P',monospace;font-size:12px;margin-bottom:14px}
+.rp-moisture-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.rp-moisture{font-family:'Press Start 2P',monospace;font-size:52px;color:#35d99a;line-height:1}
+.rp-moisture-label{font-size:11px;letter-spacing:3px;color:#9aa3ad;text-transform:uppercase}
+.rp-led{display:flex;gap:4px;margin:16px 0 8px}
+.rp-led span{flex:1;height:16px;border-radius:4px;background:#262c33}
+.rp-led span.on{background:#35d99a;box-shadow:0 0 8px rgba(53,217,154,.7)}
+.rp-led span.on.dry{background:#ffc21c;box-shadow:0 0 8px rgba(255,194,28,.7)}
+.rp-led span.on.wet{background:#29c7e8;box-shadow:0 0 8px rgba(41,199,232,.7)}
+.rp-thresholds{display:flex;justify-content:space-between;font-size:12px;color:#9aa3ad;flex-wrap:wrap;gap:8px}
+.rp-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media (max-width:560px){.rp-cards{grid-template-columns:1fr}.rp-face{font-size:44px}.rp-moisture{font-size:40px}}
+.rp-card{background:#11161b;border:3px solid #000;border-radius:16px;box-shadow:5px 5px 0 #000;padding:18px;color:#f5f7fa}
+.rp-card h3{font-family:'Press Start 2P',monospace;font-size:12px;margin-bottom:10px}
+.rp-card .rp-state{font-size:14px;color:#9aa3ad;margin-bottom:14px}
+.rp-btn{width:100%;min-height:52px;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;font-family:'Press Start 2P',monospace;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.rp-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.rp-btn:disabled{opacity:.5;cursor:not-allowed}
+.rp-btn-pump{background:#ff4d6d;color:#fff}
+.rp-btn-stop{background:#262c33;color:#f5f7fa}
+.rp-btn-link{background:#fff3c4;color:#141310}
+.rp-alert{margin-top:14px;padding:14px;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;background:#fff3c4;color:#141310;font-size:14px;text-align:center}
+.rp-navlinks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+@media (max-width:560px){.rp-navlinks{grid-template-columns:1fr}}
+.rp-footer{display:flex;justify-content:space-between;color:#141310;font-family:'Press Start 2P',monospace;font-size:10px;margin-top:16px}
+</style>
+
+<div class="rp-dash">
     <div class="container-main">
         {{-- Sidebar Navigation --}}
         <div class="flex flex-col lg:flex-row gap-6 pt-8 lg:pt-10">
@@ -112,226 +161,119 @@
         </div>
     </div>
 
-    {{-- Content --}}
-    <div x-show="!loading" class="space-y-8">
-        {{-- Device Header --}}
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-            <div>
-                <h2 class="font-serif text-heading tracking-[-0.012em]">{{ $device->nama_perangkat }}</h2>
-                <p class="text-body text-pewter">{{ $device->lokasi ?? 'Lokasi tidak disetel' }}</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-3">
-                <span class="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-pill)] text-body-sm font-medium"
-                    :class="device.is_online ? 'bg-vivid-lime text-charcoal' : 'bg-ash-gray text-pewter'">
-                    <span class="w-2.5 h-2.5 rounded-full" :class="device.is_online ? 'bg-forest-ink' : 'bg-pewter'"></span>
-                    <span x-text="device.is_online ? 'Online' : 'Offline'"></span>
+    {{-- Content: konsol Retro Pixel OLED, data & aksi asli dipertahankan --}}
+    <div x-show="!loading" class="rp-console">
+        <div class="rp-console-top"><span>PLANTECH PET</span><span>v1.0 • OLED EDITION</span></div>
+
+        <nav class="rp-tabs" aria-label="Tab dashboard">
+            <a href="{{ route('dashboard') }}" class="rp-tab active" aria-current="page">[MONITOR]</a>
+            <a href="{{ route('riwayat') }}?device_id={{ $device->id_device }}" class="rp-tab">[RIWAYAT]</a>
+            <a href="{{ route('pengaturan') }}?device_id={{ $device->id_device }}" class="rp-tab">[SETELAN]</a>
+        </nav>
+
+        <section class="rp-oled" aria-label="Layar status perangkat">
+            <div class="rp-oled-head">
+                <div>
+                    <p class="rp-device-name">{{ $device->nama_perangkat }}</p>
+                    <p style="color:#9aa3ad;font-size:13px">{{ $device->lokasi ?? 'Lokasi tidak disetel' }}</p>
+                </div>
+                <span class="rp-online" :class="device.is_online ? '' : 'off'">
+                    <span class="rp-dot"></span>
+                    <span x-text="device.is_online ? 'ONLINE' : 'OFFLINE'"></span>
                 </span>
-                <span class="text-body-sm text-charcoal" x-text="formatDateTime(device.last_seen)"></span>
-            </div>
-        </div>
-
-        {{-- Sensor Cards --}}
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            {{-- Moisture Card --}}
-            <x-card variant="sky" class="h-full flex flex-col">
-                <div class="flex flex-col items-center flex-1">
-                    <h3 class="font-serif text-subheading tracking-[-0.012em] mb-4">Kelembaban Tanah</h3>
-                    
-                {{-- Gauge/Progress --}}
-                <div class="relative w-48 h-48 mb-4 flex-shrink-0">
-                    <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-                        {{-- Background circle --}}
-                        <circle cx="50" cy="50" r="45" fill="none" stroke="#efefef" stroke-width="10"></circle>
-                        {{-- Progress circle --}}
-                        <circle cx="50" cy="50" r="45" fill="none" stroke="#07503f" stroke-width="10" stroke-linecap="round"
-                            :style="'stroke-dasharray: ' + (2 * Math.PI * 45) + '; stroke-dashoffset: ' + (2 * Math.PI * 45 * (1 - Math.min(Math.max(device.kelembaban, 0), 100) / 100))"
-                            style="stroke-dasharray: 282.74; stroke-dashoffset: 282.74;">
-                        </circle>
-                    </svg>
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <div class="text-center">
-                            <p class="font-serif text-display text-forest-ink font-medium leading-none" x-text="formatMoisture(device.kelembaban)"></p>
-                        </div>
-                    </div>
-                    <p class="text-body-sm text-charcoal text-center mt-3" x-show="device.kelembaban === null" x-text="'Nyalakan perangkat atau simulator untuk mulai menerima data.'"></p>
-                </div>
-                
-                {{-- Threshold indicators --}}
-                <div class="w-full flex justify-between text-caption text-charcoal mt-4 px-4">
-                    <span x-text="'Bawah: ' + (device.settings?.ambang_bawah ?? 40) + '%'"></span>
-                    <span x-text="'Atas: ' + (device.settings?.ambang_atas ?? 60) + '%'"></span>
-                </div>
-                
-                {{-- Sensor error indicator --}}
-                <div x-show="device.sensor_error" class="w-full mt-3 p-3 bg-red-50 border border-red-200 rounded-[var(--radius-pill)] text-red-700 text-body-sm text-center" role="alert">
-                    <svg class="w-4 h-4 inline mr-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="12" y1="8" x2="12" y2="12"></line>
-                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                    </svg>
-                    Peringatan: Sensor Error (nilai di luar jangkauan 0-100%)
-                </div>
-                
-                <p class="text-caption text-charcoal mt-4" x-text="'Diperbarui: ' + formatDateTime(device.waktu_baca)"></p>
-                </div>
-            </x-card>
-
-            {{-- Pump Status Card --}}
-            <x-card variant="peach" class="h-full flex flex-col">
-                <div class="flex flex-col items-center text-center flex-1">
-                    <h3 class="font-serif text-subheading tracking-[-0.012em] mb-4">Status Pompa</h3>
-                    <div class="w-24 h-24 mb-4 relative flex-shrink-0">
-                        <svg class="w-full h-full" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                            <circle cx="24" cy="24" r="20" fill="none" stroke="#efefef" stroke-width="4"></circle>
-                            <circle cx="24" cy="24" r="20" fill="none" :stroke="device.status_pompa ? '#dc2626' : '#6d6d6d'" stroke-width="4" stroke-linecap="round"
-                                :style="'stroke-dasharray: ' + (2 * Math.PI * 20) + '; stroke-dashoffset: ' + (device.status_pompa ? 0 : (2 * Math.PI * 20))"></circle>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <svg class="w-10 h-10" :class="device.status_pompa ? 'text-red-600' : 'text-pewter'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                            </svg>
-                        </div>
-                    </div>
-                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-pill)] text-body-sm font-medium"
-                        :class="device.status_pompa ? 'bg-red-100 text-red-700' : 'bg-ash-gray text-charcoal'">
-                        <span class="w-2.5 h-2.5 rounded-full" :class="device.status_pompa ? 'bg-red-600' : 'bg-pewter'"></span>
-                        <span x-text="device.status_pompa ? 'Menyala' : 'Mati'"></span>
-                    </span>
-                </div>
-            </x-card>
-
-            {{-- Servo Status Card --}}
-            <x-card variant="sage" class="h-full flex flex-col">
-                <div class="flex flex-col items-center text-center flex-1">
-                    <h3 class="font-serif text-subheading tracking-[-0.012em] mb-4">Status Servo</h3>
-                    <div class="w-24 h-24 mb-4 relative flex-shrink-0">
-                        <svg class="w-full h-full" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                            <circle cx="24" cy="24" r="20" fill="none" stroke="#efefef" stroke-width="4"></circle>
-                            <circle cx="24" cy="24" r="20" fill="none" :stroke="device.status_servo ? '#07503f' : '#6d6d6d'" stroke-width="4" stroke-linecap="round"
-                                :style="'stroke-dasharray: ' + (2 * Math.PI * 20) + '; stroke-dashoffset: ' + (device.status_servo ? 0 : (2 * Math.PI * 20))"></circle>
-                        </svg>
-                        <div class="absolute inset-0 flex items-center justify-center">
-                            <svg class="w-10 h-10" :class="device.status_servo ? 'text-forest-ink' : 'text-pewter'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                                <path d="M23 4v6"></path>
-                                <path d="M1 20h22"></path>
-                                <path d="M3.51 9a6 6 0 0 0 4.99 10.1"></path>
-                                <path d="M18.49 9a6 6 0 0 1-4.99 10.1"></path>
-                            </svg>
-                        </div>
-                    </div>
-                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-[var(--radius-pill)] text-body-sm font-medium"
-                        :class="device.status_servo ? 'bg-vivid-lime text-charcoal' : 'bg-ash-gray text-charcoal'">
-                        <span class="w-2.5 h-2.5 rounded-full" :class="device.status_servo ? 'bg-forest-ink' : 'bg-pewter'"></span>
-                        <span x-text="device.status_servo ? 'Terbuka' : 'Tertutup'"></span>
-                    </span>
-                </div>
-            </x-card>
-        </div>
-
-        {{-- Quick Actions --}}
-        <x-card variant="default" class="p-6 md:p-7">
-            <h3 class="font-serif text-subheading tracking-[-0.012em] mb-5">Aksi Cepat</h3>
-            
-            {{-- Command Status Display --}}
-            <template x-if="pendingCommand">
-                <div class="mb-4 p-4 bg-sky-card border border-moss rounded-[var(--radius-card)]" role="status" aria-live="polite">
-                    <div class="flex items-center gap-3">
-                        <div class="w-8 h-8 border-4 border-forest-ink border-t-transparent rounded-full animate-spin"></div>
-                        <div>
-                            <p class="font-medium text-forest-ink" x-text="pendingCommand.aksi === 'pump_on' ? 'Menyiram...' : 'Mematikan pompa...'"></p>
-                            <p class="text-body-sm text-pewter" x-text="pendingCommand.aksi === 'pump_on' ? 'Perintah siram dikirim, menunggu perangkat' : 'Perintah matikan dikirim, menunggu perangkat'"></p>
-                        </div>
-                    </div>
-                </div>
-            </template>
-
-            {{-- Action Buttons --}}
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" x-show="!pendingCommand && device.is_online">
-                <button 
-                    @click="$dispatch('buka-konfirmasi', { id: 'confirm-siram-' + {{ $device->id_device }}, aksi: 'pump_on' })"
-                    :disabled="sendingCommand"
-                    class="btn-primary h-11 rounded-full inline-flex items-center justify-center gap-2 text-sm font-medium whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
-                    aria-label="Siram sekarang">
-                    <span x-show="!sendingCommand" class="flex items-center justify-center gap-2 h-full">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
-                        </svg>
-                        Siram Sekarang
-                    </span>
-                    <span x-show="sendingCommand" class="flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
-                            <path d="M12 2a10 10 0 0 1 10 10" stroke-opacity="1"></path>
-                        </svg>
-                        Mengirim...
-                    </span>
-                </button>
-                <button 
-                    @click="$dispatch('buka-konfirmasi', { id: 'confirm-siram-' + {{ $device->id_device }}, aksi: 'pump_off' })"
-                    :disabled="sendingCommand"
-                    class="h-11 rounded-full inline-flex items-center justify-center gap-2 text-sm font-medium whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed border border-[#B91C1C] text-[#B91C1C] bg-transparent hover:bg-[#B91C1C] hover:text-white transition-colors"
-                    aria-label="Matikan pompa">
-                    <span x-show="!sendingCommand" class="flex items-center justify-center gap-2 h-full">
-                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                            <rect x="6" y="6" width="12" height="12" rx="2"></rect>
-                        </svg>
-                        Matikan Pompa
-                    </span>
-                    <span x-show="sendingCommand" class="flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
-                            <path d="M12 2a10 10 0 0 1 10 10" stroke-opacity="1"></path>
-                        </svg>
-                        Mengirim...
-                    </span>
-                </button>
             </div>
 
-            <div x-show="!device.is_online && !pendingCommand" class="text-center py-4">
-                <div class="mb-3 p-4 bg-amber-50 border border-amber-200 rounded-[var(--radius-card)] text-amber-800 text-sm flex items-center justify-center gap-2" role="status">
-                    <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <path d="M12 16v-4M12 8h.01"></path>
-                    </svg>
-                    Perangkat offline. Aksi tidak tersedia.
+            <p class="rp-face" aria-hidden="true" x-text="!device.is_online ? '-_-' : (device.status_pompa ? '^▽^' : (device.kelembaban === null ? '•_•' : (device.kelembaban < (device.settings?.ambang_bawah ?? 40) ? 'T_T' : (device.kelembaban > (device.settings?.ambang_atas ?? 60) ? '@_@' : '>_<'))))"></p>
+            <p class="rp-status-line" x-text="!device.is_online ? '> PERANGKAT OFFLINE' : (device.status_pompa ? '> SEDANG MENYIRAM!' : (device.kelembaban === null ? '> MENUNGGU DATA...' : (device.kelembaban < (device.settings?.ambang_bawah ?? 40) ? '> HAUS! BUTUH AIR!' : (device.kelembaban > (device.settings?.ambang_atas ?? 60) ? '> KEBANJIRAN!' : '> TANAMAN SEHAT!'))))"></p>
+
+            <div class="rp-moisture-row">
+                <div>
+                    <p class="rp-moisture-label">Kelembaban Tanah</p>
+                    <p class="rp-moisture" x-text="formatMoisture(device.kelembaban)"></p>
                 </div>
-                <p class="text-caption text-pewter" x-text="'Data terakhir: ' + formatDateTime(device.last_seen)"></p>
+                <p style="color:#9aa3ad;font-size:13px;text-align:right">
+                    <span x-text="'Diperbarui: ' + formatDateTime(device.waktu_baca)"></span><br>
+                    <span x-text="'Terakhir terlihat: ' + formatDateTime(device.last_seen)"></span>
+                </p>
             </div>
 
-            <template x-if="pendingCommand && pendingCommand.status === 'executed'">
-                <div class="mt-3 p-3 bg-green-50 border border-green-200 rounded-[var(--radius-pill)] text-green-700 text-body-sm text-center" role="status">
-                    Perintah berhasil dieksekusi.
-                </div>
-            </template>
-            <template x-if="pendingCommand && pendingCommand.status === 'rejected'">
-                <div class="mt-3 p-3 bg-red-50 border border-red-200 rounded-[var(--radius-pill)] text-red-700 text-body-sm text-center" role="alert">
-                    Perintah ditolak perangkat.
-                </div>
-            </template>
-            <template x-if="pendingCommand && pendingCommand.status === 'expired'">
-                <div class="mt-3 p-3 bg-yellow-50 border border-yellow-200 rounded-[var(--radius-pill)] text-yellow-700 text-body-sm text-center" role="alert">
-                    Perintah kedaluwarsa (perangkat offline > 60 detik).
-                </div>
-            </template>
-        </x-card>
+            <div class="rp-led" aria-hidden="true">
+                <template x-for="i in 20" :key="i">
+                    <span :class="{ 'on': device.kelembaban !== null && i <= Math.round(Math.min(Math.max(device.kelembaban, 0), 100) / 5), 'dry': device.kelembaban !== null && device.kelembaban < (device.settings?.ambang_bawah ?? 40), 'wet': device.kelembaban !== null && device.kelembaban > (device.settings?.ambang_atas ?? 60) }"></span>
+                </template>
+            </div>
+            <div class="rp-thresholds">
+                <span x-text="'MIN: ' + (device.settings?.ambang_bawah ?? 40) + '%'"></span>
+                <span x-text="device.is_online ? 'AUTO: ON' : 'AUTO: -'"></span>
+                <span x-text="'MAX: ' + (device.settings?.ambang_atas ?? 60) + '%'"></span>
+            </div>
 
-        {{-- Navigation Links --}}
-        <div class="mt-6 flex flex-col sm:flex-row gap-3">
-            <a href="{{ route('riwayat') }}?device_id={{ $device->id_device }}" class="btn-secondary flex-1 h-11 flex items-center justify-center gap-2">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M3 3v18h18"></path>
-                    <path d="m19 9-5 5-4-4-3 3"></path>
-                </svg>
-                Lihat Riwayat
-            </a>
-            <a href="{{ route('pengaturan') }}?device_id={{ $device->id_device }}" class="btn-primary flex-1 h-11 flex items-center justify-center gap-2">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <circle cx="12" cy="12" r="3"></circle>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06-.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                </svg>
-                Pengaturan
-            </a>
+            <div x-show="device.sensor_error" class="rp-alert" role="alert">
+                Peringatan: Sensor Error (nilai di luar jangkauan 0-100%)
+            </div>
+            <p x-show="device.kelembaban === null" style="color:#9aa3ad;font-size:13px;text-align:center;margin-top:12px">Nyalakan perangkat atau simulator untuk mulai menerima data.</p>
+        </section>
+
+        <div class="rp-cards">
+            <section class="rp-card" aria-label="Status pompa">
+                <h3>POMPA AIR</h3>
+                <p class="rp-state">STATUS: <span x-text="device.status_pompa ? 'MENYIRAM' : 'MATI'"></span></p>
+                <div x-show="!pendingCommand && device.is_online">
+                    <button type="button"
+                        @click="$dispatch('buka-konfirmasi', { id: 'confirm-siram-' + {{ $device->id_device }}, aksi: 'pump_on' })"
+                        :disabled="sendingCommand"
+                        class="rp-btn rp-btn-pump"
+                        aria-label="Siram sekarang">
+                        <span x-show="!sendingCommand">SIRAM SEKARANG</span>
+                        <span x-show="sendingCommand">MENGIRIM...</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="rp-card" aria-label="Status servo">
+                <h3>SERVO KATUP</h3>
+                <p class="rp-state">STATUS: <span x-text="device.status_servo ? 'TERBUKA' : 'TERTUTUP'"></span></p>
+                <div x-show="!pendingCommand && device.is_online">
+                    <button type="button"
+                        @click="$dispatch('buka-konfirmasi', { id: 'confirm-siram-' + {{ $device->id_device }}, aksi: 'pump_off' })"
+                        :disabled="sendingCommand"
+                        class="rp-btn rp-btn-stop"
+                        aria-label="Matikan pompa">
+                        <span x-show="!sendingCommand">MATIKAN POMPA</span>
+                        <span x-show="sendingCommand">MENGIRIM...</span>
+                    </button>
+                </div>
+            </section>
         </div>
+
+        <template x-if="pendingCommand">
+            <div class="rp-alert" role="status" aria-live="polite">
+                <p x-text="pendingCommand.aksi === 'pump_on' ? 'Menyiram...' : 'Mematikan pompa...'"></p>
+                <p x-text="pendingCommand.aksi === 'pump_on' ? 'Perintah siram dikirim, menunggu perangkat' : 'Perintah matikan dikirim, menunggu perangkat'"></p>
+            </div>
+        </template>
+
+        <div x-show="!device.is_online && !pendingCommand" class="rp-alert" role="status">
+            <p>Perangkat offline. Aksi tidak tersedia.</p>
+            <p x-text="'Data terakhir: ' + formatDateTime(device.last_seen)"></p>
+        </div>
+
+        <template x-if="pendingCommand && pendingCommand.status === 'executed'">
+            <div class="rp-alert" role="status">Perintah berhasil dieksekusi.</div>
+        </template>
+        <template x-if="pendingCommand && pendingCommand.status === 'rejected'">
+            <div class="rp-alert" role="alert">Perintah ditolak perangkat.</div>
+        </template>
+        <template x-if="pendingCommand && pendingCommand.status === 'expired'">
+            <div class="rp-alert" role="alert">Perintah kedaluwarsa (perangkat offline &gt; 60 detik).</div>
+        </template>
+
+        <div class="rp-navlinks">
+            <a href="{{ route('riwayat') }}?device_id={{ $device->id_device }}" class="rp-btn rp-btn-link">LIHAT RIWAYAT</a>
+            <a href="{{ route('pengaturan') }}?device_id={{ $device->id_device }}" class="rp-btn rp-btn-link">PENGATURAN</a>
+        </div>
+
+        <div class="rp-footer"><span>© PLANTECH 2026</span><span>SELECT • START</span></div>
     </div>
 </div>
                     @endforeach
