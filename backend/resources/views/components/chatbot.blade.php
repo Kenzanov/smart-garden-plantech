@@ -1,57 +1,72 @@
 {{-- Asisten Plantech: widget chat (Alpine.js). Endpoint dari data-attribute, CSRF dari <meta>. --}}
 <div x-data="plantechChat" data-endpoint="{{ url('/chatbot') }}"
-     class="fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+     class="fixed bottom-4 right-4 z-[9999] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6" style="z-index:9999">
 
-    <section x-show="open" style="display: none;" aria-label="Asisten Plantech"
-             class="flex max-h-[calc(100vh-8rem)] w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[20px] border border-moss bg-pure-white sm:w-[380px]">
+    <section id="panel-asisten" x-show="open" x-cloak aria-label="Asisten Plantech"
+             class="flex max-h-[calc(100vh-8rem)] flex-col overflow-hidden" style="position:fixed !important;right:16px !important;bottom:165px !important;width:340px !important;max-width:340px !important;box-sizing:border-box !important;z-index:9999 !important;background:#fff4d8;border:3px solid #ecb83e;border-radius:18px;box-shadow:8px 8px 0 rgba(0,0,0,.65);font-family:'Space Mono',monospace">
 
-        <header class="flex items-center justify-between bg-forest-ink px-5 py-4 text-pure-white">
-            <span class="font-medium">Asisten Plantech</span>
-            <button type="button" @click="reset()" class="text-xs text-pure-white/80 hover:underline">Hapus percakapan</button>
+        <header class="flex items-center justify-between gap-3 px-4 py-4" style="background:#141310;color:#7df0b2;border-bottom:3px solid #141310;position:static;box-shadow:none">
+            <span style="font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:1px;white-space:nowrap">ASISTEN PLANTECH</span>
+            <button type="button" @click="reset()" class="text-xs hover:underline" style="color:#fff4d8;white-space:nowrap">Hapus percakapan</button>
         </header>
 
-        <div x-ref="list" class="min-h-0 flex-1 space-y-3 overflow-y-auto bg-bone p-4">
-            <p x-show="messages.length === 0" class="max-w-[85%] rounded-[16px] rounded-tl-[6px] border border-[#e0d3ac] bg-pure-white px-4 py-3 text-sm text-charcoal">
+        <div x-ref="list" class="min-h-0 flex-1 space-y-3 overflow-y-auto p-4" style="background:#141511;background-image:radial-gradient(circle,rgba(255,244,216,.08) 1.2px,transparent 1.3px);background-size:20px 20px">
+            <p x-show="messages.length === 0" class="max-w-[85%] px-4 py-3 text-sm" style="background:#fff4d8;color:#141310;border:3px solid #141310;border-radius:14px;border-top-left-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.6)">
                 Halo! Tanyakan apa saja tentang Plantech atau perawatan tanaman.
             </p>
 
             <template x-for="m in messages" :key="m.id">
                 <div class="flex" :class="m.type === 'user' ? 'justify-end' : 'justify-start'">
-                    <div class="max-w-[85%] whitespace-pre-line break-words rounded-[16px] px-4 py-3 text-sm"
+                    <div class="max-w-[85%] whitespace-pre-line break-words px-4 py-3 text-sm" :style="m.type === 'user' ? 'background:#7df0b2;border:3px solid #141310;border-radius:14px;border-top-right-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.6)' : (m.type === 'error' ? 'background:#ffb3ab;border:3px solid #141310;border-radius:14px;border-top-left-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.6)' : 'background:#fff4d8;border:3px solid #141310;border-radius:14px;border-top-left-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.6)')"
                          :class="{
-                             'bg-forest-ink text-pure-white': m.type === 'user',
-                             'rounded-tl-[6px] border border-[#e0d3ac] bg-pure-white text-charcoal': m.type === 'assistant',
-                             'rounded-tl-[6px] bg-peach-card text-charcoal': m.type === 'error'
+                             'text-[#141310]': m.type === 'user',
+                             'text-[#141310]': m.type === 'assistant',
+                             'text-[#141310]': m.type === 'error'
                          }"
-                         x-text="m.content"></div>
+                         x-text="m.content" style="color:#141310"></div>
                 </div>
             </template>
 
-            <div x-show="loading" class="text-caption text-pewter">Asisten sedang mengetik…</div>
+            <div x-show="loading" class="text-xs" style="color:#7df0b2">Asisten sedang mengetik…</div>
         </div>
 
-        <div x-show="messages.length === 0" class="flex flex-wrap gap-2 bg-bone px-4 pb-3">
+        <div x-show="messages.length === 0" class="flex flex-wrap gap-2 px-4 pb-3 pt-1" style="background:#141511">
             @foreach (['Bagaimana kondisi tanamanku?', 'Cara mengubah ambang kelembaban', 'Kenapa pompa belum menyala?'] as $saran)
                 <button type="button" @click="kirimSaran($el.textContent.trim())"
-                        class="rounded-full border border-forest-ink bg-transparent px-3 py-1.5 text-sm text-forest-ink transition-colors hover:bg-forest-ink hover:text-pure-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-ink">{{ $saran }}</button>
+                        class="px-3 py-1.5 text-sm" style="background:#ecb83e;color:#141310;border:3px solid #141310;border-radius:999px;box-shadow:3px 3px 0 rgba(0,0,0,.65);font-weight:700">{{ $saran }}</button>
             @endforeach
         </div>
 
-        <form @submit.prevent="kirim()" class="flex items-center gap-2 border-t border-moss bg-pure-white p-3">
+        <form @submit.prevent="kirim()" class="flex items-center gap-2 p-3" style="background:#141511;border-top:3px solid #141310">
             <input type="text" x-model="input" maxlength="500" autocomplete="off"
                    placeholder="Ketik pesan…" aria-label="Pesan untuk asisten"
-                   class="h-10 min-w-0 flex-1 rounded-full border border-moss bg-pure-white px-4 text-body-sm text-charcoal placeholder:text-pewter focus:outline-none focus:ring-2 focus:ring-forest-ink">
+                   class="h-11 min-w-0 flex-1 px-4 text-sm" style="background:#fff4d8;color:#141310;border:3px solid #141310;border-radius:12px;box-shadow:3px 3px 0 rgba(0,0,0,.35);position:static">
             <button type="submit" :disabled="loading || !input.trim()"
-                    class="btn-primary h-10 rounded-full px-5 text-sm font-medium hover:bg-[#0b6750] disabled:cursor-not-allowed disabled:opacity-50">Kirim</button>
+                    class="h-11 px-5 text-sm disabled:cursor-not-allowed disabled:opacity-50" style="background:#141310;color:#7df0b2;border:3px solid #141310;border-radius:12px;box-shadow:3px 3px 0 rgba(0,0,0,.65);font-family:'Press Start 2P',monospace;font-size:10px">Kirim</button>
         </form>
     </section>
 
-    <button type="button" @click="open = !open" :aria-expanded="open"
-            class="flex items-center gap-2 btn text-forest-ink border border-moss bg-pure-white">
-        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12Z"/>
-        </svg>
-        <span x-text="open ? 'Tutup' : 'Asisten Plantech'"></span>
+    <style>
+        .ayam-asisten { animation: ayam-jalan 16s ease-in-out infinite; will-change: transform; }
+        .ayam-asisten img { image-rendering: pixelated; filter: drop-shadow(3px 4px 0 rgba(0,0,0,.45)); animation: ayam-balik 16s ease-in-out infinite; }
+        @keyframes ayam-balik {
+            0%, 42% { transform: scaleX(-1); }
+            50%, 92% { transform: scaleX(1); }
+            100% { transform: scaleX(-1); }
+        }
+        @keyframes ayam-jalan {
+            0% { transform: translateX(0); }
+            42% { transform: translateX(-72vw); }
+            50% { transform: translateX(-72vw); }
+            92% { transform: translateX(0); }
+            100% { transform: translateX(0); }
+        }
+        @media (prefers-reduced-motion: reduce) { .ayam-asisten, .ayam-asisten img { animation: none; } }
+    </style>
+    <button type="button" @click="open = !open" :aria-expanded="open" aria-label="Asisten Plantech"
+            class="ayam-asisten cursor-pointer border-0 bg-transparent p-0" style="display:flex;flex-direction:column;align-items:center;gap:2px;width:150px;background:transparent">
+        <img src="{{ asset('images/ayam-zombie.gif') }}" alt="" width="104" height="113" draggable="false" style="display:block;width:104px;height:113px;max-width:none">
+        <span x-text="open ? 'TUTUP' : 'ASISTEN PLANTECH'" style="order:-1;background:#ecb83e;color:#141310;border:3px solid #141310;border-radius:999px;padding:5px 10px;font-family:'Press Start 2P',monospace;font-size:8px;letter-spacing:.5px;box-shadow:3px 3px 0 rgba(0,0,0,.65);white-space:nowrap"></span>
     </button>
 </div>
 
