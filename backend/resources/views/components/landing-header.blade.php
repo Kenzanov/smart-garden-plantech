@@ -6,10 +6,10 @@
       <span><b>plantech</b><small>SMART GARDEN</small></span>
     </a>
     <nav class="main" aria-label="Navigasi utama">
-      <a href="#game">Game</a>
-      <a href="#fitur">Fitur</a>
-      <a href="#cara-kerja">Cara Kerja</a>
-      <a href="#tentang">Tentang</a>
+      <a href="{{ route('home') }}#game">Game</a>
+      <a href="{{ route('home') }}#fitur">Fitur</a>
+      <a href="{{ route('home') }}#cara-kerja">Cara Kerja</a>
+      <a href="{{ route('home') }}#tentang">Tentang</a>
     </nav>
     <div class="head-actions">
       @auth
@@ -20,6 +20,10 @@
             <button class="btn ghost small" type="submit" id="logoutBtn">Keluar</button>
         </form>
       @endauth
+      @guest
+        <a class="btn ghost small" href="{{ route('login') }}">Masuk</a>
+        <a class="btn primary small" href="{{ route('register') }}">Daftar</a>
+      @endguest
     </div>
   </div>
 </header>
