@@ -1,424 +1,152 @@
 @extends('layouts.app')
-
 @section('title', 'Pengaturan — Plantech')
-
 @section('content')
-<div class="section-bone">
-    <div class="container-main">
-        {{-- Sidebar Navigation --}}
-        <div class="flex flex-col lg:flex-row gap-6 pt-8 lg:pt-10">
-            {{-- Sidebar --}}
-            <aside class="lg:w-64 flex-shrink-0 sticky top-[8rem]">
-                <nav class="bg-pure-white rounded-[var(--radius-card)] border border-moss p-4" aria-label="Navigasi dashboard">
-                    <ul class="space-y-2">
-                        <li>
-                            <a href="{{ route('dashboard') }}" class="nav-pill-item block">
-                                <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-                                </svg>
-                                Dashboard
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('riwayat') }}" class="nav-pill-item block">
-                                <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M3 3v18h18"></path>
-                                    <path d="m19 9-5 5-4-4-3 3"></path>
-                                </svg>
-                                Riwayat
-                            </a>
-                        </li>
-                        <li>
-                            <a href="{{ route('pengaturan') }}" class="nav-pill-item active block" aria-current="page">
-                                <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="3"></circle>
-                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06-.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                                </svg>
-                                Pengaturan
-                            </a>
-                        </li>
-                        @if (Auth::user()->isAdmin())
-                            <li>
-                                <a href="{{ route('admin.kelola') }}" class="nav-pill-item block">
-                                    <svg class="w-5 h-5 inline mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                    </svg>
-                                    Kelola
-                                </a>
-                            </li>
-                        @endif
-                    </ul>
-                </nav>
+<style>
+.rp-dev-wrap{padding:10.5rem 16px 5rem;font-family:'Space Mono',monospace;color:#141310}
+.rp-dev{position:relative;width:min(600px,100%);margin:0 auto;background:linear-gradient(168deg,#f6cd63,#ecb83e 46%,#d99f27 118%);border:3px solid #141310;border-radius:30px;box-shadow:12px 14px 0 rgba(0,0,0,.85),inset 0 2px 0 rgba(255,255,255,.45);padding:26px clamp(16px,4.5vw,30px) 20px}
+.rp-vents{position:absolute;top:16px;display:flex;gap:5px}.rp-vents.left{left:22px}.rp-vents.right{right:22px}
+.rp-vents i{width:5px;height:16px;border-radius:3px;background:rgba(20,19,16,.55);transform:rotate(24deg)}
+.rp-micro{text-align:center;font-size:10px;font-weight:700;letter-spacing:.34em;color:rgba(20,19,16,.62);margin:2px 0 18px}
+.rp-head{display:flex;align-items:center;gap:14px}
+.rp-logo{width:56px;height:56px;display:grid;place-items:center;background:#141310;border-radius:14px;box-shadow:4px 4px 0 #141310;color:#7df0b2;font-family:'Press Start 2P',monospace;font-size:26px}
+.rp-head h1{margin:0;font-family:'Press Start 2P',monospace;font-size:clamp(15px,4.4vw,20px);line-height:1.35}
+.rp-head p{margin:5px 0 0;font-size:11px;font-weight:700;letter-spacing:.22em;color:rgba(20,19,16,.66)}
+.rp-badge{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:#141310;color:#fff4d8;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:700;letter-spacing:.18em;box-shadow:4px 4px 0 #141310}
+.rp-badge i{width:9px;height:9px;border-radius:50%;background:#7df0b2;box-shadow:0 0 9px #7df0b2}
+.rp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 20px}
+.rp-tab{min-height:48px;display:flex;align-items:center;justify-content:center;border:2px solid #141310;border-radius:13px;background:#fff4d8;box-shadow:4px 4px 0 #141310;font-family:'Press Start 2P',monospace;font-size:clamp(9px,2.8vw,11px);color:#141310;text-decoration:none}
+.rp-tab.active{background:#141310;color:#7df0b2}
+.rp-card{background:#fff4d8;border:2px solid #141310;border-radius:16px;box-shadow:5px 5px 0 #141310;padding:18px}
+.rp-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.rp-card-title{font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.6}
+.rp-value{background:#141310;color:#7df0b2;border-radius:9px;padding:5px 10px;font-weight:700;font-size:13px;box-shadow:3px 3px 0 rgba(20,19,16,.35)}
+.rp-set-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:4px 0 16px;border-bottom:2px dashed rgba(20,19,16,.22)}
+.rp-lbl{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;line-height:1.5}
+.rp-sub{font-size:11px;color:rgba(20,19,16,.58);margin-top:3px;line-height:1.5}
+.rp-switch{flex:0 0 auto;width:74px;height:44px;border:2px solid #141310;border-radius:999px;background:#e8d9ae;box-shadow:4px 4px 0 #141310;position:relative;cursor:pointer;padding:0}
+.rp-switch::after{content:"";position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:#fff4d8;border:2px solid #141310;transition:left .16s}
+.rp-switch[aria-checked="true"]{background:#2fbf71}.rp-switch[aria-checked="true"]::after{left:34px;background:#7df0b2}
+.rp-slider{padding:16px 0 4px}
+.rp-slider input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:pointer}
+.rp-slider input[type=range]::-webkit-slider-runnable-track{height:20px;border:2px solid #141310;border-radius:10px;background:linear-gradient(90deg,#2fbf71 var(--fill,50%),#e8d9ae var(--fill,50%))}
+.rp-slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-7px;border-radius:9px;background:#ecb83e;border:3px solid #141310;box-shadow:3px 3px 0 #141310}
+.rp-slider input[type=range]::-moz-range-track{height:16px;border:2px solid #141310;border-radius:10px;background:#e8d9ae}
+.rp-slider input[type=range]::-moz-range-progress{height:16px;border-radius:10px;background:#2fbf71}
+.rp-slider input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:8px;background:#ecb83e;border:3px solid #141310}
+.rp-scale{display:flex;justify-content:space-between;font-size:10px;font-weight:700;letter-spacing:.16em;color:rgba(20,19,16,.55)}
+.rp-note{margin-top:16px;background:#141310;color:#fff4d8;border-radius:12px;padding:12px 14px;font-size:11px;letter-spacing:.08em;line-height:1.7;text-transform:uppercase}
+.rp-note b{color:#ffb340}
+.rp-num-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.rp-num{width:100%;min-height:50px;background:#fff;border:2px solid #141310;border-radius:11px;box-shadow:3px 3px 0 #141310;padding:10px 12px;font-family:'Space Mono',monospace;font-weight:700;font-size:16px}
+.rp-select{width:100%;min-height:50px;background:#fff;border:2px solid #141310;border-radius:11px;box-shadow:3px 3px 0 #141310;padding:10px 12px;font-family:'Space Mono',monospace;font-weight:700;margin-bottom:16px}
+.rp-save{width:100%;margin-top:18px;min-height:56px;background:#141310;color:#7df0b2;border:2px solid #141310;border-radius:13px;box-shadow:5px 5px 0 #141310;font-family:'Press Start 2P',monospace;font-size:11px;cursor:pointer}
+.rp-msg{min-height:20px;margin-top:12px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#146c3c}
+.rp-err{color:#c0392b;font-size:12px;font-weight:700;margin:6px 0 0}
+.rp-foot{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding-top:16px;border-top:2px dashed rgba(20,19,16,.3);font-size:11px;font-weight:700;letter-spacing:.2em;color:rgba(20,19,16,.68)}
+@media(max-width:640px){.rp-dev-wrap{padding-top:9rem}.rp-num-grid{grid-template-columns:1fr}.rp-logo{width:48px;height:48px}}
+.rp-dev-wrap{display:block!important;width:100%!important}
+.rp-dev{margin-left:auto!important;margin-right:auto!important;float:none!important}
+.rp-dev input,.rp-dev select{position:static!important;transform:none!important}
+.rp-foot{background:transparent!important;box-shadow:none!important}
+.rp-head{position:static!important}
+.rp-card-head{position:static!important;background:transparent!important}
+.rp-num-grid>div{min-width:0}
+</style>
+<div class="rp-dev-wrap"><main class="rp-dev">
+  <div class="rp-vents left" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="rp-vents right" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="rp-micro">SMART GARDEN CONSOLE</div>
+  <header class="rp-head" style="position:static!important;background:transparent!important;box-shadow:none!important;border:none!important">
+    <div class="rp-logo" aria-hidden="true">P</div>
+    <div><h1>PLANTECH PET</h1><p>v1.0 • OLED EDITION</p></div>
+    <span class="rp-badge"><i></i>ONLINE</span>
+  </header>
+  <nav class="rp-tabs" aria-label="Menu dashboard">
+    <a class="rp-tab" href="{{ route('dashboard') }}">MONITOR</a>
+    <a class="rp-tab" href="{{ route('riwayat') }}">RIWAYAT</a>
+    <a class="rp-tab active" href="{{ route('pengaturan') }}" aria-current="page">SETELAN</a>
+  </nav>
 
-                {{-- Device Selector --}}
-                @if ($devices->count() > 0)
-                    <div class="mt-4 bg-pure-white rounded-[var(--radius-card)] border border-moss p-4">
-                        <h3 class="font-serif text-subheading tracking-[-0.012em] mb-3">Pilih Perangkat</h3>
-                        <div class="relative">
-                            <select id="device-filter" class="input pr-10 appearance-none" onchange="changeDevice()">
-                                <option value="">-- Pilih Perangkat --</option>
-                                @foreach ($devices as $device)
-                                    <option value="{{ $device->id_device }}" {{ $selectedDeviceId == $device->id_device ? 'selected' : '' }}>
-                                        {{ $device->nama_perangkat }}
-                                    </option>
-                                @endforeach
-                            </select>
-                            <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-pewter pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <polyline points="6 9 12 15 18 9"></polyline>
-                            </svg>
-                        </div>
-                    </div>
-                @endif
-            </aside>
+  <section class="rp-card">
+    <div class="rp-card-head"><span class="rp-card-title">KONFIGURASI SISTEM</span><span class="rp-value">v1.0</span></div>
 
-            {{-- Main Content --}}
-            <main class="flex-1 min-w-0">
-                @if (session('success'))
-                    <div class="mb-6 p-4 bg-sage-card border border-moss rounded-[var(--radius-card)] text-forest-ink" role="alert">
-                        {{ session('success') }}
-                    </div>
-                @endif
+    @if ($devices->count() > 0)
+      <label class="rp-lbl" for="device-filter">Perangkat</label>
+      <select id="device-filter" class="rp-select" onchange="changeDevice()">
+        <option value="">-- Pilih Perangkat --</option>
+        @foreach ($devices as $deviceOption)
+          <option value="{{ $deviceOption->id_device }}" {{ $selectedDeviceId == $deviceOption->id_device ? 'selected' : '' }}>{{ $deviceOption->nama_perangkat }}</option>
+        @endforeach
+      </select>
+    @endif
 
-                @if ($devices->isEmpty())
-                    <x-card variant="default" class="text-center py-16">
-                        <svg class="w-16 h-16 mx-auto text-pewter mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                        </svg>
-                        <h2 class="font-serif text-heading tracking-[-0.012em] mb-2">Belum Ada Perangkat</h2>
-                        <p class="text-body text-pewter mb-6">Belum ada perangkat yang terhubung ke akunmu. Hubungi admin untuk menambahkan perangkat.</p>
-                        @if (Auth::user()->isAdmin())
-                            <a href="{{ route('admin.kelola') }}" class="btn-primary">Kelola Perangkat</a>
-                        @endif
-                    </x-card>
-                @elseif ($selectedDeviceId && $device)
-                    <form method="POST" action="{{ route('pengaturan.update', $device->id_device) }}" class="space-y-6" novalidate>
-                        @csrf
-                        @method('POST')
+    @if (session('success'))<p class="rp-msg" role="alert">{{ session('success') }}</p>@endif
 
-                        {{-- Device Info --}}
-                        <x-card variant="default" class="p-6 md:p-7">
-                            <div class="flex items-center gap-4 mb-4">
-                                <div class="w-14 h-14 rounded-[var(--radius-card)] bg-sky-card flex items-center justify-center flex-shrink-0">
-                                    <svg class="w-8 h-8 text-forest-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h3 class="font-serif text-heading-sm tracking-[-0.012em]">{{ $device->nama_perangkat }}</h3>
-                                    <p class="text-body-sm text-pewter">{{ $device->lokasi ?? 'Lokasi tidak disetel' }}</p>
-                                </div>
-                            </div>
-                        </x-card>
-
-                        {{-- Threshold Settings --}}
-                        <x-card variant="default" class="p-6 md:p-7">
-                            <h3 class="font-serif text-subheading tracking-[-0.012em] mb-6">Ambang Kelembaban</h3>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                                {{-- Ambang Bawah --}}
-                                <div>
-                                    <label for="ambang_bawah" class="block text-body-sm font-medium text-charcoal mb-2">
-                                        Ambang Bawah <span class="text-pewter font-normal">(%)</span>
-                                    </label>
-                                    <input 
-                                        type="number" 
-                                        id="ambang_bawah" 
-                                        name="ambang_bawah" 
-                                        value="{{ old('ambang_bawah', $settings->ambang_bawah ?? 40) }}" 
-                                        min="0" 
-                                        max="99" 
-                                        class="input h-11"
-                                        required
-                                        aria-describedby="ambang_bawah_help"
-                                    >
-                                    <p id="ambang_bawah_help" class="text-caption text-pewter mt-1.5">Pompa akan menyala bila kelembaban turun di bawah nilai ini.</p>
-                                    @error('ambang_bawah')
-                                        <p class="text-caption text-red-600 mt-1.5" role="alert">{{ $message }}</p>
-                                    @enderror
-                                </div>
-
-                                {{-- Ambang Atas --}}
-                                <div>
-                                    <label for="ambang_atas" class="block text-body-sm font-medium text-charcoal mb-2">
-                                        Ambang Atas <span class="text-pewter font-normal">(%)</span>
-                                    </label>
-                                    <input 
-                                        type="number" 
-                                        id="ambang_atas" 
-                                        name="ambang_atas" 
-                                        value="{{ old('ambang_atas', $settings->ambang_atas ?? 60) }}" 
-                                        min="1" 
-                                        max="100" 
-                                        class="input h-11"
-                                        required
-                                        aria-describedby="ambang_atas_help"
-                                    >
-                                    <p id="ambang_atas_help" class="text-caption text-pewter mt-1.5">Pompa akan mati bila kelembaban naik di atas nilai ini.</p>
-                                    @error('ambang_atas')
-                                        <p class="text-caption text-red-600 mt-1.5" role="alert">{{ $message }}</p>
-                                    @enderror
-                                </div>
-                            </div>
-
-                            {{-- Visual threshold indicator --}}
-                            <div class="mb-6 p-4 bg-bone rounded-[var(--radius-card)] border border-moss">
-                                <div class="flex items-center justify-between text-caption text-pewter mb-2">
-                                    <span>0%</span>
-                                    <span>100%</span>
-                                </div>
-                                <div class="relative h-6 bg-ash-gray rounded-[var(--radius-pill)] overflow-hidden">
-                                    {{-- Dry zone --}}
-                                    <div class="absolute top-0 bottom-0 bg-red-100" style="width: {{ old('ambang_bawah', $settings->ambang_bawah ?? 40) }}%; left: 0;"></div>
-                                    {{-- Optimal zone --}}
-                                    <div class="absolute top-0 bottom-0 bg-vivid-lime/30" 
-                                        style="left: {{ old('ambang_bawah', $settings->ambang_bawah ?? 40) }}%; width: {{ (old('ambang_atas', $settings->ambang_atas ?? 60) - old('ambang_bawah', $settings->ambang_bawah ?? 40)) }}%;"></div>
-                                    {{-- Wet zone --}}
-                                    <div class="absolute top-0 bottom-0 bg-blue-100" 
-                                        style="left: {{ old('ambang_atas', $settings->ambang_atas ?? 60) }}%; right: 0;"></div>
-                                    {{-- Threshold markers --}}
-                                    <div class="absolute top-0 bottom-0 w-px bg-forest-ink" 
-                                        style="left: {{ old('ambang_bawah', $settings->ambang_bawah ?? 40) }}%;" 
-                                        id="marker-bawah"></div>
-                                    <div class="absolute top-0 bottom-0 w-px bg-red-600" 
-                                        style="left: {{ old('ambang_atas', $settings->ambang_atas ?? 60) }}%;" 
-                                        id="marker-atas"></div>
-                                </div>
-                                <div class="flex justify-between text-caption mt-2">
-                                    <span class="text-red-600 font-medium" id="label-bawah">Kering (< {{ old('ambang_bawah', $settings->ambang_bawah ?? 40) }}%)</span>
-                                    <span class="text-forest-ink font-medium" id="label-optimal">Optimal</span>
-                                    <span class="text-blue-600 font-medium" id="label-atas">Basah (> {{ old('ambang_atas', $settings->ambang_atas ?? 60) }}%)</span>
-                                </div>
-                            </div>
-                        </x-card>
-
-                        {{-- Pump Settings --}}
-                        <x-card variant="default" class="p-6 md:p-7">
-                            <h3 class="font-serif text-subheading tracking-[-0.012em] mb-6">Pengaturan Pompa</h3>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                                {{-- Durasi Maks Pompa --}}
-                                <div>
-                                    <label for="durasi_maks_pompa" class="block text-body-sm font-medium text-charcoal mb-2">
-                                        Durasi Maksimal Pompa <span class="text-pewter font-normal">(detik)</span>
-                                    </label>
-                                    <input 
-                                        type="number" 
-                                        id="durasi_maks_pompa" 
-                                        name="durasi_maks_pompa" 
-                                        value="{{ old('durasi_maks_pompa', $settings->durasi_maks_pompa ?? 30) }}" 
-                                        min="1" 
-                                        max="3600" 
-                                        class="input h-11"
-                                        required
-                                        aria-describedby="durasi_help"
-                                    >
-                                    <p id="durasi_help" class="text-caption text-pewter mt-1.5">Waktu maksimum pompa berjalan terus menerus dalam satu siklus penyiraman.</p>
-                                    @error('durasi_maks_pompa')
-                                        <p class="text-caption text-red-600 mt-1.5" role="alert">{{ $message }}</p>
-                                    @enderror
-                                </div>
-
-                                {{-- Jeda Resap --}}
-                                <div>
-                                    <label for="jeda_resap" class="block text-body-sm font-medium text-charcoal mb-2">
-                                        Jeda Resap <span class="text-pewter font-normal">(detik)</span>
-                                    </label>
-                                    <input 
-                                        type="number" 
-                                        id="jeda_resap" 
-                                        name="jeda_resap" 
-                                        value="{{ old('jeda_resap', $settings->jeda_resap ?? 60) }}" 
-                                        min="1" 
-                                        max="3600" 
-                                        class="input h-11"
-                                        required
-                                        aria-describedby="jeda_help"
-                                    >
-                                    <p id="jeda_help" class="text-caption text-pewter mt-1.5">Waktu tunggu setelah pompa mati agar air meresap sebelum membaca sensor ulang.</p>
-                                    @error('jeda_resap')
-                                        <p class="text-caption text-red-600 mt-1.5" role="alert">{{ $message }}</p>
-                                    @enderror
-                                </div>
-                            </div>
-                        </x-card>
-
-                        {{-- Mode Setting --}}
-                        <x-card variant="default" class="p-6 md:p-7">
-                            <h3 class="font-serif text-subheading tracking-[-0.012em] mb-6">Mode Operasi</h3>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {{-- Auto Mode --}}
-                                <label class="relative cursor-pointer">
-                                    <input 
-                                        type="radio" 
-                                        name="mode" 
-                                        value="auto" 
-                                        {{ (old('mode', $settings->mode ?? 'auto') === 'auto') ? 'checked' : '' }} 
-                                        class="sr-only peer focus-visible:not-sr-only focus-visible:absolute focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-forest-ink focus-visible:ring-offset-2 focus-visible:rounded-[var(--radius-card)]"
-                                        required
-                                    >
-                                    <div class="p-6 border-2 rounded-[var(--radius-card)] text-center transition-all h-full flex flex-col items-center justify-center
-                                        peer-checked:border-forest-ink peer-checked:bg-sage-card
-                                        border-moss hover:border-forest-ink/50">
-                                        <svg class="w-10 h-10 mx-auto text-forest-ink mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                                            <path d="M6 8h12M6 12h10M6 16h8"></path>
-                                        </svg>
-                                        <h4 class="font-serif text-subheading tracking-[-0.012em] mb-2">Otomatis</h4>
-                                        <p class="text-body-sm text-pewter">Perangkat mengatur penyiraman otomatis berdasarkan ambang kelembaban.</p>
-                                    </div>
-                                </label>
-
-                                {{-- Manual Mode --}}
-                                <label class="relative cursor-pointer">
-                                    <input 
-                                        type="radio" 
-                                        name="mode" 
-                                        value="manual" 
-                                        {{ (old('mode', $settings->mode ?? 'auto') === 'manual') ? 'checked' : '' }} 
-                                        class="sr-only peer focus-visible:not-sr-only focus-visible:absolute focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-forest-ink focus-visible:ring-offset-2 focus-visible:rounded-[var(--radius-card)]"
-                                    >
-                                    <div class="p-6 border-2 rounded-[var(--radius-card)] text-center transition-all h-full flex flex-col items-center justify-center
-                                        peer-checked:border-forest-ink peer-checked:bg-sage-card
-                                        border-moss hover:border-forest-ink/50">
-                                        <svg class="w-10 h-10 mx-auto text-forest-ink mb-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-                                            <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"></path>
-                                            <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"></path>
-                                            <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"></path>
-                                            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.02 3.02a2 2 0 0 1-2.83 0L2 15a2 2 0 0 1 0-2.83l3.35-3.35A6.98 6.98 0 0 1 6.52 8H18z"></path>
-                                        </svg>
-                                        <h4 class="font-serif text-subheading tracking-[-0.012em] mb-2">Manual</h4>
-                                        <p class="text-body-sm text-pewter">Penyiraman hanya dilakukan melalui tombol 'Siram Sekarang' di dashboard.</p>
-                                    </div>
-                                </label>
-                            </div>
-                            @error('mode')
-                                <p class="text-caption text-red-600 mt-2" role="alert">{{ $message }}</p>
-                            @enderror
-                        </x-card>
-
-                        {{-- Help Panel --}}
-                        <x-card variant="sage" class="p-5 md:p-6 border-2 border-forest-ink/30">
-                            <div class="flex items-start gap-4">
-                                <svg class="w-6 h-6 text-forest-ink mt-0.5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <path d="M12 16v-4M12 8h.01"></path>
-                                </svg>
-                                <div class="flex-1 min-w-0">
-                                    <h4 class="font-serif text-subheading tracking-[-0.012em] mb-4 text-forest-ink">Panduan Pengaturan</h4>
-                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3">
-                                        <div>
-                                            <span class="font-medium text-forest-ink">Ambang Bawah</span>
-                                            <p class="text-body-sm text-forest-ink/80 leading-relaxed">Titik kelembaban di mana pompa mulai menyiram. Sesuaikan dengan jenis tanaman (tanaman tropis: 30-40%, sukulen: 15-25%).</p>
-                                        </div>
-                                        <div>
-                                            <span class="font-medium text-forest-ink">Ambang Atas</span>
-                                            <p class="text-body-sm text-forest-ink/80 leading-relaxed">Titik kelembaban di mana pompa berhenti. Harus lebih tinggi dari ambang bawah. Jarak 20-30% dari ambang bawah ideal untuk mencegah pompa nyala-mati cepat.</p>
-                                        </div>
-                                        <div>
-                                            <span class="font-medium text-forest-ink">Durasi Maks Pompa</span>
-                                            <p class="text-body-sm text-forest-ink/80 leading-relaxed">Proteksi agar pompa tidak terbakar. Disarankan 30-60 detik per siklus.</p>
-                                        </div>
-                                        <div>
-                                            <span class="font-medium text-forest-ink">Jeda Resap</span>
-                                            <p class="text-body-sm text-forest-ink/80 leading-relaxed">Waktu untuk air meresap ke sensor. Disarankan 60-120 detik.</p>
-                                        </div>
-                                        <div class="md:col-span-2">
-                                            <span class="font-medium text-forest-ink">Mode Otomatis</span>
-                                            <p class="text-body-sm text-forest-ink/80 leading-relaxed">Perangkat mengecek sensor dan menyiram otomatis. Mode Manual: hanya siram via dashboard.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </x-card>
-
-                        {{-- Submit Buttons --}}
-                        <div class="mb-16 flex flex-col sm:flex-row gap-3">
-                            <button type="submit" class="btn-primary flex-1 h-11 flex items-center justify-center gap-2">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
-                                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
-                                    <polyline points="7 3 7 8 15 8"></polyline>
-                                </svg>
-                                Simpan Pengaturan
-                            </button>
-                            <a href="{{ route('dashboard') }}" class="btn-secondary flex-1 h-11 flex items-center justify-center">Kembali ke Dashboard</a>
-                        </div>
-                    </form>
-                @elseif ($selectedDeviceId && !$device)
-                    <x-card variant="default" class="text-center py-16">
-                        <svg class="w-16 h-16 mx-auto text-pewter mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <line x1="12" y1="8" x2="12" y2="12"></line>
-                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                        </svg>
-                        <h2 class="font-serif text-heading tracking-[-0.012em] mb-2">Perangkat Tidak Ditemukan</h2>
-                        <p class="text-body text-pewter">Perangkat yang dipilih tidak tersedia atau bukan milik Anda.</p>
-                    </x-card>
-                @else
-                    <x-card variant="default" class="text-center py-16">
-                        <svg class="w-16 h-16 mx-auto text-pewter mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                            <circle cx="12" cy="12" r="3"></circle>
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06-.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                        </svg>
-                        <h2 class="font-serif text-heading tracking-[-0.012em] mb-2">Pilih Perangkat</h2>
-                        <p class="text-body text-pewter mb-4">Silakan pilih perangkat dari sidebar untuk mengubah pengaturannya.</p>
-                    </x-card>
-                @endif
-            </main>
+    @if ($devices->isEmpty())
+      <p class="rp-sub">Belum ada perangkat yang terhubung ke akunmu. Hubungi admin untuk menambahkan perangkat.</p>
+      @if (Auth::user()->isAdmin())<a class="rp-save" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="{{ route('admin.kelola') }}">KELOLA PERANGKAT</a>@endif
+    @elseif ($selectedDeviceId && $device)
+      <form method="POST" action="{{ route('pengaturan.update', $device->id_device) }}" novalidate>
+        @csrf @method('POST')
+        <div class="rp-set-row">
+          <div><div class="rp-lbl">Mode Otomatis</div><div class="rp-sub">Pompa + katup menyiram sendiri saat tanah kering</div></div>
+          <button type="button" class="rp-switch" id="autoSwitch" role="switch" aria-checked="{{ (old('mode', $settings->mode ?? 'auto') === 'auto') ? 'true' : 'false' }}" aria-label="Mode otomatis"></button>
+          <input type="hidden" name="mode" id="modeInput" value="{{ old('mode', $settings->mode ?? 'auto') }}">
         </div>
-    </div>
-</div>
+        @error('mode')<p class="rp-err" role="alert">{{ $message }}</p>@enderror
 
+        <div class="rp-slider">
+          <div class="rp-card-head"><label class="rp-lbl" for="ambang_bawah">Batas Kering — Mulai Siram</label><span class="rp-value" id="lowValue">{{ old('ambang_bawah', $settings->ambang_bawah ?? 40) }}%</span></div>
+          <input type="range" id="ambang_bawah" name="ambang_bawah" min="10" max="70" step="1" value="{{ old('ambang_bawah', $settings->ambang_bawah ?? 40) }}" aria-label="Batas kering mulai siram dalam persen">
+          <div class="rp-scale"><span>10%</span><span>70%</span></div>
+          @error('ambang_bawah')<p class="rp-err" role="alert">{{ $message }}</p>@enderror
+        </div>
+
+        <div class="rp-slider">
+          <div class="rp-card-head"><label class="rp-lbl" for="ambang_atas">Batas Basah — Berhenti Siram</label><span class="rp-value" id="highValue">{{ old('ambang_atas', $settings->ambang_atas ?? 60) }}%</span></div>
+          <input type="range" id="ambang_atas" name="ambang_atas" min="30" max="95" step="1" value="{{ old('ambang_atas', $settings->ambang_atas ?? 60) }}" aria-label="Batas basah berhenti siram dalam persen">
+          <div class="rp-scale"><span>30%</span><span>95%</span></div>
+          @error('ambang_atas')<p class="rp-err" role="alert">{{ $message }}</p>@enderror
+        </div>
+
+        <div class="rp-num-grid">
+          <div>
+            <label class="rp-lbl" for="durasi_maks_pompa">Durasi Maks Pompa (detik)</label>
+            <input class="rp-num" style="position:static!important;display:block!important;width:100%!important;margin:8px 0 0!important" type="number" id="durasi_maks_pompa" name="durasi_maks_pompa" value="{{ old('durasi_maks_pompa', $settings->durasi_maks_pompa ?? 30) }}" min="1" max="3600" required>
+            @error('durasi_maks_pompa')<p class="rp-err" role="alert">{{ $message }}</p>@enderror
+          </div>
+          <div>
+            <label class="rp-lbl" for="jeda_resap">Jeda Resap (detik)</label>
+            <input class="rp-num" style="position:static!important;display:block!important;width:100%!important;margin:8px 0 0!important" type="number" id="jeda_resap" name="jeda_resap" value="{{ old('jeda_resap', $settings->jeda_resap ?? 60) }}" min="1" max="3600" required>
+            @error('jeda_resap')<p class="rp-err" role="alert">{{ $message }}</p>@enderror
+          </div>
+        </div>
+
+        <div class="rp-note">Pengaman pompa: <b>maks {{ old('durasi_maks_pompa', $settings->durasi_maks_pompa ?? 30) }} detik</b> per sesi siram, lalu berhenti otomatis.</div>
+        <button class="rp-save" type="submit">SIMPAN PENGATURAN</button>
+        <p class="rp-msg" id="setMsg" role="status" aria-live="polite"></p>
+      </form>
+    @elseif ($selectedDeviceId && !$device)
+      <p class="rp-sub">Perangkat yang dipilih tidak tersedia atau bukan milik Anda.</p>
+    @else
+      <p class="rp-sub">Pilih perangkat di atas untuk mengubah pengaturannya.</p>
+    @endif
+  </section>
+  <div class="rp-foot"><span>© PLANTECH 2026</span><span>SELECT • START</span></div>
+</main></div>
 <script>
-// Change device handler
-function changeDevice() {
-    const deviceId = document.getElementById('device-filter').value;
-    const params = new URLSearchParams();
-    if (deviceId) params.set('device_id', deviceId);
-    window.location.href = '{{ route('pengaturan') }}?' + params.toString();
-}
-
-// Update visual threshold indicator on input change
-document.addEventListener('DOMContentLoaded', function() {
-    const ambangBawah = document.getElementById('ambang_bawah');
-    const ambangAtas = document.getElementById('ambang_atas');
-    
-    function updateVisuals() {
-        const bawah = parseInt(ambangBawah.value) || 40;
-        const atas = parseInt(ambangAtas.value) || 60;
-        
-        if (bawah >= atas) {
-            ambangAtas.setCustomValidity('Ambang atas harus lebih besar dari ambang bawah');
-            ambangAtas.reportValidity();
-        } else {
-            ambangAtas.setCustomValidity('');
-        }
-        
-        // Update visual elements
-        const dryZone = document.querySelector('[style*="left: 0%"]');
-        const optimalZone = document.querySelector('[style*="width:"]:not([style*="left: 0%"])');
-        const wetZone = document.querySelector('[style*="right: 0%"]');
-        const markerBawah = document.getElementById('marker-bawah');
-        const markerAtas = document.getElementById('marker-atas');
-        const labelBawah = document.getElementById('label-bawah');
-        const labelAtas = document.getElementById('label-atas');
-        
-        if (dryZone) dryZone.style.width = bawah + '%';
-        if (optimalZone) optimalZone.style.left = bawah + '%';
-        if (optimalZone) optimalZone.style.width = (atas - bawah) + '%';
-        if (wetZone) wetZone.style.left = atas + '%';
-        if (markerBawah) markerBawah.style.left = bawah + '%';
-        if (markerAtas) markerAtas.style.left = atas + '%';
-        if (labelBawah) labelBawah.textContent = 'Kering (< ' + bawah + '%)';
-        if (labelAtas) labelAtas.textContent = 'Basah (> ' + atas + '%)';
-    }
-    
-    ambangBawah?.addEventListener('input', updateVisuals);
-    ambangAtas?.addEventListener('input', updateVisuals);
+function changeDevice(){const id=document.getElementById('device-filter').value;const p=new URLSearchParams();if(id)p.set('device_id',id);window.location.href='{{ route('pengaturan') }}?'+p.toString();}
+document.addEventListener('DOMContentLoaded',function(){
+  const sw=document.getElementById('autoSwitch'),mode=document.getElementById('modeInput');
+  if(sw&&mode){sw.addEventListener('click',function(){const on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',on?'true':'false');mode.value=on?'auto':'manual';});}
+  [['ambang_bawah','lowValue'],['ambang_atas','highValue']].forEach(function(pair){
+    const el=document.getElementById(pair[0]),badge=document.getElementById(pair[1]);if(!el)return;
+    function upd(){const pct=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--fill',pct+'%');if(badge)badge.textContent=el.value+'%';}
+    el.addEventListener('input',upd);upd();
+  });
+  const low=document.getElementById('ambang_bawah'),high=document.getElementById('ambang_atas');
+  function valid(){if(low&&high)high.setCustomValidity(parseInt(low.value)>=parseInt(high.value)?'Ambang atas harus lebih besar dari ambang bawah':'');}
+  low?.addEventListener('input',valid);high?.addEventListener('input',valid);
 });
 </script>
 @endsection
