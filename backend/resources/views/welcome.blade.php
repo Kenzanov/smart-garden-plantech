@@ -9,7 +9,7 @@
 @section('content')
 <style id="rp-scale">
 .wrap{width:min(1080px,100% - 40px)!important}
-.hero{padding:34px 0 18px!important}
+.hero{padding:128px 0 18px!important}
 .hero-grid{gap:34px!important}
 .hero-title{font-size:clamp(32px,4vw,50px)!important;line-height:1.25!important}
 .hero-sub{font-size:14px!important;line-height:1.75!important}
