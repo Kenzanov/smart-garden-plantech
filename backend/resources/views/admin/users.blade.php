@@ -3,8 +3,34 @@
 @section('title', 'Kelola Pengguna — Plantech Admin')
 
 @section('content')
-<section class="section-bone pt-12">
-    <div class="container-main">
+<style>
+.rp-admin-wrap{padding:10.5rem 16px 5rem;font-family:'Space Mono',monospace;color:#141310;background:transparent!important}
+.rp-admin-console{max-width:1100px;margin:0 auto;background:linear-gradient(168deg,#f6cd63,#ecb83e 46%,#d99f27 118%);border:3px solid #141310;border-radius:30px;box-shadow:12px 14px 0 rgba(0,0,0,.85);padding:clamp(18px,4vw,34px)}
+.rp-admin-console header{position:static!important;background:transparent!important;box-shadow:none!important;border:none!important}
+.rp-admin-console h1{font-family:'Press Start 2P',monospace!important;font-size:clamp(16px,3.4vw,24px)!important;line-height:1.6!important}
+.rp-admin-console h2,.rp-admin-console h3{font-family:'Press Start 2P',monospace!important;line-height:1.7!important}
+.rp-admin-console h3{font-size:13px!important}
+.rp-admin-console .text-pewter,.rp-admin-console .text-charcoal{color:rgba(20,19,16,.68)!important}
+.rp-admin-console .text-forest-ink{color:#146c3c!important}
+.rp-admin-console .nav-pill{display:grid!important;grid-template-columns:repeat(4,1fr);gap:10px;background:transparent!important;border:none!important;padding:0!important}
+.rp-admin-console .nav-pill-item{min-height:52px;display:flex!important;align-items:center;justify-content:center;background:#fff4d8;color:#141310;border:2px solid #141310;border-radius:13px;box-shadow:4px 4px 0 #141310;font-family:'Press Start 2P',monospace;font-size:10px;text-align:center;padding:8px}
+.rp-admin-console .nav-pill-item.active{background:#141310;color:#7df0b2}
+.rp-admin-console .rp-xcard,.rp-admin-console .bg-pure-white{background:#fff4d8!important;border:2px solid #141310!important;border-radius:16px!important;box-shadow:5px 5px 0 #141310!important;color:#141310}
+.rp-admin-console .bg-ash-gray{background:#141310!important;color:#fff4d8;border-radius:14px}
+.rp-admin-console .bg-ash-gray .text-forest-ink{color:#7df0b2!important;font-family:'Press Start 2P',monospace;font-size:22px!important}
+.rp-admin-console .bg-ash-gray .text-pewter{color:#b9c9bd!important}
+.rp-admin-console table{width:100%;border-collapse:collapse}
+.rp-admin-console thead th{font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.7;text-align:left;padding:12px 10px;border-bottom:3px solid #141310}
+.rp-admin-console tbody td{padding:12px 10px;border-bottom:2px dashed rgba(20,19,16,.22);font-size:13px;vertical-align:middle}
+.rp-admin-console tbody tr:hover{background:#f7e7bd!important}
+.rp-admin-console .input,.rp-admin-console select,.rp-admin-console textarea{background:#fff!important;border:2px solid #141310!important;border-radius:11px!important;box-shadow:3px 3px 0 #141310;min-height:48px;padding:10px 12px;font-family:'Space Mono',monospace;position:static!important}
+.rp-admin-console .btn-primary,.rp-admin-console button.bg-forest-ink,.rp-admin-console a.bg-forest-ink{background:#141310!important;color:#7df0b2!important;border:2px solid #141310!important;border-radius:12px!important;box-shadow:4px 4px 0 rgba(20,19,16,.45);font-family:'Press Start 2P',monospace;font-size:10px;min-height:48px}
+.rp-admin-console button{cursor:pointer}
+.rp-admin-console .border-moss{border-color:rgba(20,19,16,.3)!important}
+@media(max-width:760px){.rp-admin-wrap{padding-top:9rem}.rp-admin-console .nav-pill{grid-template-columns:1fr 1fr}}
+</style>
+<section class="rp-admin-wrap">
+    <div class="rp-admin-console">
         <div
             x-data="userCrud"
             x-init="init()"
@@ -93,7 +119,7 @@
 
             {{-- Users Table + Modal wrapped in single x-data --}}
             {{-- Users Table --}}
-            <x-card variant="default">
+            <x-card variant="default" class="rp-xcard">
                 <div class="overflow-x-auto">
                     <table class="w-full min-w-full" role="table">
                         <thead>
