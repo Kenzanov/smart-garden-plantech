@@ -3,6 +3,37 @@
 @section('title', 'Riwayat — Plantech')
 
 @section('content')
+<style>
+#riwayat-app{color:#f7ead0;font-family:'Space Mono',monospace}
+#riwayat-app .section-bone,#riwayat-app.section-bone{background:transparent}
+#riwayat-app h1,#riwayat-app h2,#riwayat-app h3{font-family:'Press Start 2P',monospace;color:#f7ead0;line-height:1.5}
+#riwayat-app h1{font-size:clamp(20px,4vw,30px)}
+#riwayat-app h2{font-size:16px}
+#riwayat-app h3{font-size:12px}
+#riwayat-app .bg-pure-white{background:#1d1f18!important;color:#f7ead0;border:3px solid #000!important;border-radius:14px;box-shadow:6px 6px 0 #000}
+#riwayat-app .text-charcoal,#riwayat-app .text-pewter{color:#cfc7ae!important}
+#riwayat-app .text-forest-ink{color:#35e0a1!important}
+#riwayat-app .border-moss{border-color:#3a3d31!important}
+#riwayat-app .nav-pill-item{color:#f7ead0;border-radius:10px;padding:10px 12px;font-weight:700}
+#riwayat-app .nav-pill-item:hover{background:#26291f}
+#riwayat-app .nav-pill-item.active{background:#0b0d12;color:#35e0a1;border:2px solid #000}
+#riwayat-app .input{background:#0b0d12;color:#f7ead0;border:2px solid #000;border-radius:10px;min-height:48px;width:100%}
+#riwayat-app .btn-primary{background:#f2b63c;color:#141511;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;font-weight:700;font-family:'Press Start 2P',monospace;font-size:11px}
+#riwayat-app .btn-secondary{background:#f7ead0;color:#141511;border:3px solid #000;border-radius:12px;box-shadow:4px 4px 0 #000;font-weight:700;font-family:'Press Start 2P',monospace;font-size:11px}
+#riwayat-app table{color:#f7ead0}
+#riwayat-app thead tr{color:#f2b63c!important;border-color:#3a3d31!important}
+#riwayat-app tbody tr:hover{background:#26291f!important}
+#riwayat-app .divide-moss\/50>:not([hidden])~:not([hidden]){border-color:#3a3d31}
+#riwayat-app .bg-sage-card{background:#123528!important;color:#35e0a1!important}
+#riwayat-app .bg-sky-card{background:#12303d!important;color:#38d6e8!important}
+#riwayat-app .bg-ash-gray{background:#26291f!important;color:#cfc7ae!important}
+#riwayat-app a{color:#38d6e8}
+#riwayat-app .nav-pill-item a,#riwayat-app a.nav-pill-item{color:#f7ead0}
+#riwayat-app{padding-top:11rem!important;margin-top:2rem!important}
+#riwayat-app .rp-xcard{background:#1d1f18!important;color:#f7ead0;border:3px solid #000!important;border-radius:14px;box-shadow:6px 6px 0 #000}
+#riwayat-app .text-4xl{font-family:'Press Start 2P',monospace;font-size:20px;line-height:1.4}
+#riwayat-app header{position:static!important;background:transparent!important;box-shadow:none!important;border:none!important}
+</style>
 <div class="section-bone" id="riwayat-app" data-route="{{ route('riwayat') }}"
      x-data="{ showLoading: true }"
      x-init="
@@ -146,7 +177,7 @@
                 @endif
 
                 @if ($devices->isEmpty())
-                    <x-card variant="default" class="text-center py-16">
+                    <x-card variant="default" class="rp-xcard text-center py-16">
                         <svg class="w-16 h-16 mx-auto text-pewter mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                         </svg>
@@ -196,7 +227,7 @@
 
                     @if ($selectedDeviceId && $device)
                         {{-- Chart Section --}}
-                        <x-card variant="default" class="mb-6">
+                        <x-card variant="default" class="rp-xcard mb-6">
                             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                                 <h3 class="font-serif text-subheading tracking-[-0.012em]">Grafik Kelembaban - {{ $device->nama_perangkat }}</h3>
                                 <div class="flex flex-wrap items-center gap-4 text-body-sm text-pewter">
@@ -245,19 +276,19 @@
                                 $averageDuration = $wateringLogs->whereNotNull('durasi_detik')->avg('durasi_detik');
                             @endphp
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                                <x-card variant="default" class="p-5 text-center">
+                                <x-card variant="default" class="rp-xcard p-5 text-center">
                                     <p class="font-serif text-4xl text-forest-ink">{{ $wateringLogs->count() }}</p>
                                     <p class="text-caption text-pewter mt-1">Total Penyiraman</p>
                                 </x-card>
-                                <x-card variant="default" class="p-5 text-center">
+                                <x-card variant="default" class="rp-xcard p-5 text-center">
                                     <p class="font-serif text-4xl text-forest-ink">{{ $averageDuration === null ? '-' : number_format($averageDuration, 0).' detik' }}</p>
                                     <p class="text-caption text-pewter mt-1">Rata-rata Durasi</p>
                                 </x-card>
-                                <x-card variant="default" class="p-5 text-center">
+                                <x-card variant="default" class="rp-xcard p-5 text-center">
                                     <p class="font-serif text-4xl text-forest-ink">{{ $wateringLogs->where('pemicu', 'auto')->count() }}</p>
                                     <p class="text-caption text-pewter mt-1">Otomatis</p>
                                 </x-card>
-                                <x-card variant="default" class="p-5 text-center">
+                                <x-card variant="default" class="rp-xcard p-5 text-center">
                                     <p class="font-serif text-4xl text-forest-ink">{{ $wateringLogs->where('pemicu', 'manual')->count() }}</p>
                                     <p class="text-caption text-pewter mt-1">Manual</p>
                                 </x-card>
@@ -265,7 +296,7 @@
                         @endif
 
                         {{-- Watering Logs Table --}}
-                        <x-card variant="default">
+                        <x-card variant="default" class="rp-xcard">
                             <h3 class="font-serif text-subheading tracking-[-0.012em] mb-4">Riwayat Penyiraman</h3>
                             
                             @if ($wateringLogs->isEmpty())
@@ -325,7 +356,7 @@
                             @endif
                         </x-card>
                     @elseif ($selectedDeviceId && !$device)
-                        <x-card variant="default" class="text-center py-16">
+                        <x-card variant="default" class="rp-xcard text-center py-16">
                             <svg class="w-16 h-16 mx-auto text-pewter mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <line x1="12" y1="8" x2="12" y2="12"></line>
@@ -335,7 +366,7 @@
                             <p class="text-body text-pewter">Perangkat yang dipilih tidak tersedia atau bukan milik Anda.</p>
                         </x-card>
                     @else
-                        <x-card variant="default" class="text-center py-16">
+                        <x-card variant="default" class="rp-xcard text-center py-16">
                             <svg class="w-16 h-16 mx-auto text-pewter mb-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                                 <path d="M3 3v18h18"></path>
                                 <path d="m19 9-5 5-4-4-3 3"></path>
@@ -449,7 +480,7 @@ document.addEventListener('DOMContentLoaded', function () {
         function createGradient(ctx, chartArea) {
             if (!chartArea) return null;
             var gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom);
-            gradient.addColorStop(0, 'rgba(7, 80, 63, 0.18)');
+            gradient.addColorStop(0, 'rgba(53, 224, 161, 0.25)');
             gradient.addColorStop(1, 'rgba(7, 80, 63, 0)');
             return gradient;
         }
@@ -470,7 +501,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         {
                             label: 'Kelembaban (%)',
                             data: values,
-                            borderColor: '#07503f',
+                            borderColor: '#35e0a1',
                             backgroundColor: function(context) {
                                 var chart = context.chart;
                                 var ctx = chart.ctx;
@@ -482,8 +513,8 @@ document.addEventListener('DOMContentLoaded', function () {
                             borderWidth: 2.5,
                             pointRadius: 0,
                             pointHoverRadius: 5,
-                            pointBackgroundColor: '#ffffff',
-                            pointBorderColor: '#07503f',
+                            pointBackgroundColor: '#141511',
+                            pointBorderColor: '#35e0a1',
                             pointBorderWidth: 2,
                             spanGaps: true,
                         },
@@ -493,7 +524,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 return ambangAtas;
                             }),
                             borderColor: 'transparent',
-                            backgroundColor: 'rgba(7, 80, 63, 0.06)',
+                            backgroundColor: 'rgba(53, 224, 161, 0.08)',
                             fill: '-1',
                             pointRadius: 0,
                             pointHoverRadius: 0,
@@ -536,27 +567,28 @@ document.addEventListener('DOMContentLoaded', function () {
                             align: 'start',
                             labels: {
                                 usePointStyle: true,
+                                color: '#cfc7ae',
                                 padding: 16,
                                 boxWidth: 8,
                                 font: {
-                                    family: 'Inter',
+                                    family: 'Space Mono',
                                     size: 12,
                                 },
                             },
                         },
                         tooltip: {
-                            backgroundColor: '#07503f',
+                            backgroundColor: '#141511',
                             titleColor: '#ffffff',
                             bodyColor: '#ffffff',
                             padding: 10,
                             cornerRadius: 10,
                             displayColors: false,
                             titleFont: {
-                                family: 'Inter',
+                                family: 'Space Mono',
                                 size: 13,
                             },
                             bodyFont: {
-                                family: 'Inter',
+                                family: 'Space Mono',
                                 size: 12,
                             },
                             callbacks: {
@@ -580,27 +612,27 @@ document.addEventListener('DOMContentLoaded', function () {
                                 maxTicksLimit: 7,
                                 maxRotation: 0,
                                 font: {
-                                    family: 'Inter',
+                                    family: 'Space Mono',
                                     size: 12,
                                 },
-                                color: '#4b5563',
+                                color: '#cfc7ae',
                             },
                         },
                         y: {
                             min: 0,
                             max: 100,
                             grid: {
-                                color: '#e5e7eb',
+                                color: 'rgba(247,234,208,0.12)',
                                 drawBorder: false,
                             },
                             border: { display: false },
                             ticks: {
                                 stepSize: 20,
                                 font: {
-                                    family: 'Inter',
+                                    family: 'Space Mono',
                                     size: 12,
                                 },
-                                color: '#4b5563',
+                                color: '#cfc7ae',
                                 callback: function (value) {
                                     return value + '%';
                                 },
