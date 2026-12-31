@@ -4,7 +4,7 @@
 @section('metaDescription', 'Sistem penyiraman tanaman otomatis berbasis kelembaban tanah dengan ESP32, sensor kapasitif, dan dashboard web. Tanaman sehat, tanpa lupa menyiram.')
 @section('ogTitle', 'Plantech — Smart Garden')
 @section('ogDescription', 'Penyiraman otomatis, tanaman sehat, air hemat. Sistem berbasis ESP32 dengan dashboard web real-time.')
-@section('ogImage', asset('images/hero.jpg'))
+@section('ogImage', asset('images/og-plantech.png'))
 
 @section('content')
 <style id="rp-scale">
