@@ -19,7 +19,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(Device::class, DevicePolicy::class);
 
-        if (config('app.env') === 'production') {
+        if (str_starts_with((string) config('app.url'), 'https://')) {
             URL::forceScheme('https');
         }
     }
